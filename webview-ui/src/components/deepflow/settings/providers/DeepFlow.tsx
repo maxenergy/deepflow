@@ -39,7 +39,7 @@ export const DeepFlow = ({
 	deepflowDefaultModel,
 }: DeepFlowProps) => {
 	const { t } = useAppTranslation()
-	
+
 	const handleInputChange = useCallback(
 		<K extends keyof ProviderSettings, E>(
 			field: K,
