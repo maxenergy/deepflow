@@ -44,9 +44,18 @@ check_directory() {
         exit 1
     fi
     
-    if ! grep -q "kilo-code" package.json; then
-        log_error "这不是 Kilo Code 项目"
-        exit 1
+    # 在 verify-only 模式下，检查是否已经是 DeepFlow 项目
+    if [ "$VERIFY_ONLY" = true ]; then
+        if ! grep -q "deep-flow" package.json; then
+            log_error "这不是 DeepFlow 项目，或者重命名未完成"
+            exit 1
+        fi
+    else
+        # 在正常模式下，检查是否是 Kilo Code 项目（兼容已重命名的情况）
+        if ! grep -q "kilo-code" package.json && ! grep -q "deep-flow" package.json; then
+            log_error "这不是 Kilo Code 或 DeepFlow 项目"
+            exit 1
+        fi
     fi
     
     log_success "目录检查通过"
