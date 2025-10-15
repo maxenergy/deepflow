@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.webview
+package ai.deepflow.jetbrains.webview
 
 import com.intellij.openapi.diagnostic.Logger
 import io.ktor.http.*

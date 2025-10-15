@@ -2,17 +2,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.ProjectManager
-import ai.kilocode.jetbrains.events.EventBus
-import ai.kilocode.jetbrains.events.ProjectEventBus
-import ai.kilocode.jetbrains.events.WebviewHtmlUpdateData
-import ai.kilocode.jetbrains.events.WebviewHtmlUpdateEvent
-import ai.kilocode.jetbrains.webview.WebViewManager
+import ai.deepflow.jetbrains.events.EventBus
+import ai.deepflow.jetbrains.events.ProjectEventBus
+import ai.deepflow.jetbrains.events.WebviewHtmlUpdateData
+import ai.deepflow.jetbrains.events.WebviewHtmlUpdateEvent
+import ai.deepflow.jetbrains.webview.WebViewManager
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -67,8 +67,8 @@ class MainThreadWebviews(val project: Project) : MainThreadWebviewsShape {
         logger.info("Setting Webview HTML: handle=$handle, length=${value.length}")
         webviewHandle = handle
         try {
-            // Replace vscode-file protocol format, using regex to match from vscode-file:/ to /kilocode/ part
-            val modifiedHtml = value.replace(Regex("vscode-file:/.*?/kilocode/"), "/")
+            // Replace vscode-file protocol format, using regex to match from vscode-file:/ to /deepflow/ part
+            val modifiedHtml = value.replace(Regex("vscode-file:/.*?/deepflow/"), "/")
             logger.info("Replaced vscode-file protocol path format")
             
             // Send HTML content update event through EventBus

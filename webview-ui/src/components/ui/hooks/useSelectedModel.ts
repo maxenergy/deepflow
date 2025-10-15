@@ -14,10 +14,10 @@ import {
 	moonshotModels,
 	geminiDefaultModelId,
 	geminiModels,
-	// kilocode_change start
+	// deepflow_change start
 	geminiCliDefaultModelId,
 	geminiCliModels,
-	// kilocode_change end
+	// deepflow_change end
 	mistralDefaultModelId,
 	mistralModels,
 	openAiModelInfoSaneDefaults,
@@ -29,7 +29,7 @@ import {
 	xaiModels,
 	groqModels,
 	groqDefaultModelId,
-	// chutesModels, // kilocode_change
+	// chutesModels, // deepflow_change
 	chutesDefaultModelId,
 	vscodeLlmModels,
 	vscodeLlmDefaultModelId,
@@ -50,8 +50,8 @@ import {
 	mainlandZAiModels,
 	fireworksModels,
 	fireworksDefaultModelId,
-	syntheticModels, // kilocode_change
-	syntheticDefaultModelId, // kilocode_change
+	syntheticModels, // deepflow_change
+	syntheticDefaultModelId, // deepflow_change
 	featherlessModels,
 	featherlessDefaultModelId,
 	ioIntelligenceDefaultModelId,
@@ -63,7 +63,7 @@ import {
 	vercelAiGatewayDefaultModelId,
 	BEDROCK_1M_CONTEXT_MODEL_IDS,
 	deepInfraDefaultModelId,
-	ovhCloudAiEndpointsDefaultModelId, // kilocode_change
+	ovhCloudAiEndpointsDefaultModelId, // deepflow_change
 } from "@roo-code/types"
 
 import type { ModelRecord, RouterModels } from "@roo/api"
@@ -71,41 +71,41 @@ import type { ModelRecord, RouterModels } from "@roo/api"
 import { useRouterModels } from "./useRouterModels"
 import { useOpenRouterModelProviders } from "./useOpenRouterModelProviders"
 import { useLmStudioModels } from "./useLmStudioModels"
-import { useExtensionState } from "@/context/ExtensionStateContext" // kilocode_change
+import { useExtensionState } from "@/context/ExtensionStateContext" // deepflow_change
 
-// kilocode_change start
-export const useModelProviders = (kilocodeDefaultModel: string, apiConfiguration?: ProviderSettings) => {
+// deepflow_change start
+export const useModelProviders = (deepflowDefaultModel: string, apiConfiguration?: ProviderSettings) => {
 	const provider = apiConfiguration?.apiProvider
 	return useOpenRouterModelProviders(
-		provider === "kilocode"
-			? (apiConfiguration?.kilocodeModel ?? kilocodeDefaultModel)
+		provider === "deepflow"
+			? (apiConfiguration?.deepflowModel ?? deepflowDefaultModel)
 			: provider === "openrouter"
 				? (apiConfiguration?.openRouterModelId ?? openRouterDefaultModelId)
 				: undefined,
 		provider === "openrouter" ? apiConfiguration?.openRouterBaseUrl : undefined,
 		apiConfiguration?.apiKey,
-		apiConfiguration?.kilocodeOrganizationId ?? "personal",
+		apiConfiguration?.deepflowOrganizationId ?? "personal",
 	)
 }
-// kilocode_change end
+// deepflow_change end
 import { useOllamaModels } from "./useOllamaModels"
 
 export const useSelectedModel = (apiConfiguration?: ProviderSettings) => {
 	const provider = apiConfiguration?.apiProvider || "anthropic"
-	// kilocode_change start
-	const { kilocodeDefaultModel } = useExtensionState()
+	// deepflow_change start
+	const { deepflowDefaultModel } = useExtensionState()
 	const lmStudioModelId = provider === "lmstudio" ? apiConfiguration?.lmStudioModelId : undefined
 	const ollamaModelId = provider === "ollama" ? apiConfiguration?.ollamaModelId : undefined
 
 	const routerModels = useRouterModels({
 		openRouterBaseUrl: apiConfiguration?.openRouterBaseUrl,
 		openRouterApiKey: apiConfiguration?.apiKey,
-		kilocodeOrganizationId: apiConfiguration?.kilocodeOrganizationId,
+		deepflowOrganizationId: apiConfiguration?.deepflowOrganizationId,
 		geminiApiKey: apiConfiguration?.geminiApiKey,
 		googleGeminiBaseUrl: apiConfiguration?.googleGeminiBaseUrl,
 	})
-	const openRouterModelProviders = useModelProviders(kilocodeDefaultModel, apiConfiguration)
-	// kilocode_change end
+	const openRouterModelProviders = useModelProviders(deepflowDefaultModel, apiConfiguration)
+	// deepflow_change end
 	const lmStudioModels = useLmStudioModels(lmStudioModelId)
 	const ollamaModels = useOllamaModels(ollamaModelId)
 
@@ -121,7 +121,7 @@ export const useSelectedModel = (apiConfiguration?: ProviderSettings) => {
 					routerModels: routerModels.data,
 					openRouterModelProviders: openRouterModelProviders.data,
 					lmStudioModels: lmStudioModels.data,
-					kilocodeDefaultModel,
+					deepflowDefaultModel,
 					ollamaModels: ollamaModels.data,
 				})
 			: { id: anthropicDefaultModelId, info: undefined }
@@ -147,7 +147,7 @@ function getSelectedModel({
 	routerModels,
 	openRouterModelProviders,
 	lmStudioModels,
-	kilocodeDefaultModel,
+	deepflowDefaultModel,
 	ollamaModels,
 }: {
 	provider: ProviderName
@@ -155,7 +155,7 @@ function getSelectedModel({
 	routerModels: RouterModels
 	openRouterModelProviders: Record<string, ModelInfo>
 	lmStudioModels: ModelRecord | undefined
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 	ollamaModels: ModelRecord | undefined
 }): { id: string; info: ModelInfo | undefined } {
 	// the `undefined` case are used to show the invalid selection to prevent
@@ -225,7 +225,7 @@ function getSelectedModel({
 		}
 		case "chutes": {
 			const id = apiConfiguration.apiModelId ?? chutesDefaultModelId
-			const info = routerModels.chutes[id] // kilocode_change
+			const info = routerModels.chutes[id] // deepflow_change
 			return { id, info }
 		}
 		case "bedrock": {
@@ -257,14 +257,14 @@ function getSelectedModel({
 			const info = vertexModels[id as keyof typeof vertexModels]
 			return { id, info }
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "gemini": {
 			const id = apiConfiguration.apiModelId ?? geminiDefaultModelId
 			const remoteInfo = routerModels.gemini?.[id]
 			const staticInfo = geminiModels[id as keyof typeof geminiModels]
 			return { id, info: remoteInfo ?? staticInfo }
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "deepseek": {
 			const id = apiConfiguration.apiModelId ?? deepSeekDefaultModelId
 			const info = deepSeekModels[id as keyof typeof deepSeekModels]
@@ -335,14 +335,14 @@ function getSelectedModel({
 			const info = vscodeLlmModels[modelFamily as keyof typeof vscodeLlmModels]
 			return { id, info: { ...openAiModelInfoSaneDefaults, ...info, supportsImages: false } } // VSCode LM API currently doesn't support images.
 		}
-		// kilocode_change begin
-		case "kilocode": {
+		// deepflow_change begin
+		case "deepflow": {
 			// Use the fetched models from routerModels
-			if (routerModels["kilocode-openrouter"] && apiConfiguration.kilocodeModel) {
+			if (routerModels["deepflow-openrouter"] && apiConfiguration.deepflowModel) {
 				// Find the model in the fetched models
-				const modelEntries = Object.entries(routerModels["kilocode-openrouter"])
+				const modelEntries = Object.entries(routerModels["deepflow-openrouter"])
 
-				const selectedModelId = apiConfiguration.kilocodeModel.toLowerCase()
+				const selectedModelId = apiConfiguration.deepflowModel.toLowerCase()
 
 				// Prefer exact match
 				const selectedModel =
@@ -363,10 +363,10 @@ function getSelectedModel({
 				}
 			}
 
-			const invalidOrDefaultModel = apiConfiguration.kilocodeModel ?? kilocodeDefaultModel
+			const invalidOrDefaultModel = apiConfiguration.deepflowModel ?? deepflowDefaultModel
 			return {
 				id: invalidOrDefaultModel,
-				info: routerModels["kilocode-openrouter"][invalidOrDefaultModel],
+				info: routerModels["deepflow-openrouter"][invalidOrDefaultModel],
 			}
 		}
 		case "gemini-cli": {
@@ -382,7 +382,7 @@ function getSelectedModel({
 				],
 			}
 		}
-		// kilocode_change end
+		// deepflow_change end
 
 		case "claude-code": {
 			// Claude Code models extend anthropic models but with images and prompt caching disabled
@@ -405,13 +405,13 @@ function getSelectedModel({
 			const info = fireworksModels[id as keyof typeof fireworksModels]
 			return { id, info }
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "synthetic": {
 			const id = apiConfiguration.apiModelId ?? syntheticDefaultModelId
 			const info = syntheticModels[id as keyof typeof syntheticModels]
 			return { id, info }
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "featherless": {
 			const id = apiConfiguration.apiModelId ?? featherlessDefaultModelId
 			const info = featherlessModels[id as keyof typeof featherlessModels]
@@ -450,13 +450,13 @@ function getSelectedModel({
 			const info = routerModels["vercel-ai-gateway"]?.[id]
 			return { id, info }
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "ovhcloud": {
 			const id = apiConfiguration.ovhCloudAiEndpointsModelId ?? ovhCloudAiEndpointsDefaultModelId
 			const info = routerModels.ovhcloud[id]
 			return { id, info }
 		}
-		// kilocode_change end
+		// deepflow_change end
 		// case "anthropic":
 		// case "human-relay":
 		// case "fake-ai":
@@ -467,7 +467,7 @@ function getSelectedModel({
 				| "qwen-code"
 				| "human-relay"
 				| "fake-ai"
-				| "kilocode-openrouter"
+				| "deepflow-openrouter"
 			const id = apiConfiguration.apiModelId ?? anthropicDefaultModelId
 			const baseInfo = anthropicModels[id as keyof typeof anthropicModels]
 

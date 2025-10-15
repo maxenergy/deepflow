@@ -6,8 +6,8 @@ import {
 	type CustomModePrompts,
 	type ModeConfig,
 	type ExperimentId,
-	GhostServiceSettings, // kilocode_change
-	openRouterDefaultModelId, // kilocode_change
+	GhostServiceSettings, // deepflow_change
+	openRouterDefaultModelId, // deepflow_change
 	type TodoItem,
 	type TelemetrySetting,
 	type OrganizationAllowList,
@@ -23,41 +23,41 @@ import { Mode, defaultModeSlug, defaultPrompts } from "@roo/modes"
 import { CustomSupportPrompts } from "@roo/support-prompt"
 import { experimentDefault } from "@roo/experiments"
 import { RouterModels } from "@roo/api"
-import { McpMarketplaceCatalog } from "../../../src/shared/kilocode/mcp" // kilocode_change
+import { McpMarketplaceCatalog } from "../../../src/shared/deepflow/mcp" // deepflow_change
 
 import { vscode } from "@src/utils/vscode"
 import { convertTextMateToHljs } from "@src/utils/textMateToHljs"
-import { ClineRulesToggles } from "@roo/cline-rules" // kilocode_change
+import { ClineRulesToggles } from "@roo/cline-rules" // deepflow_change
 
 export interface ExtensionStateContextType extends ExtensionState {
 	historyPreviewCollapsed?: boolean
-	showTaskTimeline?: boolean // kilocode_change
-	setShowTaskTimeline: (value: boolean) => void // kilocode_change
-	showTimestamps?: boolean // kilocode_change
-	setShowTimestamps: (value: boolean) => void // kilocode_change
-	hideCostBelowThreshold?: number // kilocode_change
-	setHideCostBelowThreshold: (value: number) => void // kilocode_change
-	hoveringTaskTimeline?: boolean // kilocode_change
-	setHoveringTaskTimeline: (value: boolean) => void // kilocode_change
-	systemNotificationsEnabled?: boolean // kilocode_change
-	setSystemNotificationsEnabled: (value: boolean) => void // kilocode_change
-	dismissedNotificationIds: string[] // kilocode_change
+	showTaskTimeline?: boolean // deepflow_change
+	setShowTaskTimeline: (value: boolean) => void // deepflow_change
+	showTimestamps?: boolean // deepflow_change
+	setShowTimestamps: (value: boolean) => void // deepflow_change
+	hideCostBelowThreshold?: number // deepflow_change
+	setHideCostBelowThreshold: (value: number) => void // deepflow_change
+	hoveringTaskTimeline?: boolean // deepflow_change
+	setHoveringTaskTimeline: (value: boolean) => void // deepflow_change
+	systemNotificationsEnabled?: boolean // deepflow_change
+	setSystemNotificationsEnabled: (value: boolean) => void // deepflow_change
+	dismissedNotificationIds: string[] // deepflow_change
 	didHydrateState: boolean
 	showWelcome: boolean
 	theme: any
 	mcpServers: McpServer[]
-	mcpMarketplaceCatalog: McpMarketplaceCatalog // kilocode_change
+	mcpMarketplaceCatalog: McpMarketplaceCatalog // deepflow_change
 	hasSystemPromptOverride?: boolean
 	currentCheckpoint?: string
 	currentTaskTodos?: TodoItem[] // Initial todos for the current task
 	filePaths: string[]
 	openedTabs: Array<{ label: string; isActive: boolean; path?: string }>
-	// kilocode_change start
+	// deepflow_change start
 	globalRules: ClineRulesToggles
 	localRules: ClineRulesToggles
 	globalWorkflows: ClineRulesToggles
 	localWorkflows: ClineRulesToggles
-	// kilocode_change start
+	// deepflow_change start
 	commands: Command[]
 	organizationAllowList: OrganizationAllowList
 	organizationSettingsVersion: number
@@ -65,7 +65,7 @@ export interface ExtensionStateContextType extends ExtensionState {
 	cloudOrganizations?: CloudOrganizationMembership[]
 	sharingEnabled: boolean
 	maxConcurrentFileReads?: number
-	allowVeryLargeReads?: boolean // kilocode_change
+	allowVeryLargeReads?: boolean // deepflow_change
 	mdmCompliant?: boolean
 	hasOpenedModeSelector: boolean // New property to track if user has opened mode selector
 	setHasOpenedModeSelector: (value: boolean) => void // Setter for the new property
@@ -94,7 +94,7 @@ export interface ExtensionStateContextType extends ExtensionState {
 	setAlwaysAllowSubtasks: (value: boolean) => void
 	setBrowserToolEnabled: (value: boolean) => void
 	setShowRooIgnoredFiles: (value: boolean) => void
-	setShowAutoApproveMenu: (value: boolean) => void // kilocode_change
+	setShowAutoApproveMenu: (value: boolean) => void // deepflow_change
 	setShowAnnouncement: (value: boolean) => void
 	setAllowedCommands: (value: string[]) => void
 	setDeniedCommands: (value: string[]) => void
@@ -143,11 +143,11 @@ export interface ExtensionStateContextType extends ExtensionState {
 	setCustomSupportPrompts: (value: CustomSupportPrompts) => void
 	enhancementApiConfigId?: string
 	setEnhancementApiConfigId: (value: string) => void
-	commitMessageApiConfigId?: string // kilocode_change
-	setCommitMessageApiConfigId: (value: string) => void // kilocode_change
-	markNotificationAsDismissed: (notificationId: string) => void // kilocode_change
-	ghostServiceSettings?: GhostServiceSettings // kilocode_change
-	setGhostServiceSettings: (value: GhostServiceSettings) => void // kilocode_change
+	commitMessageApiConfigId?: string // deepflow_change
+	setCommitMessageApiConfigId: (value: string) => void // deepflow_change
+	markNotificationAsDismissed: (notificationId: string) => void // deepflow_change
+	ghostServiceSettings?: GhostServiceSettings // deepflow_change
+	setGhostServiceSettings: (value: GhostServiceSettings) => void // deepflow_change
 	setExperimentEnabled: (id: ExperimentId, enabled: boolean) => void
 	setAutoApprovalEnabled: (value: boolean) => void
 	customModes: ModeConfig[]
@@ -216,8 +216,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		apiConfiguration: {},
 		version: "",
 		clineMessages: [],
-		taskHistoryFullLength: 0, // kilocode_change
-		taskHistoryVersion: 0, // kilocode_change
+		taskHistoryFullLength: 0, // deepflow_change
+		taskHistoryVersion: 0, // deepflow_change
 		shouldShowAnnouncement: false,
 		allowedCommands: [],
 		deniedCommands: [],
@@ -241,8 +241,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		taskSyncEnabled: false,
 		featureRoomoteControlEnabled: false,
 		alwaysApproveResubmit: false,
-		alwaysAllowWrite: true, // kilocode_change
-		alwaysAllowReadOnly: true, // kilocode_change
+		alwaysAllowWrite: true, // deepflow_change
+		alwaysAllowReadOnly: true, // deepflow_change
 		requestDelaySeconds: 5,
 		currentApiConfigName: "default",
 		listApiConfigMeta: [],
@@ -251,9 +251,9 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		customSupportPrompts: {},
 		experiments: experimentDefault,
 		enhancementApiConfigId: "",
-		dismissedNotificationIds: [], // kilocode_change
-		commitMessageApiConfigId: "", // kilocode_change
-		ghostServiceSettings: {}, // kilocode_change
+		dismissedNotificationIds: [], // deepflow_change
+		commitMessageApiConfigId: "", // deepflow_change
+		ghostServiceSettings: {}, // deepflow_change
 		condensingApiConfigId: "", // Default empty string for condensing API config ID
 		customCondensingPrompt: "", // Default empty string for custom condensing prompt
 		hasOpenedModeSelector: false, // Default to false (not opened yet)
@@ -265,7 +265,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		browserToolEnabled: true,
 		telemetrySetting: "unset",
 		showRooIgnoredFiles: true, // Default to showing .rooignore'd files with lock symbol (current behavior).
-		showAutoApproveMenu: false, // kilocode_change
+		showAutoApproveMenu: false, // deepflow_change
 		renderContext: "sidebar",
 		maxReadFileLine: -1, // Default max read file line limit
 		maxImageFileSize: 5, // Default max image file size in MB
@@ -273,14 +273,14 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		pinnedApiConfigs: {}, // Empty object for pinned API configs
 		terminalZshOhMy: false, // Default Oh My Zsh integration setting
 		maxConcurrentFileReads: 5, // Default concurrent file reads
-		allowVeryLargeReads: false, // kilocode_change
+		allowVeryLargeReads: false, // deepflow_change
 		terminalZshP10k: false, // Default Powerlevel10k integration setting
 		terminalZdotdir: false, // Default ZDOTDIR handling setting
 		terminalCompressProgressBar: true, // Default to compress progress bar output
 		historyPreviewCollapsed: false, // Initialize the new state (default to expanded)
-		showTaskTimeline: true, // kilocode_change
-		showTimestamps: true, // kilocode_change
-		kilocodeDefaultModel: openRouterDefaultModelId,
+		showTaskTimeline: true, // deepflow_change
+		showTimestamps: true, // deepflow_change
+		deepflowDefaultModel: openRouterDefaultModelId,
 		reasoningBlockCollapsed: true, // Default to collapsed
 		cloudUserInfo: null,
 		cloudIsAuthenticated: false,
@@ -316,15 +316,15 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 	const [openedTabs, setOpenedTabs] = useState<Array<{ label: string; isActive: boolean; path?: string }>>([])
 	const [commands, setCommands] = useState<Command[]>([])
 	const [mcpServers, setMcpServers] = useState<McpServer[]>([])
-	const [mcpMarketplaceCatalog, setMcpMarketplaceCatalog] = useState<McpMarketplaceCatalog>({ items: [] }) // kilocode_change
+	const [mcpMarketplaceCatalog, setMcpMarketplaceCatalog] = useState<McpMarketplaceCatalog>({ items: [] }) // deepflow_change
 	const [currentCheckpoint, setCurrentCheckpoint] = useState<string>()
 	const [extensionRouterModels, setExtensionRouterModels] = useState<RouterModels | undefined>(undefined)
-	// kilocode_change start
+	// deepflow_change start
 	const [globalRules, setGlobalRules] = useState<ClineRulesToggles>({})
 	const [localRules, setLocalRules] = useState<ClineRulesToggles>({})
 	const [globalWorkflows, setGlobalWorkflows] = useState<ClineRulesToggles>({})
 	const [localWorkflows, setLocalWorkflows] = useState<ClineRulesToggles>({})
-	// kilocode_change end
+	// deepflow_change end
 	const [marketplaceItems, setMarketplaceItems] = useState<any[]>([])
 	const [alwaysAllowFollowupQuestions, setAlwaysAllowFollowupQuestions] = useState(false) // Add state for follow-up questions auto-approve
 	const [followupAutoApproveTimeoutMs, setFollowupAutoApproveTimeoutMs] = useState<number | undefined>(undefined) // Will be set from global settings
@@ -427,7 +427,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 					setMcpServers(message.mcpServers ?? [])
 					break
 				}
-				// kilocode_change
+				// deepflow_change
 				case "mcpMarketplaceCatalog": {
 					if (message.mcpMarketplaceCatalog) {
 						setMcpMarketplaceCatalog(message.mcpMarketplaceCatalog)
@@ -441,7 +441,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 					if (message.localWorkflows) setLocalWorkflows(message.localWorkflows)
 					break
 				}
-				// end kilocode_change
+				// end deepflow_change
 				case "currentCheckpointUpdated": {
 					setCurrentCheckpoint(message.text)
 					break
@@ -486,16 +486,16 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		showWelcome,
 		theme,
 		mcpServers,
-		mcpMarketplaceCatalog, // kilocode_change
+		mcpMarketplaceCatalog, // deepflow_change
 		currentCheckpoint,
 		filePaths,
 		openedTabs,
-		// kilocode_change start
+		// deepflow_change start
 		globalRules,
 		localRules,
 		globalWorkflows,
 		localWorkflows,
-		// kilocode_change end
+		// deepflow_change end
 		commands,
 		soundVolume: state.soundVolume,
 		ttsSpeed: state.ttsSpeed,
@@ -573,7 +573,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		setCustomSupportPrompts: (value) => setState((prevState) => ({ ...prevState, customSupportPrompts: value })),
 		setEnhancementApiConfigId: (value) =>
 			setState((prevState) => ({ ...prevState, enhancementApiConfigId: value })),
-		// kilocode_change start
+		// deepflow_change start
 		markNotificationAsDismissed: (notificationId) => {
 			setState((prevState) => {
 				return {
@@ -591,7 +591,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 			setState((prevState) => ({ ...prevState, hideCostBelowThreshold: value })),
 		setHoveringTaskTimeline: (value) => setState((prevState) => ({ ...prevState, hoveringTaskTimeline: value })),
 		setShowTimestamps: (value) => setState((prevState) => ({ ...prevState, showTimestamps: value })),
-		// kilocode_change end
+		// deepflow_change end
 		setAutoApprovalEnabled: (value) => setState((prevState) => ({ ...prevState, autoApprovalEnabled: value })),
 		setCustomModes: (value) => setState((prevState) => ({ ...prevState, customModes: value })),
 		setMaxOpenTabsContext: (value) => setState((prevState) => ({ ...prevState, maxOpenTabsContext: value })),
@@ -634,11 +634,11 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		setCustomCondensingPrompt: (value) =>
 			setState((prevState) => ({ ...prevState, customCondensingPrompt: value })),
 		setProfileThresholds: (value) => setState((prevState) => ({ ...prevState, profileThresholds: value })),
-		// kilocode_change start
+		// deepflow_change start
 		setSystemNotificationsEnabled: (value) =>
 			setState((prevState) => ({ ...prevState, systemNotificationsEnabled: value })),
-		dismissedNotificationIds: state.dismissedNotificationIds || [], // kilocode_change
-		// kilocode_change end
+		dismissedNotificationIds: state.dismissedNotificationIds || [], // deepflow_change
+		// deepflow_change end
 		alwaysAllowUpdateTodoList: state.alwaysAllowUpdateTodoList,
 		setAlwaysAllowUpdateTodoList: (value) => {
 			setState((prevState) => ({ ...prevState, alwaysAllowUpdateTodoList: value }))

@@ -2,18 +2,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.actors.*
-import ai.kilocode.jetbrains.ipc.IMessagePassingProtocol
-import ai.kilocode.jetbrains.ipc.proxy.IRPCProtocol
-import ai.kilocode.jetbrains.ipc.proxy.RPCProtocol
-import ai.kilocode.jetbrains.ipc.proxy.logger.FileRPCProtocolLogger
-import ai.kilocode.jetbrains.ipc.proxy.uri.IURITransformer
-import ai.kilocode.jetbrains.theme.ThemeManager
-import ai.kilocode.jetbrains.util.ProxyConfigUtil
+import ai.deepflow.jetbrains.actors.*
+import ai.deepflow.jetbrains.ipc.IMessagePassingProtocol
+import ai.deepflow.jetbrains.ipc.proxy.IRPCProtocol
+import ai.deepflow.jetbrains.ipc.proxy.RPCProtocol
+import ai.deepflow.jetbrains.ipc.proxy.logger.FileRPCProtocolLogger
+import ai.deepflow.jetbrains.ipc.proxy.uri.IURITransformer
+import ai.deepflow.jetbrains.theme.ThemeManager
+import ai.deepflow.jetbrains.util.ProxyConfigUtil
 import kotlinx.coroutines.runBlocking
 
 /**

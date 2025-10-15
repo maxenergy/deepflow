@@ -26,19 +26,19 @@ export interface FieldMetadata {
  * Contains labels, types, placeholders, and optional flags for all provider fields
  */
 export const FIELD_REGISTRY: Record<string, FieldMetadata> = {
-	// Kilocode fields
-	kilocodeToken: {
+	// Deepflow fields
+	deepflowToken: {
 		label: "Kilo Code Token",
 		type: "password",
 		placeholder: "Enter your Kilo Code token...",
 	},
-	kilocodeOrganizationId: {
+	deepflowOrganizationId: {
 		label: "Organization ID",
 		type: "text",
 		placeholder: "Enter organization ID (or leave empty for personal)...",
 		isOptional: true,
 	},
-	kilocodeModel: {
+	deepflowModel: {
 		label: "Model",
 		type: "text",
 		placeholder: "Enter model name...",
@@ -514,7 +514,7 @@ export const isOptionalField = (field: string): boolean => {
 	}
 
 	// Fallback logic for fields not in registry
-	return field.includes("BaseUrl") || field === "kilocodeOrganizationId"
+	return field.includes("BaseUrl") || field === "deepflowOrganizationId"
 }
 
 /**
@@ -554,11 +554,11 @@ const createFieldConfig = (field: string, config: ProviderSettings, defaultValue
  */
 export const getProviderSettings = (provider: ProviderName, config: ProviderSettings): ProviderSettingConfig[] => {
 	switch (provider) {
-		case "kilocode":
+		case "deepflow":
 			return [
-				createFieldConfig("kilocodeToken", config),
-				createFieldConfig("kilocodeOrganizationId", config, "personal"),
-				createFieldConfig("kilocodeModel", config, "anthropic/claude-sonnet-4"),
+				createFieldConfig("deepflowToken", config),
+				createFieldConfig("deepflowOrganizationId", config, "personal"),
+				createFieldConfig("deepflowModel", config, "anthropic/claude-sonnet-4"),
 			]
 
 		case "anthropic":
@@ -788,7 +788,7 @@ export const getProviderSettings = (provider: ProviderName, config: ProviderSett
  * Provider-specific default models
  */
 export const PROVIDER_DEFAULT_MODELS: Record<ProviderName, string> = {
-	kilocode: "anthropic/claude-sonnet-4",
+	deepflow: "anthropic/claude-sonnet-4",
 	anthropic: "claude-3-5-sonnet-20241022",
 	"openai-native": "gpt-4o",
 	openrouter: "anthropic/claude-3-5-sonnet",

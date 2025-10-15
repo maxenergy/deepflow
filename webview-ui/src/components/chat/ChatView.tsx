@@ -35,37 +35,37 @@ import {
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { useSelectedModel } from "@src/components/ui/hooks/useSelectedModel"
-// import RooHero from "@src/components/welcome/RooHero" // kilocode_change: unused
-// import RooTips from "@src/components/welcome/RooTips" // kilocode_change: unused
+// import RooHero from "@src/components/welcome/RooHero" // deepflow_change: unused
+// import RooTips from "@src/components/welcome/RooTips" // deepflow_change: unused
 import { StandardTooltip } from "@src/components/ui"
 import { useAutoApprovalState } from "@src/hooks/useAutoApprovalState"
 import { useAutoApprovalToggles } from "@src/hooks/useAutoApprovalToggles"
-// import { CloudUpsellDialog } from "@src/components/cloud/CloudUpsellDialog" // kilocode_change: unused
+// import { CloudUpsellDialog } from "@src/components/cloud/CloudUpsellDialog" // deepflow_change: unused
 
-import TelemetryBanner from "../common/TelemetryBanner" // kilocode_change: deactivated for now
-// import VersionIndicator from "../common/VersionIndicator" // kilocode_change: unused
-import { OrganizationSelector } from "../kilocode/common/OrganizationSelector"
-// import { useTaskSearch } from "../history/useTaskSearch" // kilocode_change: unused
+import TelemetryBanner from "../common/TelemetryBanner" // deepflow_change: deactivated for now
+// import VersionIndicator from "../common/VersionIndicator" // deepflow_change: unused
+import { OrganizationSelector } from "../deepflow/common/OrganizationSelector"
+// import { useTaskSearch } from "../history/useTaskSearch" // deepflow_change: unused
 import HistoryPreview from "../history/HistoryPreview"
 import Announcement from "./Announcement"
 import BrowserSessionRow from "./BrowserSessionRow"
 import ChatRow from "./ChatRow"
 import { ChatTextArea } from "./ChatTextArea"
-// import TaskHeader from "./TaskHeader"// kilocode_change
-import KiloTaskHeader from "../kilocode/KiloTaskHeader" // kilocode_change
+// import TaskHeader from "./TaskHeader"// deepflow_change
+import KiloTaskHeader from "../deepflow/KiloTaskHeader" // deepflow_change
 import AutoApproveMenu from "./AutoApproveMenu"
-import BottomControls from "../kilocode/BottomControls" // kilocode_change
+import BottomControls from "../deepflow/BottomControls" // deepflow_change
 import SystemPromptWarning from "./SystemPromptWarning"
-import { showSystemNotification } from "@/kilocode/helpers" // kilocode_change
-// import ProfileViolationWarning from "./ProfileViolationWarning" kilocode_change: unused
+import { showSystemNotification } from "@/deepflow/helpers" // deepflow_change
+// import ProfileViolationWarning from "./ProfileViolationWarning" deepflow_change: unused
 import { CheckpointWarning } from "./CheckpointWarning"
-import { IdeaSuggestionsBox } from "../kilocode/chat/IdeaSuggestionsBox" // kilocode_change
-import { KilocodeNotifications } from "../kilocode/KilocodeNotifications" // kilocode_change
+import { IdeaSuggestionsBox } from "../deepflow/chat/IdeaSuggestionsBox" // deepflow_change
+import { DeepflowNotifications } from "../deepflow/DeepflowNotifications" // deepflow_change
 import { QueuedMessages } from "./QueuedMessages"
 import { buildDocLink } from "@/utils/docLinks"
-// import DismissibleUpsell from "../common/DismissibleUpsell" // kilocode_change: unused
-// import { useCloudUpsell } from "@src/hooks/useCloudUpsell" // kilocode_change: unused
-// import { Cloud } from "lucide-react" // kilocode_change: unused
+// import DismissibleUpsell from "../common/DismissibleUpsell" // deepflow_change: unused
+// import { useCloudUpsell } from "@src/hooks/useCloudUpsell" // deepflow_change: unused
+// import { Cloud } from "lucide-react" // deepflow_change: unused
 
 export interface ChatViewProps {
 	isHidden: boolean
@@ -75,7 +75,7 @@ export interface ChatViewProps {
 
 export interface ChatViewRef {
 	acceptInput: () => void
-	focusInput: () => void // kilocode_change
+	focusInput: () => void // deepflow_change
 }
 
 export const MAX_IMAGES_PER_MESSAGE = 20 // This is the Anthropic limit.
@@ -101,8 +101,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		clineMessages: messages,
 		currentTaskItem,
 		currentTaskTodos,
-		taskHistoryFullLength, // kilocode_change
-		taskHistoryVersion, // kilocode_change
+		taskHistoryFullLength, // deepflow_change
+		taskHistoryVersion, // deepflow_change
 		apiConfiguration,
 		organizationAllowList,
 		mcpServers,
@@ -122,8 +122,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		setMode,
 		autoApprovalEnabled,
 		alwaysAllowModeSwitch,
-		showAutoApproveMenu, // kilocode_change
-		enableCheckpoints, // kilocode_change
+		showAutoApproveMenu, // deepflow_change
+		enableCheckpoints, // deepflow_change
 		alwaysAllowSubtasks,
 		alwaysAllowFollowupQuestions,
 		alwaysAllowUpdateTodoList,
@@ -133,7 +133,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		historyPreviewCollapsed, // Added historyPreviewCollapsed
 		soundEnabled,
 		soundVolume,
-		// cloudIsAuthenticated, // kilocode_change
+		// cloudIsAuthenticated, // deepflow_change
 		messageQueue = [],
 	} = useExtensionState()
 
@@ -143,7 +143,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		messagesRef.current = messages
 	}, [messages])
 
-	// const { tasks } = useTaskSearch() // kilocode_change
+	// const { tasks } = useTaskSearch() // deepflow_change
 
 	// Initialize expanded state based on the persisted setting (default to expanded if undefined)
 	const [isExpanded, setIsExpanded] = useState(
@@ -222,7 +222,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		clineAskRef.current = clineAsk
 	}, [clineAsk])
 
-	// kilocode_change start: unused
+	// deepflow_change start: unused
 	// const {
 	// 	isOpen: isUpsellOpen,
 	// 	openUpsell,
@@ -231,7 +231,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	// } = useCloudUpsell({
 	// 	autoOpenOnAuth: false,
 	// })
-	// kilocode_change end
+	// deepflow_change end
 
 	// Keep inputValueRef in sync with inputValue state
 	useEffect(() => {
@@ -336,7 +336,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						case "tool":
 							if (!isAutoApproved(lastMessage) && !isPartial) {
 								playSound("notification")
-								showSystemNotification(t("kilocode:notifications.toolRequest")) // kilocode_change
+								showSystemNotification(t("deepflow:notifications.toolRequest")) // deepflow_change
 							}
 							setSendingDisabled(isPartial)
 							setClineAsk("tool")
@@ -373,7 +373,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						case "browser_action_launch":
 							if (!isAutoApproved(lastMessage) && !isPartial) {
 								playSound("notification")
-								showSystemNotification(t("kilocode:notifications.browserAction")) // kilocode_change
+								showSystemNotification(t("deepflow:notifications.browserAction")) // deepflow_change
 							}
 							setSendingDisabled(isPartial)
 							setClineAsk("browser_action_launch")
@@ -384,7 +384,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						case "command":
 							if (!isAutoApproved(lastMessage) && !isPartial) {
 								playSound("notification")
-								showSystemNotification(t("kilocode:notifications.command")) // kilocode_change
+								showSystemNotification(t("deepflow:notifications.command")) // deepflow_change
 							}
 							setSendingDisabled(isPartial)
 							setClineAsk("command")
@@ -436,7 +436,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							setSecondaryButtonText(undefined)
 							setDidClickCancel(false)
 							break
-						// kilocode_change begin
+						// deepflow_change begin
 						case "report_bug":
 							if (!isPartial) {
 								playSound("notification")
@@ -450,10 +450,10 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							setSendingDisabled(isPartial)
 							setClineAsk("condense")
 							setEnableButtons(!isPartial)
-							setPrimaryButtonText(t("kilocode:chat.condense.condenseConversation"))
+							setPrimaryButtonText(t("deepflow:chat.condense.condenseConversation"))
 							setSecondaryButtonText(undefined)
 							break
-						// kilocode_change end
+						// deepflow_change end
 					}
 					break
 				case "say":
@@ -747,21 +747,21 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				case "command_output":
 					vscode.postMessage({ type: "terminalOperation", terminalOperation: "continue" })
 					break
-				// kilocode_change start
+				// deepflow_change start
 				case "condense":
 					vscode.postMessage({
 						type: "condense",
 						text: lastMessage?.text,
 					})
 					break
-				// kilocode_change end
+				// deepflow_change end
 			}
 
 			setSendingDisabled(true)
 			setClineAsk(undefined)
 			setEnableButtons(false)
 		},
-		[clineAsk, startNewTask, lastMessage?.text], // kilocode_change: add lastMessage?.text
+		[clineAsk, startNewTask, lastMessage?.text], // deepflow_change: add lastMessage?.text
 	)
 
 	const handleSecondaryButtonClick = useCallback(
@@ -814,7 +814,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		[clineAsk, startNewTask, isStreaming],
 	)
 
-	const handleTaskCloseButtonClick = useCallback(() => startNewTask(), [startNewTask]) // kilocode_change
+	const handleTaskCloseButtonClick = useCallback(() => startNewTask(), [startNewTask]) // deepflow_change
 
 	const { info: model } = useSelectedModel(apiConfiguration)
 
@@ -1097,7 +1097,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	// Check if a command message should be auto-approved.
 	const isAllowedCommand = useCallback(
 		(message: ClineMessage | undefined): boolean => {
-			// kilocode_change start wrap in try/catch
+			// deepflow_change start wrap in try/catch
 			if (message?.type !== "ask") return false
 			try {
 				return getCommandDecisionForMessage(message) === "auto_approve"
@@ -1106,7 +1106,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				console.error("Cannot validate command, auto-approve denied.", e)
 				return false
 			}
-			// kilocode_change end
+			// deepflow_change end
 		},
 		[getCommandDecisionForMessage],
 	)
@@ -1327,7 +1327,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		}
 
 		visibleMessages.forEach((message: ClineMessage) => {
-			// kilocode_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
+			// deepflow_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
 			// Special handling for browser_action_result - ensure it's always in a browser session
 			if (message.say === "browser_action_result" && !isInBrowserSession) {
 				isInBrowserSession = true
@@ -1339,7 +1339,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				isInBrowserSession = true
 				currentGroup = []
 			}
-			// kilocode_change end
+			// deepflow_change end
 
 			if (message.ask === "browser_action_launch") {
 				// Complete existing browser session if any.
@@ -1371,7 +1371,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				if (isBrowserSessionMessage(message)) {
 					currentGroup.push(message)
 
-					// kilocode_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
+					// deepflow_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
 					if (message.say === "browser_action_result") {
 						// Check if the previous browser_action was a close action
 						const lastBrowserAction = [...currentGroup].reverse().find((m) => m.say === "browser_action")
@@ -1382,7 +1382,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							}
 						}
 					}
-					// kilocode_change end
+					// deepflow_change end
 				} else {
 					// complete existing browser session if any
 					endBrowserSession()
@@ -1436,7 +1436,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		})
 	}, [])
 
-	// kilocode_change start
+	// deepflow_change start
 	// Animated "blink" to highlight a specific message. Used by the TaskTimeline
 	const highlightClearTimerRef = useRef<NodeJS.Timeout | undefined>()
 	const [highlightedMessageIndex, setHighlightedMessageIndex] = useState<number | null>(null)
@@ -1462,7 +1462,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			}
 		}
 	}, [])
-	// kilocode_change end
+	// deepflow_change end
 
 	const handleSetExpandedRow = useCallback(
 		(ts: number, expand?: boolean) => {
@@ -1519,7 +1519,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			}
 		}
 	}, [])
-	//kilocode_change
+	//deepflow_change
 
 	// Effect to handle showing the checkpoint warning after a delay
 	useEffect(() => {
@@ -1640,8 +1640,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					isStreaming={isStreaming}
 					onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
 					onBatchFileResponse={handleBatchFileResponse}
-					highlighted={highlightedMessageIndex === index} // kilocode_change: add highlight prop
-					enableCheckpoints={enableCheckpoints} // kilocode_change
+					highlighted={highlightedMessageIndex === index} // deepflow_change: add highlight prop
+					enableCheckpoints={enableCheckpoints} // deepflow_change
 					onFollowUpUnmount={handleFollowUpUnmount}
 					isFollowUpAnswered={messageOrGroup.isAnswered === true || messageOrGroup.ts === currentFollowUpTs}
 					editable={
@@ -1674,8 +1674,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			isStreaming,
 			handleSuggestionClickInRow,
 			handleBatchFileResponse,
-			highlightedMessageIndex, // kilocode_change: add highlightedMessageIndex
-			enableCheckpoints, // kilocode_change
+			highlightedMessageIndex, // deepflow_change: add highlightedMessageIndex
+			enableCheckpoints, // deepflow_change
 			handleFollowUpUnmount,
 			currentFollowUpTs,
 			alwaysAllowUpdateTodoList,
@@ -1740,7 +1740,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					if (followUpData && followUpData.suggest && followUpData.suggest.length > 0) {
 						// Wait for the configured timeout before auto-selecting the first suggestion
 						await new Promise<void>((resolve) => {
-							// kilocode_change start
+							// deepflow_change start
 							if (!isMountedRef.current) {
 								resolve()
 								return
@@ -1753,7 +1753,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 								autoApproveTimeoutRef.current = null
 								resolve()
 							}, followupAutoApproveTimeoutMs)
-							// kilocode_change end
+							// deepflow_change end
 						})
 
 						// Check if user responded manually
@@ -1769,7 +1769,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						return
 					}
 				} else if (lastMessage.ask === "tool" && isWriteToolAction(lastMessage)) {
-					// kilocode_change start
+					// deepflow_change start
 					await new Promise<void>((resolve) => {
 						if (!isMountedRef.current) {
 							resolve()
@@ -1784,7 +1784,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							resolve()
 						}, writeDelayMs)
 					})
-					// kilocode_change end
+					// deepflow_change end
 				}
 
 				vscode.postMessage({ type: "askResponse", askResponse: "yesButtonClicked" })
@@ -1870,12 +1870,12 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 	useEffect(() => {
 		window.addEventListener("keydown", handleKeyDown)
-		window.addEventListener("wheel", handleWheel, { passive: true }) // kilocode_change
+		window.addEventListener("wheel", handleWheel, { passive: true }) // deepflow_change
 		return () => {
 			window.removeEventListener("keydown", handleKeyDown)
-			window.removeEventListener("wheel", handleWheel) // kilocode_change
+			window.removeEventListener("wheel", handleWheel) // deepflow_change
 		}
-	}, [handleKeyDown, handleWheel]) // kilocode_change
+	}, [handleKeyDown, handleWheel]) // deepflow_change
 
 	useImperativeHandle(ref, () => ({
 		acceptInput: () => {
@@ -1885,13 +1885,13 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				handleSendMessage(inputValue, selectedImages)
 			}
 		},
-		// kilocode_change start
+		// deepflow_change start
 		focusInput: () => {
 			if (textAreaRef.current) {
 				textAreaRef.current.focus()
 			}
 		},
-		// kilocode_change end
+		// deepflow_change end
 	}))
 
 	const handleCondenseContext = (taskId: string) => {
@@ -1905,7 +1905,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 	const areButtonsVisible = showScrollToBottom || primaryButtonText || secondaryButtonText || isStreaming
 
-	const showTelemetryBanner = telemetrySetting === "unset" // kilocode_change
+	const showTelemetryBanner = telemetrySetting === "unset" // deepflow_change
 
 	return (
 		<div
@@ -1925,7 +1925,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			)}
 			{task ? (
 				<>
-					{/* kilocode_change start */}
+					{/* deepflow_change start */}
 					{/* <TaskHeader
 						task={task}
 						tokensIn={apiMetrics.totalTokensIn}
@@ -1954,7 +1954,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						isTaskActive={sendingDisabled}
 						todos={latestTodos}
 					/>
-					{/* kilocode_change start */}
+					{/* deepflow_change start */}
 
 					{hasSystemPromptOverride && (
 						<div className="px-3">
@@ -1988,11 +1988,11 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							<OrganizationSelector className="absolute top-2 right-3" />
 						</div>
 					)}
-					{/* kilocode_change start: changed the classes to support notifications */}
+					{/* deepflow_change start: changed the classes to support notifications */}
 					<div className="w-full h-full flex flex-col gap-4 px-3.5 transition-all duration-300">
-						{/* kilocode_change end */}
+						{/* deepflow_change end */}
 						{/* Version indicator in top-right corner - only on welcome screen */}
-						{/* kilocode_change: do not show */}
+						{/* deepflow_change: do not show */}
 						{/* <VersionIndicator
 							onClick={() => setShowAnnouncementModal(true)}
 							className="absolute top-2 right-3 z-10"
@@ -2000,15 +2000,15 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 						<RooHero /> */}
 
-						{/* kilocode_change start: KilocodeNotifications + Layout fixes */}
+						{/* deepflow_change start: DeepflowNotifications + Layout fixes */}
 						{showTelemetryBanner && <TelemetryBanner />}
 						{!showTelemetryBanner && (
 							<div className={taskHistoryFullLength === 0 ? "mt-10" : undefined}>
-								<KilocodeNotifications />
+								<DeepflowNotifications />
 							</div>
 						)}
 						<div className="flex flex-grow flex-col justify-center gap-4">
-							{/* kilocode_change end */}
+							{/* deepflow_change end */}
 							<p className="text-vscode-editor-foreground leading-normal font-vscode-font-family text-center text-balance max-w-[380px] mx-auto my-0">
 								<Trans
 									i18nKey="chat:about"
@@ -2024,17 +2024,17 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 									}}
 								/>
 							</p>
-							{taskHistoryFullLength === 0 && <IdeaSuggestionsBox />} {/* kilocode_change */}
+							{taskHistoryFullLength === 0 && <IdeaSuggestionsBox />} {/* deepflow_change */}
 							{/*<div className="mb-2.5">
 								{cloudIsAuthenticated || taskHistory.length < 4 ? <RooTips /> : <RooCloudCTA />}
-							</div> kilocode_change: do not show */}
+							</div> deepflow_change: do not show */}
 							{/* Show the task history preview if expanded and tasks exist */}
 							{taskHistoryFullLength > 0 && isExpanded && (
 								<HistoryPreview taskHistoryVersion={taskHistoryVersion} />
 							)}
-							{/* kilocode_change start: KilocodeNotifications + Layout fixes */}
+							{/* deepflow_change start: DeepflowNotifications + Layout fixes */}
 						</div>
-						{/* kilocode_change end */}
+						{/* deepflow_change end */}
 					</div>
 				</div>
 			)}
@@ -2054,7 +2054,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			//    This ensures it takes its natural height when there's space
 			//    but becomes scrollable when the viewport is too small
 			*/}
-			{/* kilocode_change: added settings toggle for this */}
+			{/* deepflow_change: added settings toggle for this */}
 			{!task && showAutoApproveMenu && (
 				<div className="mb-1 flex-initial min-h-0">
 					<AutoApproveMenu />
@@ -2069,7 +2069,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							key={task.ts}
 							className="scrollable grow overflow-y-scroll mb-1"
 							// increasing top by 3_000 to prevent jumping around when user collapses a row
-							increaseViewportBy={{ top: 400, bottom: 400 }} // kilocode_change: use more modest numbers to see if they reduce gray screen incidence
+							increaseViewportBy={{ top: 400, bottom: 400 }} // deepflow_change: use more modest numbers to see if they reduce gray screen incidence
 							data={groupedMessages}
 							itemContent={itemContent}
 							atBottomStateChange={(isAtBottom: boolean) => {
@@ -2084,7 +2084,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						/>
 					</div>
 					<div className={`flex-initial min-h-0 ${!areButtonsVisible ? "mb-1" : ""}`}>
-						{/* kilocode_change: added settings toggle for this */}
+						{/* deepflow_change: added settings toggle for this */}
 						{showAutoApproveMenu && <AutoApproveMenu />}
 					</div>
 					{areButtonsVisible && (
@@ -2208,18 +2208,18 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				setMode={setMode}
 				modeShortcutText={modeShortcutText}
 			/>
-			{/* kilocode_change: added settings toggle the profile and model selection */}
+			{/* deepflow_change: added settings toggle the profile and model selection */}
 			<BottomControls showApiConfig />
-			{/* kilocode_change: end */}
+			{/* deepflow_change: end */}
 
-			{/* kilocode_change: disable {isProfileDisabled && (
+			{/* deepflow_change: disable {isProfileDisabled && (
 				<div className="px-3">
 					<ProfileViolationWarning />
 				</div>
 			)} */}
 
 			<div id="roo-portal" />
-			{/* kilocode_change: disable  */}
+			{/* deepflow_change: disable  */}
 			{/* <CloudUpsellDialog open={isUpsellOpen} onOpenChange={closeUpsell} onConnect={handleConnect} /> */}
 		</div>
 	)

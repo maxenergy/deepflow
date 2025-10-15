@@ -302,9 +302,9 @@ const PromptsSettings = ({
 						</div>
 					)}
 
-					{/* kilocode_change start */}
+					{/* deepflow_change start */}
 					{activeSupportOption === "COMMIT_MESSAGE" && <CommitMessagePromptSettings />}
-					{/* kilocode_change end */}
+					{/* deepflow_change end */}
 				</div>
 			</Section>
 		</div>

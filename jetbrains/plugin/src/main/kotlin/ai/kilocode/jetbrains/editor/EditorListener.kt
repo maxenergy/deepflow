@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.editor
+package ai.deepflow.jetbrains.editor
 
 import com.intellij.openapi.diff.impl.DiffUtil
 import com.intellij.openapi.editor.event.EditorFactoryEvent
 import com.intellij.openapi.editor.event.EditorFactoryListener
 import com.intellij.openapi.fileEditor.FileDocumentManager
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URI
 import java.lang.ref.WeakReference
 
 

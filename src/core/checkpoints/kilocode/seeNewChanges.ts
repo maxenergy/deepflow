@@ -85,19 +85,19 @@ export async function seeNewChanges(task: Task, commitRange: CommitRange) {
 	try {
 		const service = await getCheckpointService(task)
 		if (!service) {
-			vscode.window.showWarningMessage(t("kilocode:seeNewChanges.checkpointsUnavailable"))
+			vscode.window.showWarningMessage(t("deepflow:seeNewChanges.checkpointsUnavailable"))
 			return
 		}
 
 		const changes = await service.getDiff(commitRange)
 		if (changes.length === 0) {
-			vscode.window.showWarningMessage(t("kilocode:seeNewChanges.noChanges"))
+			vscode.window.showWarningMessage(t("deepflow:seeNewChanges.noChanges"))
 			return
 		}
 
 		await vscode.commands.executeCommand(
 			"vscode.changes",
-			t("kilocode:seeNewChanges.title"),
+			t("deepflow:seeNewChanges.title"),
 			changes.map((change) => [
 				vscode.Uri.file(change.paths.absolute),
 				vscode.Uri.parse(`${DIFF_VIEW_URI_SCHEME}:${change.paths.relative}`).with({
@@ -109,7 +109,7 @@ export async function seeNewChanges(task: Task, commitRange: CommitRange) {
 			]),
 		)
 	} catch (err) {
-		vscode.window.showErrorMessage(t("kilocode:seeNewChanges.error"))
+		vscode.window.showErrorMessage(t("deepflow:seeNewChanges.error"))
 		TelemetryService.instance.captureException(err, { context: "seeNewChanges" })
 		return undefined
 	}

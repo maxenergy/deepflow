@@ -38,7 +38,7 @@ const getProviderPreference = (apiConfiguration: ProviderSettings): ProviderPref
 interface Props {
 	apiConfiguration: ProviderSettings
 	setApiConfigurationField: <K extends keyof ProviderSettings>(field: K, value: ProviderSettings[K]) => void
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 }
 
 export const KiloProviderRoutingManagedByOrganization = () => {
@@ -47,19 +47,19 @@ export const KiloProviderRoutingManagedByOrganization = () => {
 		<div className="flex flex-col gap-1">
 			<div className="flex justify-between items-center">
 				<label className="block font-medium mb-1">
-					{t("kilocode:settings.provider.providerRouting.title")}
+					{t("deepflow:settings.provider.providerRouting.title")}
 				</label>
 			</div>
 			<div className="text-sm text-vscode-descriptionForeground">
-				{t("kilocode:settings.provider.providerRouting.managedByOrganization")}
+				{t("deepflow:settings.provider.providerRouting.managedByOrganization")}
 			</div>
 		</div>
 	)
 }
 
-export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField, kilocodeDefaultModel }: Props) => {
+export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField, deepflowDefaultModel }: Props) => {
 	const { t } = useAppTranslation()
-	const providers = Object.values(useModelProviders(kilocodeDefaultModel, apiConfiguration).data ?? {})
+	const providers = Object.values(useModelProviders(deepflowDefaultModel, apiConfiguration).data ?? {})
 
 	const onValueChange = (value: string) => {
 		const preference = safeJsonParse<ProviderPreference>(value)
@@ -83,7 +83,7 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 		<div className="flex flex-col gap-1">
 			<div className="flex justify-between items-center">
 				<label className="block font-medium mb-1">
-					{t("kilocode:settings.provider.providerRouting.title")}
+					{t("deepflow:settings.provider.providerRouting.title")}
 				</label>
 			</div>
 			<Select value={JSON.stringify(getProviderPreference(apiConfiguration))} onValueChange={onValueChange}>
@@ -92,16 +92,16 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 				</SelectTrigger>
 				<SelectContent>
 					<ProviderSelectItem value={{ type: DEFAULT_VALUE_KEY }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.default")}
+						{t("deepflow:settings.provider.providerRouting.sorting.default")}
 					</ProviderSelectItem>
 					<ProviderSelectItem value={{ type: openRouterProviderSortSchema.Values.price }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.price")}
+						{t("deepflow:settings.provider.providerRouting.sorting.price")}
 					</ProviderSelectItem>
 					<ProviderSelectItem value={{ type: openRouterProviderSortSchema.Values.throughput }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.throughput")}
+						{t("deepflow:settings.provider.providerRouting.sorting.throughput")}
 					</ProviderSelectItem>
 					<ProviderSelectItem value={{ type: openRouterProviderSortSchema.Values.latency }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.latency")}
+						{t("deepflow:settings.provider.providerRouting.sorting.latency")}
 					</ProviderSelectItem>
 					<SelectSeparator />
 					{specificProviderIsInvalid && (
@@ -136,18 +136,18 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 				</SelectTrigger>
 				<SelectContent>
 					<SelectItem value={DEFAULT_VALUE_KEY}>
-						{apiConfiguration.apiProvider === "kilocode"
-							? t("kilocode:settings.provider.providerRouting.dataCollection.allowFree")
-							: t("kilocode:settings.provider.providerRouting.dataCollection.default")}
+						{apiConfiguration.apiProvider === "deepflow"
+							? t("deepflow:settings.provider.providerRouting.dataCollection.allowFree")
+							: t("deepflow:settings.provider.providerRouting.dataCollection.default")}
 					</SelectItem>
 					<SelectItem value={openRouterProviderDataCollectionSchema.Values.allow}>
-						{t("kilocode:settings.provider.providerRouting.dataCollection.allow")}
+						{t("deepflow:settings.provider.providerRouting.dataCollection.allow")}
 					</SelectItem>
 					<SelectItem value={openRouterProviderDataCollectionSchema.Values.deny}>
-						{t("kilocode:settings.provider.providerRouting.dataCollection.deny")}
+						{t("deepflow:settings.provider.providerRouting.dataCollection.deny")}
 					</SelectItem>
 					<SelectItem value={ZERO_DATA_RETENTION_KEY}>
-						{t("kilocode:settings.provider.providerRouting.dataCollection.zdr")}
+						{t("deepflow:settings.provider.providerRouting.dataCollection.zdr")}
 					</SelectItem>
 				</SelectContent>
 			</Select>

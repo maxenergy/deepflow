@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 // This must be done before importing TelemetryService
 vi.mock("../../constants/telemetry.js", async () => {
 	return {
-		KILOCODE_POSTHOG_API_KEY: "test-posthog-api-key",
+		DEEPFLOW_POSTHOG_API_KEY: "test-posthog-api-key",
 	}
 })
 
@@ -208,8 +208,8 @@ describe("TelemetryService", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode" as const,
-					kilocodeToken: "",
+					provider: "deepflow" as const,
+					deepflowToken: "",
 				},
 			],
 		}
@@ -220,7 +220,7 @@ describe("TelemetryService", () => {
 			ciMode: false,
 		})
 
-		// In test environment without KILOCODE_POSTHOG_API_KEY, telemetry will be disabled
+		// In test environment without DEEPFLOW_POSTHOG_API_KEY, telemetry will be disabled
 		// The service initializes successfully but isEnabled() returns false without an API key
 		expect(service.isEnabled()).toBe(false)
 	})
@@ -372,12 +372,12 @@ describe("IdentityManager", () => {
 		expect(duration).toBeGreaterThan(0)
 	})
 
-	it("should clear Kilocode user ID", async () => {
+	it("should clear Deepflow user ID", async () => {
 		await identityManager.initialize()
-		identityManager.clearKilocodeUserId()
+		identityManager.clearDeepflowUserId()
 
 		const identity = identityManager.getIdentity()
-		expect(identity?.kilocodeUserId).toBeUndefined()
+		expect(identity?.deepflowUserId).toBeUndefined()
 	})
 })
 

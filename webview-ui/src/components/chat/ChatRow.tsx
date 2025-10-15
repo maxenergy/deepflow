@@ -31,7 +31,7 @@ import McpResourceRow from "../mcp/McpResourceRow"
 import { Mention } from "./Mention"
 import { CheckpointSaved } from "./checkpoints/CheckpointSaved"
 import { FollowUpSuggest } from "./FollowUpSuggest"
-import { LowCreditWarning } from "../kilocode/chat/LowCreditWarning" // kilocode_change
+import { LowCreditWarning } from "../deepflow/chat/LowCreditWarning" // deepflow_change
 import { BatchFilePermission } from "./BatchFilePermission"
 import { BatchDiffApproval } from "./BatchDiffApproval"
 import { ProgressIndicator } from "./ProgressIndicator"
@@ -40,18 +40,18 @@ import { CommandExecution } from "./CommandExecution"
 import { CommandExecutionError } from "./CommandExecutionError"
 import ReportBugPreview from "./ReportBugPreview"
 
-import { NewTaskPreview } from "../kilocode/chat/NewTaskPreview" // kilocode_change
-import { KiloChatRowGutterBar } from "../kilocode/chat/KiloChatRowGutterBar" // kilocode_change
+import { NewTaskPreview } from "../deepflow/chat/NewTaskPreview" // deepflow_change
+import { KiloChatRowGutterBar } from "../deepflow/chat/KiloChatRowGutterBar" // deepflow_change
 import { AutoApprovedRequestLimitWarning } from "./AutoApprovedRequestLimitWarning"
 import { CondenseContextErrorRow, CondensingContextRow, ContextCondenseRow } from "./ContextCondenseRow"
 import CodebaseSearchResultsDisplay from "./CodebaseSearchResultsDisplay"
-import { StandardTooltip } from "../ui" // kilocode_change
-import { FastApplyChatDisplay } from "./kilocode/FastApplyChatDisplay" // kilocode_change
+import { StandardTooltip } from "../ui" // deepflow_change
+import { FastApplyChatDisplay } from "./deepflow/FastApplyChatDisplay" // deepflow_change
 import { appendImages } from "@src/utils/imageUtils"
 import { McpExecution } from "./McpExecution"
 import { ChatTextArea } from "./ChatTextArea"
 import { MAX_IMAGES_PER_MESSAGE } from "./ChatView"
-import { InvalidModelWarning } from "../kilocode/chat/InvalidModelWarning" // kilocode_change
+import { InvalidModelWarning } from "../deepflow/chat/InvalidModelWarning" // deepflow_change
 import { useSelectedModel } from "../ui/hooks/useSelectedModel"
 import {
 	ChevronRight,
@@ -71,8 +71,8 @@ import {
 	MessageCircle,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { SeeNewChangesButtons } from "./kilocode/SeeNewChangesButtons"
-import ChatTimestamps from "./ChatTimestamps" // kilocode_change
+import { SeeNewChangesButtons } from "./deepflow/SeeNewChangesButtons"
+import ChatTimestamps from "./ChatTimestamps" // deepflow_change
 
 interface ChatRowProps {
 	message: ClineMessage
@@ -84,8 +84,8 @@ interface ChatRowProps {
 	onHeightChange: (isTaller: boolean) => void
 	onSuggestionClick?: (suggestion: SuggestionItem, event?: React.MouseEvent) => void
 	onBatchFileResponse?: (response: { [key: string]: boolean }) => void
-	highlighted?: boolean // kilocode_change: Add highlighted prop
-	enableCheckpoints?: boolean // kilocode_change
+	highlighted?: boolean // deepflow_change: Add highlighted prop
+	enableCheckpoints?: boolean // deepflow_change
 	onFollowUpUnmount?: () => void
 	isFollowUpAnswered?: boolean
 	editable?: boolean
@@ -96,8 +96,8 @@ interface ChatRowContentProps extends Omit<ChatRowProps, "onHeightChange"> {}
 
 const ChatRow = memo(
 	(props: ChatRowProps) => {
-		const { highlighted } = props // kilocode_change: Add highlighted prop
-		const { showTaskTimeline } = useExtensionState() // kilocode_change: Used by KiloChatRowGutterBar
+		const { highlighted } = props // deepflow_change: Add highlighted prop
+		const { showTaskTimeline } = useExtensionState() // deepflow_change: Used by KiloChatRowGutterBar
 		const { isLast, onHeightChange, message } = props
 		// Store the previous height to compare with the current height
 		// This allows us to detect changes without causing re-renders
@@ -105,7 +105,7 @@ const ChatRow = memo(
 
 		const [chatrow, { height }] = useSize(
 			<div
-				// kilocode_change: add highlighted className
+				// deepflow_change: add highlighted className
 				className={cn(
 					`px-[15px] py-[10px] pr-[6px] relative ${highlighted ? "animate-message-highlight" : ""}`,
 				)}>
@@ -146,13 +146,13 @@ export const ChatRowContent = ({
 	onSuggestionClick,
 	onFollowUpUnmount,
 	onBatchFileResponse,
-	enableCheckpoints, // kilocode_change
+	enableCheckpoints, // deepflow_change
 	isFollowUpAnswered,
 	editable,
 }: ChatRowContentProps) => {
 	const { t } = useTranslation()
 
-	// kilocode_change: add showTimestamps
+	// deepflow_change: add showTimestamps
 	const { mcpServers, alwaysAllowMcp, currentCheckpoint, mode, apiConfiguration, showTimestamps } =
 		useExtensionState()
 	const { info: model } = useSelectedModel(apiConfiguration)
@@ -214,7 +214,7 @@ export const ChatRowContent = ({
 		vscode.postMessage({ type: "selectImages", context: "edit", messageTs: message.ts })
 	}, [message.ts])
 
-	// kilocode_change: usageMissing, inferenceProvider
+	// deepflow_change: usageMissing, inferenceProvider
 	const [cost, usageMissing, inferenceProvider, apiReqCancelReason, apiReqStreamingFailedMessage] = useMemo(() => {
 		if (message.text !== null && message.text !== undefined && message.say === "api_req_started") {
 			const info = safeJsonParse<ClineApiReqInfo>(message.text)
@@ -230,7 +230,7 @@ export const ChatRowContent = ({
 		return [undefined, undefined, undefined]
 	}, [message.text, message.say])
 
-	// kilocode_change start: hide cost display check
+	// deepflow_change start: hide cost display check
 	const { hideCostBelowThreshold } = useExtensionState()
 	const shouldShowCost = useMemo(() => {
 		if (cost === undefined || cost === null || cost <= 0) return false
@@ -238,7 +238,7 @@ export const ChatRowContent = ({
 		const threshold = hideCostBelowThreshold ?? 0
 		return cost >= threshold
 	}, [cost, isExpanded, hideCostBelowThreshold])
-	// kilocode_change end: hide cost display check
+	// deepflow_change end: hide cost display check
 
 	// When resuming task, last wont be api_req_failed but a resume_task
 	// message, so api_req_started will show loading spinner. That's why we just
@@ -349,11 +349,11 @@ export const ChatRowContent = ({
 							</span>
 						)
 					) : cost !== null && cost !== undefined ? (
-						// kilocode_change start: tooltip
+						// deepflow_change start: tooltip
 						<StandardTooltip content={inferenceProvider && `Inference Provider: ${inferenceProvider}`}>
 							<span style={{ color: normalColor }}>{t("chat:apiRequest.title")}</span>
 						</StandardTooltip>
-					) : // kilocode_change end
+					) : // deepflow_change end
 					apiRequestFailedMessage ? (
 						<span style={{ color: errorColor }}>{t("chat:apiRequest.failed")}</span>
 					) : (
@@ -378,7 +378,7 @@ export const ChatRowContent = ({
 		apiRequestFailedMessage,
 		t,
 		isExpanded,
-		inferenceProvider, // kilocode_change
+		inferenceProvider, // deepflow_change
 	])
 
 	const headerStyle: React.CSSProperties = {
@@ -457,9 +457,9 @@ export const ChatRowContent = ({
 								onToggleExpand={handleToggleExpand}
 							/>
 							{
-								// kilocode_change start
+								// deepflow_change start
 								tool.fastApplyResult && <FastApplyChatDisplay fastApplyResult={tool.fastApplyResult} />
-								// kilocode_change end
+								// deepflow_change end
 							}
 						</div>
 					</>
@@ -600,9 +600,9 @@ export const ChatRowContent = ({
 								onJumpToFile={() => vscode.postMessage({ type: "openFile", text: "./" + tool.path })}
 							/>
 							{
-								// kilocode_change start
+								// deepflow_change start
 								tool.fastApplyResult && <FastApplyChatDisplay fastApplyResult={tool.fastApplyResult} />
-								// kilocode_change end
+								// deepflow_change end
 							}
 						</div>
 					</>
@@ -1125,12 +1125,12 @@ export const ChatRowContent = ({
 								onClick={handleToggleExpand}>
 								<div style={{ display: "flex", alignItems: "center", gap: "10px", flexGrow: 1 }}>
 									{icon}
-									{/* kilocode_change start */}
+									{/* deepflow_change start */}
 									<div style={{ display: "flex", alignItems: "center", gap: "8px", flexGrow: 1 }}>
 										{title}
 										{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									</div>
-									{/* kilocode_change end */}
+									{/* deepflow_change end */}
 								</div>
 								<div
 									className="text-xs text-vscode-dropdown-foreground border-vscode-dropdown-border/50 border px-1.5 py-0.5 rounded-lg"
@@ -1138,16 +1138,16 @@ export const ChatRowContent = ({
 									${Number(cost || 0)?.toFixed(4)}
 								</div>
 								{
-									// kilocode_change start
+									// deepflow_change start
 									!cost && usageMissing && (
-										<StandardTooltip content={t("kilocode:pricing.costUnknownDescription")}>
+										<StandardTooltip content={t("deepflow:pricing.costUnknownDescription")}>
 											<div className="flex items-center text-xs text-vscode-dropdown-foreground border-vscode-dropdown-border/50 border px-1.5 py-0.5 rounded-lg whitespace-nowrap">
 												<span className="codicon codicon-warning pr-1"></span>
-												{t("kilocode:pricing.costUnknown")}
+												{t("deepflow:pricing.costUnknown")}
 											</div>
 										</StandardTooltip>
 									)
-									// kilocode_change end
+									// deepflow_change end
 								}
 							</div>
 							{(((cost === null || cost === undefined) && apiRequestFailedMessage) ||
@@ -1302,24 +1302,24 @@ export const ChatRowContent = ({
 						<>
 							<div style={headerStyle}>
 								{icon}
-								{/* kilocode_change start */}
+								{/* deepflow_change start */}
 								<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
 									{title}
 									{showTimestamps && <ChatTimestamps ts={message.ts} />}
 								</div>
-								{/* kilocode_change end */}
+								{/* deepflow_change end */}
 							</div>
 							<div className="border-l border-green-600/30 ml-2 pl-4 pb-1">
 								<Markdown markdown={message.text} />
 							</div>
 							{
-								// kilocode_change start
+								// deepflow_change start
 								!message.partial && enableCheckpoints !== false && commitRange ? (
 									<SeeNewChangesButtons commitRange={commitRange} />
 								) : (
 									<></>
 								)
-								// kilocode_change end
+								// deepflow_change end
 							}
 						</>
 					)
@@ -1371,7 +1371,7 @@ export const ChatRowContent = ({
 					const { results = [] } = parsed?.content || {}
 
 					return <CodebaseSearchResultsDisplay results={results} />
-				// kilocode_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
+				// deepflow_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
 				case "browser_action_result":
 					// This should not normally be rendered here as browser_action_result messages
 					// should be grouped into browser sessions and rendered by BrowserSessionRow.
@@ -1403,7 +1403,7 @@ export const ChatRowContent = ({
 							</div>
 						</>
 					)
-				// kilocode_change end
+				// deepflow_change end
 				case "user_edit_todos":
 					return <UpdateTodoListToolBlock userEdited onChange={() => {}} />
 				case "tool" as any:
@@ -1502,12 +1502,12 @@ export const ChatRowContent = ({
 							{title && (
 								<div style={headerStyle}>
 									{icon}
-									{/* kilocode_change start */}
+									{/* deepflow_change start */}
 									<div style={{ display: "flex", alignItems: "center", gap: "8px", flexGrow: 1 }}>
 										{title}
 										{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									</div>
-									{/* kilocode_change end */}
+									{/* deepflow_change end */}
 								</div>
 							)}
 							<div style={{ paddingTop: 10 }}>
@@ -1610,12 +1610,12 @@ export const ChatRowContent = ({
 							{title && (
 								<div style={headerStyle}>
 									{icon}
-									{/* kilocode_change start */}
+									{/* deepflow_change start */}
 									<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
 										{title}
 										{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									</div>
-									{/* kilocode_change start */}
+									{/* deepflow_change start */}
 								</div>
 							)}
 							<div className="flex flex-col gap-2 ml-6">
@@ -1633,7 +1633,7 @@ export const ChatRowContent = ({
 						</>
 					)
 
-				// kilocode_change begin
+				// deepflow_change begin
 				case "condense":
 					return (
 						<>
@@ -1645,7 +1645,7 @@ export const ChatRowContent = ({
 										marginBottom: "-1.5px",
 									}}></span>
 								<span style={{ color: normalColor, fontWeight: "bold" }}>
-									{t("kilocode:chat.condense.wantsToCondense")}
+									{t("deepflow:chat.condense.wantsToCondense")}
 								</span>
 							</div>
 							<NewTaskPreview context={message.text || ""} />
@@ -1669,13 +1669,13 @@ export const ChatRowContent = ({
 										marginBottom: "-1.5px",
 									}}></span>
 								<span style={{ color: normalColor, fontWeight: "bold" }}>
-									KiloCode wants to create a Github issue:
+									DeepFlow wants to create a Github issue:
 								</span>
 							</div>
 							<ReportBugPreview data={message.text || ""} />
 						</>
 					)
-				// kilocode_change end
+				// deepflow_change end
 				case "auto_approval_max_req_reached": {
 					return <AutoApprovedRequestLimitWarning message={message} />
 				}

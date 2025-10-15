@@ -9,7 +9,7 @@ import {
 	type ClineMessage,
 	openRouterDefaultModelId,
 	ORGANIZATION_ALLOW_ALL,
-} from "@roo-code/types" // kilocode_change: openRouterDefaultModelId
+} from "@roo-code/types" // deepflow_change: openRouterDefaultModelId
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { ExtensionMessage, ExtensionState } from "../../../shared/ExtensionMessage"
@@ -157,7 +157,7 @@ vi.mock("vscode", () => ({
 		showWarningMessage: vi.fn(),
 		showErrorMessage: vi.fn(),
 		onDidChangeActiveTextEditor: vi.fn(() => ({ dispose: vi.fn() })),
-		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })), // kilocode_change
+		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })), // deepflow_change
 	},
 	workspace: {
 		getConfiguration: vi.fn().mockReturnValue({
@@ -175,7 +175,7 @@ vi.mock("vscode", () => ({
 	env: {
 		uriScheme: "vscode",
 		language: "en",
-		uiKind: 1, // kilocode_change Desktop
+		uiKind: 1, // deepflow_change Desktop
 		appName: "Visual Studio Code",
 	},
 	ExtensionMode: {
@@ -183,14 +183,14 @@ vi.mock("vscode", () => ({
 		Development: 2,
 		Test: 3,
 	},
-	// kilocode_change start
+	// deepflow_change start
 	UIKind: {
 		1: "Desktop",
 		2: "Web",
 		Desktop: 1,
 		Web: 2,
 	},
-	// kilocode_change end
+	// deepflow_change end
 	version: "1.85.0",
 }))
 
@@ -503,7 +503,7 @@ describe("ClineProvider", () => {
 
 		// Verify Content Security Policy contains the necessary PostHog domains
 		expect(mockWebviewView.webview.html).toContain(
-			// kilocode_change: added localhost:3000
+			// deepflow_change: added localhost:3000
 			"connect-src vscode-webview://test-csp-source https://* http://localhost:3000 https://openrouter.ai https://api.requesty.ai https://us.i.posthog.com https://us-assets.i.posthog.com",
 		)
 
@@ -522,17 +522,17 @@ describe("ClineProvider", () => {
 		const mockState: ExtensionState = {
 			version: "1.0.0",
 			clineMessages: [],
-			taskHistoryFullLength: 0, // kilocode_change
-			taskHistoryVersion: 0, // kilocode_change
+			taskHistoryFullLength: 0, // deepflow_change
+			taskHistoryVersion: 0, // deepflow_change
 			shouldShowAnnouncement: false,
 			apiConfiguration: {
-				// kilocode_change start
-				apiProvider: "kilocode",
-				kilocodeModel: openRouterDefaultModelId,
-				kilocodeToken: "kilocode-token",
-				// kilocode_change end
+				// deepflow_change start
+				apiProvider: "deepflow",
+				deepflowModel: openRouterDefaultModelId,
+				deepflowToken: "deepflow-token",
+				// deepflow_change end
 			},
-			kilocodeDefaultModel: openRouterDefaultModelId,
+			deepflowDefaultModel: openRouterDefaultModelId,
 			customInstructions: undefined,
 			alwaysAllowReadOnly: false,
 			alwaysAllowReadOnlyOutsideWorkspace: false,
@@ -569,7 +569,7 @@ describe("ClineProvider", () => {
 			showRooIgnoredFiles: false,
 			renderContext: "sidebar",
 			maxReadFileLine: 500,
-			showAutoApproveMenu: false, // kilocode_change
+			showAutoApproveMenu: false, // deepflow_change
 			maxImageFileSize: 5,
 			maxTotalImageSize: 20,
 			cloudUserInfo: null,
@@ -772,7 +772,7 @@ describe("ClineProvider", () => {
 		expect(state).toHaveProperty("alwaysAllowWrite")
 		expect(state).toHaveProperty("alwaysAllowExecute")
 		expect(state).toHaveProperty("alwaysAllowBrowser")
-		// expect(state).toHaveProperty("taskHistory") // kilocode_change
+		// expect(state).toHaveProperty("taskHistory") // deepflow_change
 		expect(state).toHaveProperty("soundEnabled")
 		expect(state).toHaveProperty("ttsEnabled")
 		expect(state).toHaveProperty("diffEnabled")
@@ -2347,13 +2347,13 @@ describe("Project MCP Settings", () => {
 		})
 
 		// Check that fs.mkdir was called with the correct path
-		expect(mockedFs.mkdir).toHaveBeenCalledWith("/test/workspace/.kilocode", { recursive: true })
+		expect(mockedFs.mkdir).toHaveBeenCalledWith("/test/workspace/.deepflow", { recursive: true })
 
 		// Verify file was created with default content
 		expect(safeWriteJson).toHaveBeenCalledWith("/test/workspace/.roo/mcp.json", { mcpServers: {} })
 
 		// Check that openFile was called
-		expect(openFileSpy).toHaveBeenCalledWith("/test/workspace/.kilocode/mcp.json")
+		expect(openFileSpy).toHaveBeenCalledWith("/test/workspace/.deepflow/mcp.json")
 	})
 
 	test("handles openProjectMcpSettings when workspace is not open", async () => {
@@ -2388,8 +2388,8 @@ describe("Project MCP Settings", () => {
 
 		// Verify error message was shown
 		expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(
-			// kilocode_change
-			expect.stringContaining("Failed to create or open .kilocode/mcp.json"),
+			// deepflow_change
+			expect.stringContaining("Failed to create or open .deepflow/mcp.json"),
 		)
 	})
 })
@@ -2461,7 +2461,7 @@ vi.mock("../../../api/providers/fetchers/modelCache", () => ({
 }))
 
 describe.skip("getTelemetryProperties", () => {
-	// kilocode_change: skip suite
+	// deepflow_change: skip suite
 	let defaultTaskOptions: TaskOptions
 	let provider: ClineProvider
 	let mockContext: vscode.ExtensionContext
@@ -2703,12 +2703,12 @@ describe("ClineProvider - Router Models", () => {
 				unboundApiKey: "unbound-key",
 				litellmApiKey: "litellm-key",
 				litellmBaseUrl: "http://localhost:4000",
-				// kilocode_change start
+				// deepflow_change start
 				chutesApiKey: "chutes-key",
 				geminiApiKey: "gemini-key",
 				googleGeminiBaseUrl: "https://gemini.example.com",
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
-				// kilocode_change end
+				// deepflow_change end
 			},
 		} as any)
 
@@ -2733,20 +2733,20 @@ describe("ClineProvider - Router Models", () => {
 		await messageHandler({ type: "requestRouterModels" })
 
 		// Verify getModels was called for each provider with correct options
-		expect(getModels).toHaveBeenCalledWith({ provider: "openrouter", apiKey: "openrouter-key" }) // kilocode_change: apiKey
-		// kilocode_change start
+		expect(getModels).toHaveBeenCalledWith({ provider: "openrouter", apiKey: "openrouter-key" }) // deepflow_change: apiKey
+		// deepflow_change start
 		expect(getModels).toHaveBeenCalledWith({
 			provider: "gemini",
 			apiKey: "gemini-key",
 			baseUrl: "https://gemini.example.com",
 		})
-		// kilocode_change end
+		// deepflow_change end
 		expect(getModels).toHaveBeenCalledWith({ provider: "requesty", apiKey: "requesty-key" })
 		expect(getModels).toHaveBeenCalledWith({ provider: "glama" })
 		expect(getModels).toHaveBeenCalledWith({ provider: "unbound", apiKey: "unbound-key" })
-		expect(getModels).toHaveBeenCalledWith({ provider: "chutes", apiKey: "chutes-key" }) // kilocode_change
+		expect(getModels).toHaveBeenCalledWith({ provider: "chutes", apiKey: "chutes-key" }) // deepflow_change
 		expect(getModels).toHaveBeenCalledWith({ provider: "vercel-ai-gateway" })
-		expect(getModels).toHaveBeenCalledWith({ provider: "ovhcloud", apiKey: "ovhcloud-key" }) // kilocode_change
+		expect(getModels).toHaveBeenCalledWith({ provider: "ovhcloud", apiKey: "ovhcloud-key" }) // deepflow_change
 		expect(getModels).toHaveBeenCalledWith({
 			provider: "litellm",
 			apiKey: "litellm-key",
@@ -2759,17 +2759,17 @@ describe("ClineProvider - Router Models", () => {
 			routerModels: {
 				deepinfra: mockModels,
 				openrouter: mockModels,
-				gemini: mockModels, // kilocode_change
+				gemini: mockModels, // deepflow_change
 				requesty: mockModels,
 				glama: mockModels,
 				unbound: mockModels,
-				chutes: mockModels, // kilocode_change
+				chutes: mockModels, // deepflow_change
 				litellm: mockModels,
-				"kilocode-openrouter": mockModels,
-				ollama: mockModels, // kilocode_change
+				"deepflow-openrouter": mockModels,
+				ollama: mockModels, // deepflow_change
 				lmstudio: {},
 				"vercel-ai-gateway": mockModels,
-				ovhcloud: mockModels, // kilocode_change
+				ovhcloud: mockModels, // deepflow_change
 				huggingface: {},
 				"io-intelligence": {},
 			},
@@ -2788,12 +2788,12 @@ describe("ClineProvider - Router Models", () => {
 				unboundApiKey: "unbound-key",
 				litellmApiKey: "litellm-key",
 				litellmBaseUrl: "http://localhost:4000",
-				// kilocode_change start
+				// deepflow_change start
 				chutesApiKey: "chutes-key",
 				geminiApiKey: "gemini-key",
 				googleGeminiBaseUrl: "https://gemini.example.com",
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
-				// kilocode_change end
+				// deepflow_change end
 			},
 		} as any)
 
@@ -2805,15 +2805,15 @@ describe("ClineProvider - Router Models", () => {
 		// Mock some providers to succeed and others to fail
 		vi.mocked(getModels)
 			.mockResolvedValueOnce(mockModels) // openrouter success
-			.mockResolvedValueOnce(mockModels) // kilocode_change: gemini success
+			.mockResolvedValueOnce(mockModels) // deepflow_change: gemini success
 			.mockRejectedValueOnce(new Error("Requesty API error")) // requesty fail
 			.mockResolvedValueOnce(mockModels) // glama success
 			.mockRejectedValueOnce(new Error("Unbound API error")) // unbound fail
-			.mockRejectedValueOnce(new Error("Chutes API error")) // kilocode_change: chutes fail
-			.mockRejectedValueOnce(new Error("Kilocode-OpenRouter API error")) // kilocode-openrouter fail
-			.mockRejectedValueOnce(new Error("Ollama API error")) // kilocode_change
+			.mockRejectedValueOnce(new Error("Chutes API error")) // deepflow_change: chutes fail
+			.mockRejectedValueOnce(new Error("Deepflow-OpenRouter API error")) // deepflow-openrouter fail
+			.mockRejectedValueOnce(new Error("Ollama API error")) // deepflow_change
 			.mockResolvedValueOnce(mockModels) // vercel-ai-gateway success
-			.mockResolvedValueOnce(mockModels) // kilocode_change: ovhcloud
+			.mockResolvedValueOnce(mockModels) // deepflow_change: ovhcloud
 			.mockResolvedValueOnce(mockModels) // deepinfra success
 			.mockRejectedValueOnce(new Error("LiteLLM connection failed")) // litellm fail
 
@@ -2825,17 +2825,17 @@ describe("ClineProvider - Router Models", () => {
 			routerModels: {
 				deepinfra: mockModels,
 				openrouter: mockModels,
-				gemini: mockModels, // kilocode_change
+				gemini: mockModels, // deepflow_change
 				requesty: {},
 				glama: mockModels,
 				unbound: {},
-				chutes: {}, // kilocode_change
+				chutes: {}, // deepflow_change
 				ollama: {},
 				lmstudio: {},
 				litellm: {},
-				"kilocode-openrouter": {},
+				"deepflow-openrouter": {},
 				"vercel-ai-gateway": mockModels,
-				ovhcloud: mockModels, // kilocode_change
+				ovhcloud: mockModels, // deepflow_change
 				huggingface: {},
 				"io-intelligence": {},
 			},
@@ -2856,20 +2856,20 @@ describe("ClineProvider - Router Models", () => {
 			values: { provider: "unbound" },
 		})
 
-		// kilocode_change start
+		// deepflow_change start
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "singleRouterModelFetchResponse",
 			success: false,
 			error: "Chutes API error",
 			values: { provider: "chutes" },
 		})
-		// kilocode_change end
+		// deepflow_change end
 
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "singleRouterModelFetchResponse",
 			success: false,
-			error: "Kilocode-OpenRouter API error",
-			values: { provider: "kilocode-openrouter" },
+			error: "Deepflow-OpenRouter API error",
+			values: { provider: "deepflow-openrouter" },
 		})
 
 		expect(mockPostMessage).toHaveBeenCalledWith({
@@ -2898,10 +2898,10 @@ describe("ClineProvider - Router Models", () => {
 				requestyApiKey: "requesty-key",
 				glamaApiKey: "glama-key",
 				unboundApiKey: "unbound-key",
-				// kilocode_change start
+				// deepflow_change start
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				chutesApiKey: "chutes-key",
-				// kilocode_change end
+				// deepflow_change end
 				// No litellm config
 			},
 		} as any)
@@ -2938,10 +2938,10 @@ describe("ClineProvider - Router Models", () => {
 				requestyApiKey: "requesty-key",
 				glamaApiKey: "glama-key",
 				unboundApiKey: "unbound-key",
-				// kilocode_change start
+				// deepflow_change start
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				chutesApiKey: "chutes-key",
-				// kilocode_change end
+				// deepflow_change end
 				// No litellm config
 			},
 		} as any)
@@ -2967,17 +2967,17 @@ describe("ClineProvider - Router Models", () => {
 			routerModels: {
 				deepinfra: mockModels,
 				openrouter: mockModels,
-				gemini: mockModels, // kilocode_change
+				gemini: mockModels, // deepflow_change
 				requesty: mockModels,
 				glama: mockModels,
 				unbound: mockModels,
-				chutes: mockModels, // kilocode_change
+				chutes: mockModels, // deepflow_change
 				litellm: {},
-				"kilocode-openrouter": mockModels,
-				ollama: mockModels, // kilocode_change
+				"deepflow-openrouter": mockModels,
+				ollama: mockModels, // deepflow_change
 				lmstudio: {},
 				"vercel-ai-gateway": mockModels,
-				ovhcloud: mockModels, // kilocode_change
+				ovhcloud: mockModels, // deepflow_change
 				huggingface: {},
 				"io-intelligence": {},
 			},

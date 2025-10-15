@@ -1,6 +1,6 @@
 # JetBrains Plugin Development Setup
 
-This directory contains the JetBrains plugin implementation for Kilo Code, including both the IntelliJ plugin (Kotlin) and the Extension Host (Node.js/TypeScript).
+This directory contains the JetBrains plugin implementation for DeepFlow, including both the IntelliJ plugin (Kotlin) and the Extension Host (Node.js/TypeScript).
 
 ## Prerequisites
 
@@ -346,7 +346,7 @@ The plugin respects these environment variables:
 
 - `JAVA_HOME`: Java installation directory
 - `debugMode`: Build mode (idea/release/none)
-- `vscodePlugin`: Plugin name (default: kilocode)
+- `vscodePlugin`: Plugin name (default: deepflow)
 - `vscodeVersion`: VSCode version for platform generation (default: 1.100.0)
 
 ## Platform Support

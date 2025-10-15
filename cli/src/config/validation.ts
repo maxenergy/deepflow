@@ -82,12 +82,12 @@ export function validateProviderConfig(provider: ProviderConfig, isSelected: boo
 
 	// Validate selected provider has non-empty required fields
 	switch (provider.provider) {
-		case "kilocode":
-			if (!provider.kilocodeToken || provider.kilocodeToken.length === 0) {
-				errors.push("kilocodeToken is required and cannot be empty for selected provider")
+		case "deepflow":
+			if (!provider.deepflowToken || provider.deepflowToken.length === 0) {
+				errors.push("deepflowToken is required and cannot be empty for selected provider")
 			}
-			if (!provider.kilocodeModel || provider.kilocodeModel.length === 0) {
-				errors.push("kilocodeModel is required and cannot be empty for selected provider")
+			if (!provider.deepflowModel || provider.deepflowModel.length === 0) {
+				errors.push("deepflowModel is required and cannot be empty for selected provider")
 			}
 			break
 

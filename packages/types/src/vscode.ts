@@ -52,15 +52,15 @@ export const commandIds = [
 	"setCustomStoragePath",
 	"importSettings",
 
-	// "focusInput", // kilocode_change
+	// "focusInput", // deepflow_change
 	"acceptInput",
-	"profileButtonClicked", // kilocode_change
-	"helpButtonClicked", // kilocode_change
-	"focusChatInput", // kilocode_change
-	"importSettings", // kilocode_change
-	"exportSettings", // kilocode_change
-	"generateTerminalCommand", // kilocode_change
-	"handleExternalUri", // kilocode_change - for JetBrains plugin URL forwarding
+	"profileButtonClicked", // deepflow_change
+	"helpButtonClicked", // deepflow_change
+	"focusChatInput", // deepflow_change
+	"importSettings", // deepflow_change
+	"exportSettings", // deepflow_change
+	"generateTerminalCommand", // deepflow_change
+	"handleExternalUri", // deepflow_change - for JetBrains plugin URL forwarding
 	"focusPanel",
 	"toggleAutoApprove",
 ] as const

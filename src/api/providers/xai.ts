@@ -12,7 +12,7 @@ import { getModelParams } from "../transform/model-params"
 import { DEFAULT_HEADERS } from "./constants"
 import { BaseProvider } from "./base-provider"
 import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata } from "../index"
-import { verifyFinishReason } from "./kilocode/verifyFinishReason" // kilocode_change
+import { verifyFinishReason } from "./deepflow/verifyFinishReason" // deepflow_change
 import { handleOpenAIError } from "./utils/openai-error-handler"
 
 const XAI_DEFAULT_TEMPERATURE = 0
@@ -70,7 +70,7 @@ export class XAIHandler extends BaseProvider implements SingleCompletionHandler 
 		}
 
 		for await (const chunk of stream) {
-			verifyFinishReason(chunk.choices[0]) // kilocode_change
+			verifyFinishReason(chunk.choices[0]) // deepflow_change
 			const delta = chunk.choices[0]?.delta
 
 			if (delta?.content) {

@@ -49,7 +49,7 @@ export const ModelInfoView = ({
 			supportsLabel={t("settings:modelInfo.supportsImages")}
 			doesNotSupportLabel={t("settings:modelInfo.noImages")}
 		/>,
-		/* kilocode_change: supports computer use => supports browser
+		/* deepflow_change: supports computer use => supports browser
 		<ModelInfoSupportsItem
 			isSupported={modelInfo?.supportsComputerUse ?? false}
 			supportsLabel={t("settings:modelInfo.supportsComputerUse")}
@@ -202,7 +202,7 @@ export const ModelInfoView = ({
 	)
 }
 
-export /*kilocode_change*/ const ModelInfoSupportsItem = ({
+export /*deepflow_change*/ const ModelInfoSupportsItem = ({
 	isSupported,
 	supportsLabel,
 	doesNotSupportLabel,

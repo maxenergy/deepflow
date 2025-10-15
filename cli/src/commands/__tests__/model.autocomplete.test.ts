@@ -56,7 +56,7 @@ describe("Model Command Autocomplete", () => {
 		mockCommandContext = {
 			routerModels: mockRouterModels as RouterModels,
 			currentProvider: mockProvider,
-			kilocodeDefaultModel: "gpt-4",
+			deepflowDefaultModel: "gpt-4",
 			updateProviderModel: async (modelId: string) => {
 				console.log(`Updating to model: ${modelId}`)
 			},

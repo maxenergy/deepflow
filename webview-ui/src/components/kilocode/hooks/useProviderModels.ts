@@ -19,7 +19,7 @@ import {
 	xaiModels,
 	groqModels,
 	groqDefaultModelId,
-	// chutesModels, // kilocode_change
+	// chutesModels, // deepflow_change
 	chutesDefaultModelId,
 	vscodeLlmModels,
 	vscodeLlmDefaultModelId,
@@ -37,8 +37,8 @@ import {
 	doubaoDefaultModelId,
 	fireworksModels,
 	fireworksDefaultModelId,
-	syntheticModels, // kilocode_change
-	syntheticDefaultModelId, // kilocode_change
+	syntheticModels, // deepflow_change
+	syntheticDefaultModelId, // deepflow_change
 	ioIntelligenceDefaultModelId,
 	moonshotModels,
 	moonshotDefaultModelId,
@@ -49,7 +49,7 @@ import {
 	deepInfraDefaultModelId,
 	cerebrasModels,
 	cerebrasDefaultModelId,
-	ovhCloudAiEndpointsDefaultModelId, // kilocode_change
+	ovhCloudAiEndpointsDefaultModelId, // deepflow_change
 } from "@roo-code/types"
 import type { ModelRecord, RouterModels } from "@roo/api"
 import { useRouterModels } from "../../ui/hooks/useRouterModels"
@@ -63,11 +63,11 @@ const FALLBACK_MODELS = {
 export const getModelsByProvider = ({
 	provider,
 	routerModels,
-	kilocodeDefaultModel,
+	deepflowDefaultModel,
 }: {
 	provider: ProviderName
 	routerModels: RouterModels
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 }): { models: ModelRecord; defaultModel: string } => {
 	switch (provider) {
 		case "openrouter": {
@@ -114,7 +114,7 @@ export const getModelsByProvider = ({
 		}
 		case "chutes": {
 			return {
-				models: routerModels.chutes, // kilocode_change
+				models: routerModels.chutes, // deepflow_change
 				defaultModel: chutesDefaultModelId,
 			}
 		}
@@ -138,12 +138,12 @@ export const getModelsByProvider = ({
 		}
 		case "gemini": {
 			return {
-				// kilocode_change start
+				// deepflow_change start
 				models:
 					routerModels.gemini && Object.keys(routerModels.gemini).length > 0
 						? routerModels.gemini
 						: geminiModels,
-				// kilocode_change end
+				// deepflow_change end
 				defaultModel: geminiDefaultModelId,
 			}
 		}
@@ -190,17 +190,17 @@ export const getModelsByProvider = ({
 				defaultModel: vscodeLlmDefaultModelId,
 			}
 		}
-		case "kilocode": {
+		case "deepflow": {
 			return {
-				models: routerModels["kilocode-openrouter"],
-				defaultModel: kilocodeDefaultModel,
+				models: routerModels["deepflow-openrouter"],
+				defaultModel: deepflowDefaultModel,
 			}
 		}
 		// Temporary weird fix
-		case "kilocode-openrouter": {
+		case "deepflow-openrouter": {
 			return {
-				models: routerModels["kilocode-openrouter"],
-				defaultModel: kilocodeDefaultModel,
+				models: routerModels["deepflow-openrouter"],
+				defaultModel: deepflowDefaultModel,
 			}
 		}
 		case "claude-code": {
@@ -239,14 +239,14 @@ export const getModelsByProvider = ({
 				defaultModel: fireworksDefaultModelId,
 			}
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "synthetic": {
 			return {
 				models: syntheticModels,
 				defaultModel: syntheticDefaultModelId,
 			}
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "io-intelligence": {
 			return {
 				models: routerModels["io-intelligence"],
@@ -277,14 +277,14 @@ export const getModelsByProvider = ({
 				defaultModel: deepInfraDefaultModelId,
 			}
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "ovhcloud": {
 			return {
 				models: routerModels.ovhcloud,
 				defaultModel: ovhCloudAiEndpointsDefaultModelId,
 			}
 		}
-		// kilocode_change end
+		// deepflow_change end
 		default:
 			return {
 				models: {},
@@ -296,17 +296,17 @@ export const getModelsByProvider = ({
 export const useProviderModels = (apiConfiguration?: ProviderSettings) => {
 	const provider = apiConfiguration?.apiProvider || "anthropic"
 
-	const { kilocodeDefaultModel } = useExtensionState()
+	const { deepflowDefaultModel } = useExtensionState()
 
 	const routerModels = useRouterModels({
 		openRouterBaseUrl: apiConfiguration?.openRouterBaseUrl,
 		openRouterApiKey: apiConfiguration?.apiKey,
-		kilocodeOrganizationId: apiConfiguration?.kilocodeOrganizationId ?? "personal",
-		// kilocode_change start
+		deepflowOrganizationId: apiConfiguration?.deepflowOrganizationId ?? "personal",
+		// deepflow_change start
 		chutesApiKey: apiConfiguration?.chutesApiKey,
 		geminiApiKey: apiConfiguration?.geminiApiKey,
 		googleGeminiBaseUrl: apiConfiguration?.googleGeminiBaseUrl,
-		// kilocode_change end
+		// deepflow_change end
 	})
 
 	const { models, defaultModel } =
@@ -314,7 +314,7 @@ export const useProviderModels = (apiConfiguration?: ProviderSettings) => {
 			? getModelsByProvider({
 					provider,
 					routerModels: routerModels.data,
-					kilocodeDefaultModel,
+					deepflowDefaultModel,
 				})
 			: FALLBACK_MODELS
 

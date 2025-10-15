@@ -1,4 +1,4 @@
-package ai.kilocode.jetbrains.i18n
+package ai.deepflow.jetbrains.i18n
 
 /**
  * Convenience function for translations using I18n with named parameters

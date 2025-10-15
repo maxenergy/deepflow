@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actions
+package ai.deepflow.jetbrains.actions
 
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
@@ -10,7 +10,7 @@ import com.intellij.openapi.actionSystem.CommonDataKeys
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
-import ai.kilocode.jetbrains.webview.WebViewManager
+import ai.deepflow.jetbrains.webview.WebViewManager
 
 /**
  * Code action provider, similar to VSCode's CodeActionProvider.

@@ -53,9 +53,9 @@ export const DEFAULT_CONFIG: CLIConfig = {
 	providers: [
 		{
 			id: "default",
-			provider: "kilocode",
-			kilocodeToken: "",
-			kilocodeModel: "anthropic/claude-sonnet-4.5",
+			provider: "deepflow",
+			deepflowToken: "",
+			deepflowModel: "anthropic/claude-sonnet-4.5",
 		},
 	],
 	autoApproval: DEFAULT_AUTO_APPROVAL,
@@ -64,12 +64,12 @@ export const DEFAULT_CONFIG: CLIConfig = {
 
 export function createDefaultProvider(provider: string): any {
 	switch (provider) {
-		case "kilocode":
+		case "deepflow":
 			return {
-				id: "kilocode-default",
-				provider: "kilocode",
-				kilocodeToken: "",
-				kilocodeModel: "anthropic/claude-sonnet-4",
+				id: "deepflow-default",
+				provider: "deepflow",
+				deepflowToken: "",
+				deepflowModel: "anthropic/claude-sonnet-4",
 			}
 		case "anthropic":
 			return {

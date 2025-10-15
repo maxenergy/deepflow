@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.editor
+package ai.deepflow.jetbrains.editor
 
 import com.google.gson.Gson
 import com.google.gson.JsonParser
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URI
 
 data class FileEdit(
     val oldResource: URI?,

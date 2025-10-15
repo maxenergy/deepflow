@@ -25,12 +25,12 @@ import { getModelEndpoints } from "./fetchers/modelEndpointCache"
 import { DEFAULT_HEADERS } from "./constants"
 import { BaseProvider } from "./base-provider"
 import type {
-	ApiHandlerCreateMessageMetadata, // kilocode_change
+	ApiHandlerCreateMessageMetadata, // deepflow_change
 	SingleCompletionHandler,
 } from "../index"
-import { verifyFinishReason } from "./kilocode/verifyFinishReason"
+import { verifyFinishReason } from "./deepflow/verifyFinishReason"
 
-// kilocode_change start
+// deepflow_change start
 type OpenRouterProviderParams = {
 	order?: string[]
 	only?: string[]
@@ -41,8 +41,8 @@ type OpenRouterProviderParams = {
 }
 
 import { safeJsonParse } from "../../shared/safeJsonParse"
-import { isAnyRecognizedKiloCodeError } from "../../shared/kilocode/errorUtils"
-// kilocode_change end
+import { isAnyRecognizedDeepFlowError } from "../../shared/deepflow/errorUtils"
+// deepflow_change end
 
 import { handleOpenAIError } from "./utils/openai-error-handler"
 
@@ -79,13 +79,13 @@ type OpenRouterChatCompletionParams = OpenAI.Chat.ChatCompletionCreateParams & {
 	include_reasoning?: boolean
 	// https://openrouter.ai/docs/use-cases/reasoning-tokens
 	reasoning?: OpenRouterReasoningParams
-	provider?: OpenRouterProviderParams // kilocode_change
+	provider?: OpenRouterProviderParams // deepflow_change
 }
 
 // See `OpenAI.Chat.Completions.ChatCompletionChunk["usage"]`
 // `CompletionsAPI.CompletionUsage`
 // See also: https://openrouter.ai/docs/use-cases/usage-accounting
-export // kilocode_change
+export // deepflow_change
 interface CompletionUsage {
 	completion_tokens?: number
 	completion_tokens_details?: {
@@ -97,7 +97,7 @@ interface CompletionUsage {
 	}
 	total_tokens?: number
 	cost?: number
-	is_byok?: boolean // kilocode_change
+	is_byok?: boolean // deepflow_change
 	cost_details?: {
 		upstream_inference_cost?: number
 	}
@@ -109,11 +109,11 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 	protected models: ModelRecord = {}
 	protected endpoints: ModelRecord = {}
 
-	// kilocode_change start property
-	protected get providerName(): "OpenRouter" | "KiloCode" {
+	// deepflow_change start property
+	protected get providerName(): "OpenRouter" | "DeepFlow" {
 		return "OpenRouter" as const
 	}
-	// kilocode_change end
+	// deepflow_change end
 
 	constructor(options: ApiHandlerOptions) {
 		super()
@@ -125,7 +125,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 		this.client = new OpenAI({ baseURL, apiKey, defaultHeaders: DEFAULT_HEADERS })
 	}
 
-	// kilocode_change start
+	// deepflow_change start
 	customRequestOptions(_metadata?: ApiHandlerCreateMessageMetadata): { headers: Record<string, string> } | undefined {
 		return undefined
 	}
@@ -165,12 +165,12 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 		}
 		return {}
 	}
-	// kilocode_change end
+	// deepflow_change end
 
 	override async *createMessage(
 		systemPrompt: string,
 		messages: Anthropic.Messages.MessageParam[],
-		metadata?: ApiHandlerCreateMessageMetadata, // kilocode_change
+		metadata?: ApiHandlerCreateMessageMetadata, // deepflow_change
 	): AsyncGenerator<ApiStreamChunk> {
 		const model = await this.fetchModel()
 
@@ -199,13 +199,13 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 			openAiMessages = convertToR1Format([{ role: "user", content: systemPrompt }, ...messages])
 		}
 
-		// kilocode_change start
+		// deepflow_change start
 		if (modelId.startsWith("google/gemini")) {
 			addGeminiCacheBreakpoints(systemPrompt, openAiMessages)
 		} else if (modelId.startsWith("anthropic/claude") || OPEN_ROUTER_PROMPT_CACHING_MODELS.has(modelId)) {
 			addAnthropicCacheBreakpoints(systemPrompt, openAiMessages)
 		}
-		// kilocode_change end
+		// deepflow_change end
 
 		const transforms = (this.options.openRouterUseMiddleOutTransform ?? true) ? ["middle-out"] : undefined
 
@@ -218,7 +218,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 			messages: openAiMessages,
 			stream: true,
 			stream_options: { include_usage: true },
-			...this.getProviderParams(), // kilocode_change: original expression was moved into function
+			...this.getProviderParams(), // deepflow_change: original expression was moved into function
 			...(transforms && { transforms }),
 			...(reasoning && { reasoning }),
 		}
@@ -227,23 +227,23 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 		try {
 			stream = await this.client.chat.completions.create(
 				completionParams,
-				this.customRequestOptions(metadata), // kilocode_change
+				this.customRequestOptions(metadata), // deepflow_change
 			)
 		} catch (error) {
-			// kilocode_change start
-			if (this.providerName == "KiloCode" && isAnyRecognizedKiloCodeError(error)) {
+			// deepflow_change start
+			if (this.providerName == "DeepFlow" && isAnyRecognizedDeepFlowError(error)) {
 				throw error
 			}
 			const rawError = safeJsonParse(error?.error?.metadata?.raw) as { error?: OpenAI.ErrorObject } | undefined
 			if (rawError?.error?.message) {
 				throw new Error(`${this.providerName} error: ${rawError.error.message}`)
 			}
-			// kilocode_change end
+			// deepflow_change end
 			throw handleOpenAIError(error, this.providerName)
 		}
 
 		let lastUsage: CompletionUsage | undefined = undefined
-		let inferenceProvider: string | undefined // kilocode_change
+		let inferenceProvider: string | undefined // deepflow_change
 
 		try {
 			for await (const chunk of stream) {
@@ -254,17 +254,17 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 					throw new Error(`OpenRouter API Error ${error?.code}: ${error?.message}`)
 				}
 
-				// kilocode_change start
+				// deepflow_change start
 				if ("provider" in chunk && typeof chunk.provider === "string") {
 					inferenceProvider = chunk.provider
 				}
-				// kilocode_change end
+				// deepflow_change end
 
-				verifyFinishReason(chunk.choices[0]) // kilocode_change
+				verifyFinishReason(chunk.choices[0]) // deepflow_change
 				const delta = chunk.choices[0]?.delta
 
 				if (
-					delta /* kilocode_change */ &&
+					delta /* deepflow_change */ &&
 					"reasoning" in delta &&
 					delta.reasoning &&
 					typeof delta.reasoning === "string"
@@ -272,7 +272,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 					yield { type: "reasoning", text: delta.reasoning }
 				}
 
-				// kilocode_change start
+				// deepflow_change start
 				if (delta && "reasoning_content" in delta && typeof delta.reasoning_content === "string") {
 					yield { type: "reasoning", text: delta.reasoning_content }
 				}
@@ -280,7 +280,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 				if (delta && (delta.tool_calls?.length ?? 0) > 0) {
 					console.error("Model tried to use native tool calls", delta.tool_calls)
 				}
-				// kilocode_change end
+				// deepflow_change end
 
 				if (delta?.content) {
 					yield { type: "text", text: delta.content }
@@ -302,10 +302,10 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 				outputTokens: lastUsage.completion_tokens || 0,
 				cacheReadTokens: lastUsage.prompt_tokens_details?.cached_tokens,
 				reasoningTokens: lastUsage.completion_tokens_details?.reasoning_tokens,
-				// kilocode_change start
+				// deepflow_change start
 				totalCost: this.getTotalCost(lastUsage),
 				inferenceProvider,
-				// kilocode_change end
+				// deepflow_change end
 			}
 		}
 	}
@@ -357,7 +357,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 			temperature,
 			messages: [{ role: "user", content: prompt }],
 			stream: false,
-			...this.getProviderParams(), // kilocode_change: original expression was moved into function
+			...this.getProviderParams(), // deepflow_change: original expression was moved into function
 			...(reasoning && { reasoning }),
 		}
 
@@ -365,7 +365,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 		try {
 			response = await this.client.chat.completions.create(
 				completionParams,
-				this.customRequestOptions(), // kilocode_change
+				this.customRequestOptions(), // deepflow_change
 			)
 		} catch (error) {
 			throw handleOpenAIError(error, this.providerName)
@@ -393,7 +393,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 		model: string,
 		apiKey: string,
 		inputImage?: string,
-		taskId?: string, // kilocode_change
+		taskId?: string, // deepflow_change
 	): Promise<ImageGenerationResult> {
 		if (!apiKey) {
 			return {
@@ -404,14 +404,14 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 
 		try {
 			const response = await fetch(
-				`${this.options.openRouterBaseUrl || "https://openrouter.ai/api/v1/"}chat/completions`, // kilocode_change: support baseUrl
+				`${this.options.openRouterBaseUrl || "https://openrouter.ai/api/v1/"}chat/completions`, // deepflow_change: support baseUrl
 				{
 					method: "POST",
 					headers: {
-						// kilocode_change start
+						// deepflow_change start
 						...DEFAULT_HEADERS,
 						...this.getCustomRequestHeaders(taskId),
-						// kilocode_change end
+						// deepflow_change end
 						Authorization: `Bearer ${apiKey}`,
 						"Content-Type": "application/json",
 					},
@@ -507,7 +507,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 	}
 }
 
-// kilocode_change start
+// deepflow_change start
 function makeOpenRouterErrorReadable(error: any) {
 	if (error?.code !== 429 && error?.code !== 418) {
 		return `OpenRouter API Error: ${error?.message || error}`
@@ -523,4 +523,4 @@ function makeOpenRouterErrorReadable(error: any) {
 
 	return `Rate limit exceeded, try again later.\n${error?.message || error}`
 }
-// kilocode_change end
+// deepflow_change end

@@ -4,10 +4,10 @@ import * as fs from "fs"
 
 /**
  * Centralized path management for Kilo Code CLI
- * All configuration and logs are stored in ~/.kilocode/
+ * All configuration and logs are stored in ~/.deepflow/
  */
-export class KiloCodePaths {
-	private static readonly BASE_DIR_NAME = ".kilocode"
+export class DeepFlowPaths {
+	private static readonly BASE_DIR_NAME = ".deepflow"
 	private static readonly CLI_SUBDIR = "cli"
 	private static readonly WORKSPACE_MAP_FILE = "workspace-map.json"
 
@@ -19,9 +19,9 @@ export class KiloCodePaths {
 	}
 
 	/**
-	 * Get base .kilocode/cli directory in user home
+	 * Get base .deepflow/cli directory in user home
 	 */
-	static getKiloCodeDir(): string {
+	static getDeepFlowDir(): string {
 		return path.join(this.getHomeDir(), this.BASE_DIR_NAME, this.CLI_SUBDIR)
 	}
 
@@ -29,21 +29,21 @@ export class KiloCodePaths {
 	 * Get unified logs directory (shared across all workspaces)
 	 */
 	static getLogsDir(): string {
-		return path.join(this.getKiloCodeDir(), "logs")
+		return path.join(this.getDeepFlowDir(), "logs")
 	}
 
 	/**
 	 * Get global storage directory (shared across all workspaces)
 	 */
 	static getGlobalStorageDir(): string {
-		return path.join(this.getKiloCodeDir(), "global")
+		return path.join(this.getDeepFlowDir(), "global")
 	}
 
 	/**
 	 * Get workspaces base directory
 	 */
 	static getWorkspacesDir(): string {
-		return path.join(this.getKiloCodeDir(), "workspaces")
+		return path.join(this.getDeepFlowDir(), "workspaces")
 	}
 
 	/**
@@ -163,7 +163,7 @@ export class KiloCodePaths {
 	 */
 	static initializeWorkspace(workspacePath: string): void {
 		// Ensure base directories exist
-		this.ensureDirectoryExists(this.getKiloCodeDir())
+		this.ensureDirectoryExists(this.getDeepFlowDir())
 		this.ensureDirectoryExists(this.getLogsDir())
 		this.ensureDirectoryExists(this.getGlobalStorageDir())
 		this.ensureDirectoryExists(this.getWorkspacesDir())

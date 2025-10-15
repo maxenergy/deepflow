@@ -10,10 +10,10 @@ import { convertToOpenAiMessages } from "../transform/openai-format"
 import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata } from "../index"
 import { DEFAULT_HEADERS } from "./constants"
 import { BaseProvider } from "./base-provider"
-import { verifyFinishReason } from "./kilocode/verifyFinishReason"
+import { verifyFinishReason } from "./deepflow/verifyFinishReason"
 import { handleOpenAIError } from "./utils/openai-error-handler"
-import { fetchWithTimeout } from "./kilocode/fetchWithTimeout"
-import { getApiRequestTimeout } from "./utils/timeout-config" // kilocode_change
+import { fetchWithTimeout } from "./deepflow/fetchWithTimeout"
+import { getApiRequestTimeout } from "./utils/timeout-config" // deepflow_change
 
 type BaseOpenAiCompatibleProviderOptions<ModelName extends string> = ApiHandlerOptions & {
 	providerName: string
@@ -59,15 +59,15 @@ export abstract class BaseOpenAiCompatibleProvider<ModelName extends string>
 			throw new Error("API key is required")
 		}
 
-		const timeout = getApiRequestTimeout() // kilocode_change
+		const timeout = getApiRequestTimeout() // deepflow_change
 		this.client = new OpenAI({
 			baseURL,
 			apiKey: this.options.apiKey,
 			defaultHeaders: DEFAULT_HEADERS,
-			// kilocode_change start
+			// deepflow_change start
 			timeout: timeout,
 			fetch: fetchWithTimeout(timeout),
-			// kilocode_change end
+			// deepflow_change end
 		})
 	}
 
@@ -108,7 +108,7 @@ export abstract class BaseOpenAiCompatibleProvider<ModelName extends string>
 		const stream = await this.createStream(systemPrompt, messages, metadata)
 
 		for await (const chunk of stream) {
-			verifyFinishReason(chunk.choices[0]) // kilocode_change
+			verifyFinishReason(chunk.choices[0]) // deepflow_change
 			const delta = chunk.choices[0]?.delta
 
 			if (delta?.content) {

@@ -31,7 +31,7 @@ export interface ApiStreamUsageChunk {
 	cacheReadTokens?: number
 	reasoningTokens?: number
 	totalCost?: number
-	inferenceProvider?: string // kilocode_change
+	inferenceProvider?: string // deepflow_change
 }
 
 export interface ApiStreamGroundingChunk {

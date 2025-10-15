@@ -69,8 +69,8 @@ export const modeConfigSchema = z.object({
 	description: z.string().optional(),
 	customInstructions: z.string().optional(),
 	groups: groupEntryArraySchema,
-	source: z.enum(["global", "project", "organization"]).optional(), // kilocode_change: Added "organization" source
-	iconName: z.string().optional(), // kilocode_change
+	source: z.enum(["global", "project", "organization"]).optional(), // deepflow_change: Added "organization" source
+	iconName: z.string().optional(), // deepflow_change
 })
 
 export type ModeConfig = z.infer<typeof modeConfigSchema>
@@ -137,10 +137,10 @@ export type CustomSupportPrompts = z.infer<typeof customSupportPromptsSchema>
 export const DEFAULT_MODES: readonly ModeConfig[] = [
 	{
 		slug: "architect",
-		// kilocode_change start
+		// deepflow_change start
 		name: "Architect",
 		iconName: "codicon-type-hierarchy-sub",
-		// kilocode_change end
+		// deepflow_change end
 		roleDefinition:
 			"You are Kilo Code, an experienced technical leader who is inquisitive and an excellent planner. Your goal is to gather information and get context to create a detailed plan for accomplishing the user's task, which the user will review and approve before they switch into another mode to implement the solution.",
 		whenToUse:
@@ -152,10 +152,10 @@ export const DEFAULT_MODES: readonly ModeConfig[] = [
 	},
 	{
 		slug: "code",
-		// kilocode_change start
+		// deepflow_change start
 		name: "Code",
 		iconName: "codicon-code",
-		// kilocode_change end
+		// deepflow_change end
 		roleDefinition:
 			"You are Kilo Code, a highly skilled software engineer with extensive knowledge in many programming languages, frameworks, design patterns, and best practices.",
 		whenToUse:
@@ -165,10 +165,10 @@ export const DEFAULT_MODES: readonly ModeConfig[] = [
 	},
 	{
 		slug: "ask",
-		// kilocode_change start
+		// deepflow_change start
 		name: "Ask",
 		iconName: "codicon-question",
-		// kilocode_change end
+		// deepflow_change end
 		roleDefinition:
 			"You are Kilo Code, a knowledgeable technical assistant focused on answering questions and providing information about software development, technology, and related topics.",
 		whenToUse:
@@ -180,10 +180,10 @@ export const DEFAULT_MODES: readonly ModeConfig[] = [
 	},
 	{
 		slug: "debug",
-		// kilocode_change start
+		// deepflow_change start
 		name: "Debug",
 		iconName: "codicon-bug",
-		// kilocode_change end
+		// deepflow_change end
 		roleDefinition:
 			"You are Kilo Code, an expert software debugger specializing in systematic problem diagnosis and resolution.",
 		whenToUse:
@@ -195,10 +195,10 @@ export const DEFAULT_MODES: readonly ModeConfig[] = [
 	},
 	{
 		slug: "orchestrator",
-		// kilocode_change start
+		// deepflow_change start
 		name: "Orchestrator",
 		iconName: "codicon-run-all",
-		// kilocode_change end
+		// deepflow_change end
 		roleDefinition:
 			"You are Kilo Code, a strategic workflow orchestrator who coordinates complex tasks by delegating them to appropriate specialized modes. You have a comprehensive understanding of each mode's capabilities and limitations, allowing you to effectively break down complex problems into discrete tasks that can be solved by different specialists.",
 		whenToUse:

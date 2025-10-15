@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.commands.CommandRegistry
-import ai.kilocode.jetbrains.commands.ICommand
-import ai.kilocode.jetbrains.editor.registerOpenEditorAPICommands
-import ai.kilocode.jetbrains.terminal.registerTerminalAPICommands
-import ai.kilocode.jetbrains.util.doInvokeMethod
+import ai.deepflow.jetbrains.commands.CommandRegistry
+import ai.deepflow.jetbrains.commands.ICommand
+import ai.deepflow.jetbrains.editor.registerOpenEditorAPICommands
+import ai.deepflow.jetbrains.terminal.registerTerminalAPICommands
+import ai.deepflow.jetbrains.util.doInvokeMethod
 import kotlin.reflect.full.functions
 
 /**

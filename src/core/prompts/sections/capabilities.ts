@@ -2,10 +2,10 @@ import { DiffStrategy } from "../../../shared/tools"
 import { McpHub } from "../../../services/mcp/McpHub"
 import { CodeIndexManager } from "../../../services/code-index/manager"
 
-// kilocode_change start
+// deepflow_change start
 import { ClineProviderState } from "../../webview/ClineProvider"
 import { isFastApplyAvailable } from "../../tools/editFileTool"
-// kilocode_change end
+// deepflow_change end
 
 export function getCapabilitiesSection(
 	cwd: string,
@@ -13,7 +13,7 @@ export function getCapabilitiesSection(
 	mcpHub?: McpHub,
 	diffStrategy?: DiffStrategy,
 	codeIndexManager?: CodeIndexManager,
-	clineProviderState?: ClineProviderState, // kilocode_change
+	clineProviderState?: ClineProviderState, // deepflow_change
 ): string {
 	const kiloCodeUseMorph = isFastApplyAvailable(clineProviderState)
 	return `====

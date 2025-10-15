@@ -1,4 +1,4 @@
-export const X_KILOCODE_VERSION = "X-KiloCode-Version"
-export const X_KILOCODE_ORGANIZATIONID = "X-KiloCode-OrganizationId"
-export const X_KILOCODE_TASKID = "X-KiloCode-TaskId"
-export const X_KILOCODE_TESTER = "X-KILOCODE-TESTER"
+export const X_DEEPFLOW_VERSION = "X-DeepFlow-Version"
+export const X_DEEPFLOW_ORGANIZATIONID = "X-DeepFlow-OrganizationId"
+export const X_DEEPFLOW_TASKID = "X-DeepFlow-TaskId"
+export const X_DEEPFLOW_TESTER = "X-DEEPFLOW-TESTER"

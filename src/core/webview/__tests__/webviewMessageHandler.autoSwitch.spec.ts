@@ -93,8 +93,8 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 		mockProvider = {
 			getState: vi.fn().mockResolvedValue({
 				apiConfiguration: {
-					kilocodeToken: "test-token",
-					kilocodeOrganizationId: undefined,
+					deepflowToken: "test-token",
+					deepflowOrganizationId: undefined,
 				},
 				currentApiConfigName: "default",
 			}),
@@ -135,8 +135,8 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 
 			// Verify organization ID was set to first org (via recursive upsertApiConfiguration call)
 			expect(mockUpsertProviderProfile).toHaveBeenCalledWith("default", {
-				kilocodeToken: "test-token",
-				kilocodeOrganizationId: "org-1",
+				deepflowToken: "test-token",
+				deepflowOrganizationId: "org-1",
 			})
 
 			// Verify flag was set to true after the recursive call
@@ -146,11 +146,11 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 			expect(refreshOrganizationModes).toHaveBeenCalled()
 
 			// Verify models were flushed and refetched (via upsertApiConfiguration handler)
-			expect(flushModels).toHaveBeenCalledWith("kilocode-openrouter")
+			expect(flushModels).toHaveBeenCalledWith("deepflow-openrouter")
 			expect(getModels).toHaveBeenCalledWith({
-				provider: "kilocode-openrouter",
-				kilocodeOrganizationId: "org-1",
-				kilocodeToken: "test-token",
+				provider: "deepflow-openrouter",
+				deepflowOrganizationId: "org-1",
+				deepflowToken: "test-token",
 			})
 
 			// Verify webview state was updated (via upsertApiConfiguration handler)
@@ -196,7 +196,7 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 
 			// Verify it was called with an object containing the organization ID
 			const callArgs = (refreshOrganizationModes as Mock).mock.calls[0]
-			expect(callArgs[0].apiConfiguration.kilocodeOrganizationId).toBe("org-1")
+			expect(callArgs[0].apiConfiguration.deepflowOrganizationId).toBe("org-1")
 			expect(callArgs[1]).toBe(mockProvider)
 		})
 
@@ -214,19 +214,19 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 			})
 
 			// Verify flushModels was called (via upsertApiConfiguration)
-			expect(flushModels).toHaveBeenCalledWith("kilocode-openrouter")
+			expect(flushModels).toHaveBeenCalledWith("deepflow-openrouter")
 
 			// Verify getModels was called with organization ID (via upsertApiConfiguration)
 			expect(getModels).toHaveBeenCalledWith({
-				provider: "kilocode-openrouter",
-				kilocodeOrganizationId: "org-1",
-				kilocodeToken: "test-token",
+				provider: "deepflow-openrouter",
+				deepflowOrganizationId: "org-1",
+				deepflowToken: "test-token",
 			})
 
 			// Verify models were sent to webview (via upsertApiConfiguration)
 			expect(mockPostMessageToWebview).toHaveBeenCalledWith({
 				type: "routerModels",
-				routerModels: { "kilocode-openrouter": { "model-1": {}, "model-2": {} } },
+				routerModels: { "deepflow-openrouter": { "model-1": {}, "model-2": {} } },
 			})
 		})
 	})
@@ -236,8 +236,8 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 			// User already has an organization
 			mockProvider.getState = vi.fn().mockResolvedValue({
 				apiConfiguration: {
-					kilocodeToken: "test-token",
-					kilocodeOrganizationId: "existing-org",
+					deepflowToken: "test-token",
+					deepflowOrganizationId: "existing-org",
 				},
 				currentApiConfigName: "default",
 			})
@@ -324,16 +324,16 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 		it("should reset flag on token change", async () => {
 			// Mock existing configuration with a different token
 			mockProviderSettingsManager.getProfile.mockResolvedValueOnce({
-				kilocodeToken: "old-token",
-				kilocodeOrganizationId: "org-1",
+				deepflowToken: "old-token",
+				deepflowOrganizationId: "org-1",
 			})
 
 			await webviewMessageHandler(mockProvider, {
 				type: "upsertApiConfiguration",
 				text: "default",
 				apiConfiguration: {
-					kilocodeToken: "new-token",
-					kilocodeOrganizationId: "org-1",
+					deepflowToken: "new-token",
+					deepflowOrganizationId: "org-1",
 				},
 			})
 
@@ -342,24 +342,24 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 
 			// Verify organization ID was cleared
 			expect(mockUpsertProviderProfile).toHaveBeenCalledWith("default", {
-				kilocodeToken: "new-token",
-				kilocodeOrganizationId: undefined,
+				deepflowToken: "new-token",
+				deepflowOrganizationId: undefined,
 			})
 		})
 
 		it("should NOT reset flag if token stays the same", async () => {
 			// Mock existing configuration with the same token
 			mockProviderSettingsManager.getProfile.mockResolvedValueOnce({
-				kilocodeToken: "same-token",
-				kilocodeOrganizationId: "org-1",
+				deepflowToken: "same-token",
+				deepflowOrganizationId: "org-1",
 			})
 
 			await webviewMessageHandler(mockProvider, {
 				type: "upsertApiConfiguration",
 				text: "default",
 				apiConfiguration: {
-					kilocodeToken: "same-token",
-					kilocodeOrganizationId: "org-1",
+					deepflowToken: "same-token",
+					deepflowOrganizationId: "org-1",
 				},
 			})
 
@@ -370,14 +370,14 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 		it("should NOT reset flag if previous token was undefined", async () => {
 			// Mock existing configuration with no token
 			mockProviderSettingsManager.getProfile.mockResolvedValueOnce({
-				kilocodeToken: undefined,
+				deepflowToken: undefined,
 			})
 
 			await webviewMessageHandler(mockProvider, {
 				type: "upsertApiConfiguration",
 				text: "default",
 				apiConfiguration: {
-					kilocodeToken: "new-token",
+					deepflowToken: "new-token",
 				},
 			})
 
@@ -411,7 +411,7 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 				payload: {
 					success: true,
 					data: expect.objectContaining({
-						kilocodeToken: "test-token",
+						deepflowToken: "test-token",
 						organizations: mockProfileData.organizations,
 					}),
 				},
@@ -500,8 +500,8 @@ describe("webviewMessageHandler - Automatic Organization Switching", () => {
 
 			// Verify first organization was selected (index 0)
 			expect(mockUpsertProviderProfile).toHaveBeenCalledWith("default", {
-				kilocodeToken: "test-token",
-				kilocodeOrganizationId: "org-1",
+				deepflowToken: "test-token",
+				deepflowOrganizationId: "org-1",
 			})
 
 			// Verify log message mentions the correct organization

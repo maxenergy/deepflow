@@ -1,7 +1,7 @@
 {
-	"extension.displayName": "Kilo Code Nightly",
-	"views.contextMenu.label": "Kilo Code Nightly",
-	"views.terminalMenu.label": "Kilo Code Nightly",
-	"views.activitybar.title": "Kilo Code Nightly",
-	"configuration.title": "Kilo Code Nightly"
+	"extension.displayName": "DeepFlow Nightly",
+	"views.contextMenu.label": "DeepFlow Nightly",
+	"views.terminalMenu.label": "DeepFlow Nightly",
+	"views.activitybar.title": "DeepFlow Nightly",
+	"configuration.title": "DeepFlow Nightly"
 }

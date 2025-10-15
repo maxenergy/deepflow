@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.terminal
+package ai.deepflow.jetbrains.terminal
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
@@ -14,10 +14,10 @@ import com.intellij.openapi.wm.ToolWindowManager
 import com.intellij.terminal.JBTerminalWidget
 import com.intellij.terminal.ui.TerminalWidget
 import com.pty4j.PtyProcess
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.ipc.proxy.IRPCProtocol
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostTerminalShellIntegrationProxy
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ShellLaunchConfigDto
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.ipc.proxy.IRPCProtocol
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostTerminalShellIntegrationProxy
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ShellLaunchConfigDto
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

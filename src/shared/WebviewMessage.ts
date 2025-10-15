@@ -9,10 +9,10 @@ import {
 	type ShareVisibility,
 	type QueuedMessage,
 	marketplaceItemSchema,
-	// kilocode_change start
+	// deepflow_change start
 	CommitRange,
 	HistoryItem,
-	// kilocode_change end
+	// deepflow_change end
 } from "@roo-code/types"
 
 import { Mode } from "./modes"
@@ -22,7 +22,7 @@ export type ClineAskResponse =
 	| "noButtonClicked"
 	| "messageResponse"
 	| "objectResponse"
-	| "retry_clicked" // kilocode_change: Added retry_clicked for payment required dialog
+	| "retry_clicked" // deepflow_change: Added retry_clicked for payment required dialog
 
 export type PromptMode = Mode | "enhance"
 
@@ -126,8 +126,8 @@ export interface WebviewMessage {
 		| "toggleMcpServer"
 		| "updateMcpTimeout"
 		| "fuzzyMatchThreshold"
-		| "morphApiKey" // kilocode_change: Morph fast apply - global setting
-		| "fastApplyModel" // kilocode_change: Fast Apply model selection
+		| "morphApiKey" // deepflow_change: Morph fast apply - global setting
+		| "fastApplyModel" // deepflow_change: Fast Apply model selection
 		| "writeDelayMs"
 		| "diagnosticsEnabled"
 		| "enhancePrompt"
@@ -163,9 +163,9 @@ export interface WebviewMessage {
 		| "copySystemPrompt"
 		| "systemPrompt"
 		| "enhancementApiConfigId"
-		| "commitMessageApiConfigId" // kilocode_change
-		| "terminalCommandApiConfigId" // kilocode_change
-		| "ghostServiceSettings" // kilocode_change
+		| "commitMessageApiConfigId" // deepflow_change
+		| "terminalCommandApiConfigId" // deepflow_change
+		| "ghostServiceSettings" // deepflow_change
 		| "includeTaskHistoryInEnhance"
 		| "updateExperimental"
 		| "autoApprovalEnabled"
@@ -175,13 +175,13 @@ export interface WebviewMessage {
 		| "openCustomModesSettings"
 		| "checkpointDiff"
 		| "checkpointRestore"
-		| "seeNewChanges" // kilocode_change
+		| "seeNewChanges" // deepflow_change
 		| "deleteMcpServer"
 		| "maxOpenTabsContext"
 		| "maxWorkspaceFiles"
 		| "humanRelayResponse"
 		| "humanRelayCancel"
-		| "insertTextToChatArea" // kilocode_change
+		| "insertTextToChatArea" // deepflow_change
 		| "browserToolEnabled"
 		| "codebaseIndexEnabled"
 		| "telemetrySetting"
@@ -194,33 +194,33 @@ export interface WebviewMessage {
 		| "maxImageFileSize"
 		| "maxTotalImageSize"
 		| "maxConcurrentFileReads"
-		| "allowVeryLargeReads" // kilocode_change
+		| "allowVeryLargeReads" // deepflow_change
 		| "includeDiagnosticMessages"
 		| "maxDiagnosticMessages"
 		| "searchFiles"
 		| "setHistoryPreviewCollapsed"
-		| "showFeedbackOptions" // kilocode_change
+		| "showFeedbackOptions" // deepflow_change
 		| "toggleApiConfigPin"
-		| "fetchMcpMarketplace" // kilocode_change
-		| "silentlyRefreshMcpMarketplace" // kilocode_change
-		| "fetchLatestMcpServersFromHub" // kilocode_change
-		| "downloadMcp" // kilocode_change
-		| "showSystemNotification" // kilocode_change
-		| "showAutoApproveMenu" // kilocode_change
-		| "reportBug" // kilocode_change
-		| "profileButtonClicked" // kilocode_change
-		| "fetchProfileDataRequest" // kilocode_change
-		| "profileDataResponse" // kilocode_change
-		| "fetchBalanceDataRequest" // kilocode_change
-		| "shopBuyCredits" // kilocode_change
-		| "balanceDataResponse" // kilocode_change
-		| "updateProfileData" // kilocode_change
-		| "condense" // kilocode_change
-		| "toggleWorkflow" // kilocode_change
-		| "refreshRules" // kilocode_change
-		| "toggleRule" // kilocode_change
-		| "createRuleFile" // kilocode_change
-		| "deleteRuleFile" // kilocode_change
+		| "fetchMcpMarketplace" // deepflow_change
+		| "silentlyRefreshMcpMarketplace" // deepflow_change
+		| "fetchLatestMcpServersFromHub" // deepflow_change
+		| "downloadMcp" // deepflow_change
+		| "showSystemNotification" // deepflow_change
+		| "showAutoApproveMenu" // deepflow_change
+		| "reportBug" // deepflow_change
+		| "profileButtonClicked" // deepflow_change
+		| "fetchProfileDataRequest" // deepflow_change
+		| "profileDataResponse" // deepflow_change
+		| "fetchBalanceDataRequest" // deepflow_change
+		| "shopBuyCredits" // deepflow_change
+		| "balanceDataResponse" // deepflow_change
+		| "updateProfileData" // deepflow_change
+		| "condense" // deepflow_change
+		| "toggleWorkflow" // deepflow_change
+		| "refreshRules" // deepflow_change
+		| "toggleRule" // deepflow_change
+		| "createRuleFile" // deepflow_change
+		| "deleteRuleFile" // deepflow_change
 		| "hasOpenedModeSelector"
 		| "cloudButtonClicked"
 		| "rooCloudSignIn"
@@ -231,24 +231,24 @@ export interface WebviewMessage {
 		| "condenseTaskContextRequest"
 		| "requestIndexingStatus"
 		| "startIndexing"
-		| "cancelIndexing" // kilocode_change
+		| "cancelIndexing" // deepflow_change
 		| "clearIndexData"
 		| "indexingStatusUpdate"
 		| "indexCleared"
 		| "focusPanelRequest"
 		| "profileThresholds"
 		| "setHistoryPreviewCollapsed"
-		| "clearUsageData" // kilocode_change
-		| "getUsageData" // kilocode_change
-		| "usageDataResponse" // kilocode_change
-		| "showTaskTimeline" // kilocode_change
-		| "showTimestamps" // kilocode_change
-		| "hideCostBelowThreshold" // kilocode_change
-		| "toggleTaskFavorite" // kilocode_change
-		| "fixMermaidSyntax" // kilocode_change
-		| "mermaidFixResponse" // kilocode_change
-		| "openGlobalKeybindings" // kilocode_change
-		| "getKeybindings" // kilocode_change
+		| "clearUsageData" // deepflow_change
+		| "getUsageData" // deepflow_change
+		| "usageDataResponse" // deepflow_change
+		| "showTaskTimeline" // deepflow_change
+		| "showTimestamps" // deepflow_change
+		| "hideCostBelowThreshold" // deepflow_change
+		| "toggleTaskFavorite" // deepflow_change
+		| "fixMermaidSyntax" // deepflow_change
+		| "mermaidFixResponse" // deepflow_change
+		| "openGlobalKeybindings" // deepflow_change
+		| "getKeybindings" // deepflow_change
 		| "setReasoningBlockCollapsed"
 		| "openExternal"
 		| "filterMarketplaceItems"
@@ -262,11 +262,11 @@ export interface WebviewMessage {
 		| "fetchMarketplaceData"
 		| "switchTab"
 		| "profileThresholds"
-		| "editMessage" // kilocode_change
-		| "systemNotificationsEnabled" // kilocode_change
-		| "dismissNotificationId" // kilocode_change
-		| "tasksByIdRequest" // kilocode_change
-		| "taskHistoryRequest" // kilocode_change
+		| "editMessage" // deepflow_change
+		| "systemNotificationsEnabled" // deepflow_change
+		| "dismissNotificationId" // deepflow_change
+		| "tasksByIdRequest" // deepflow_change
+		| "taskHistoryRequest" // deepflow_change
 		| "shareTaskSuccess"
 		| "exportMode"
 		| "exportModeResult"
@@ -276,7 +276,7 @@ export interface WebviewMessage {
 		| "checkRulesDirectoryResult"
 		| "saveCodeIndexSettingsAtomic"
 		| "requestCodeIndexSecretStatus"
-		| "fetchKilocodeNotifications"
+		| "fetchDeepflowNotifications"
 		| "requestCommands"
 		| "openCommandFile"
 		| "deleteCommand"
@@ -305,7 +305,7 @@ export interface WebviewMessage {
 	value?: number
 	commands?: string[]
 	audioType?: AudioType
-	// kilocode_change begin
+	// deepflow_change begin
 	notificationOptions?: {
 		title?: string
 		subtitle?: string
@@ -314,15 +314,15 @@ export interface WebviewMessage {
 	mcpId?: string
 	toolNames?: string[]
 	autoApprove?: boolean
-	workflowPath?: string // kilocode_change
-	enabled?: boolean // kilocode_change
-	rulePath?: string // kilocode_change
-	isGlobal?: boolean // kilocode_change
-	filename?: string // kilocode_change
-	ruleType?: string // kilocode_change
-	notificationId?: string // kilocode_change
-	commandIds?: string[] // kilocode_change: For getKeybindings
-	// kilocode_change end
+	workflowPath?: string // deepflow_change
+	enabled?: boolean // deepflow_change
+	rulePath?: string // deepflow_change
+	isGlobal?: boolean // deepflow_change
+	filename?: string // deepflow_change
+	ruleType?: string // deepflow_change
+	notificationId?: string // deepflow_change
+	commandIds?: string[] // deepflow_change: For getKeybindings
+	// deepflow_change end
 	serverName?: string
 	toolName?: string
 	alwaysAllow?: boolean
@@ -386,7 +386,7 @@ export interface WebviewMessage {
 	}
 }
 
-// kilocode_change begin
+// deepflow_change begin
 export type OrganizationRole = "owner" | "admin" | "member"
 
 export type UserOrganizationWithApiKey = {
@@ -398,7 +398,7 @@ export type UserOrganizationWithApiKey = {
 }
 
 export type ProfileData = {
-	kilocodeToken: string
+	deepflowToken: string
 	user: {
 		id: string
 		name: string
@@ -450,7 +450,7 @@ export interface TaskHistoryResponsePayload {
 	pageIndex: number
 	pageCount: number
 }
-// kilocode_change end
+// deepflow_change end
 
 export const checkoutDiffPayloadSchema = z.object({
 	ts: z.number(),
@@ -489,13 +489,13 @@ export type InstallMarketplaceItemWithParametersPayload = z.infer<
 >
 
 export type WebViewMessagePayload =
-	// kilocode_change start
+	// deepflow_change start
 	| ProfileDataResponsePayload
 	| BalanceDataResponsePayload
 	| SeeNewChangesPayload
 	| TasksByIdRequestPayload
 	| TaskHistoryRequestPayload
-	// kilocode_change end
+	// deepflow_change end
 	| CheckpointDiffPayload
 	| CheckpointRestorePayload
 	| IndexingStatusPayload

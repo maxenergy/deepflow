@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -47,7 +47,7 @@ interface MainThreadSecretStateShape : Disposable {
 
 /**
  * Implementation of the secret state management service.
- * Stores secrets in ~/.kilocode/secrets.json file.
+ * Stores secrets in ~/.deepflow/secrets.json file.
  */
 class MainThreadSecretState : MainThreadSecretStateShape {
     private val logger = Logger.getInstance(MainThreadSecretState::class.java)
@@ -55,7 +55,7 @@ class MainThreadSecretState : MainThreadSecretStateShape {
     private val mutex = Mutex()
     
     // Configuration file path
-    private val secretsDir = File(System.getProperty("user.home"), ".kilocode")
+    private val secretsDir = File(System.getProperty("user.home"), ".deepflow")
     private val secretsFile = File(secretsDir, "secrets.json")
     
     init {

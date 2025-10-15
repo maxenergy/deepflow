@@ -1,11 +1,11 @@
 {
-	"name": "@kilocode/cli",
+	"name": "@deepflow/cli",
 	"version": "0.0.2-alpha.2",
 	"description": "Terminal User Interface for Kilo Code",
 	"type": "module",
 	"main": "index.js",
 	"bin": {
-		"kilocode": "index.js",
+		"deepflow": "index.js",
 		"kilo": "index.js"
 	},
 	"dependencies": {
@@ -115,17 +115,17 @@
 	"engines": {
 		"node": ">=20.19.2"
 	},
-	"keywords": ["cli", "tui", "terminal", "ai", "assistant", "kilocode", "kilo", "ink"],
+	"keywords": ["cli", "tui", "terminal", "ai", "assistant", "deepflow", "kilo", "ink"],
 	"author": {
 		"name": "Kilo Code"
 	},
-	"homepage": "https://kilocode.ai/cli",
+	"homepage": "https://deepflow.ai/cli",
 	"bugs": {
-		"url": "https://github.com/Kilo-Org/kilocode/issues"
+		"url": "https://github.com/Kilo-Org/deepflow/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Kilo-Org/kilocode.git",
+		"url": "git+https://github.com/Kilo-Org/deepflow.git",
 		"directory": "cli"
 	},
 	"license": "Apache-2.0",

@@ -5,7 +5,7 @@
 		"clean": {
 			"cache": false
 		},
-		"clean:resource-kilocode": {
+		"clean:resource-deepflow": {
 			"cache": false
 		},
 		"clean:resource-host": {
@@ -17,16 +17,16 @@
 		"clean:resource-nodemodules": {
 			"cache": false
 		},
-		"clean:kilocode": {
+		"clean:deepflow": {
 			"cache": false
 		},
-		"copy:kilocode": {
+		"copy:deepflow": {
 			"cache": false,
-			"dependsOn": ["clean:kilocode", "kilo-code#vsix:unpacked"]
+			"dependsOn": ["clean:deepflow", "kilo-code#vsix:unpacked"]
 		},
-		"copy:resource-kilocode": {
+		"copy:resource-deepflow": {
 			"cache": false,
-			"dependsOn": ["clean:resource-kilocode", "kilo-code#vsix:unpacked"]
+			"dependsOn": ["clean:resource-deepflow", "kilo-code#vsix:unpacked"]
 		},
 		"copy:resource-host": {
 			"cache": false,
@@ -73,8 +73,8 @@
 			"dependsOn": [
 				"sync:version",
 				"sync:changelog",
-				"copy:kilocode",
-				"copy:resource-kilocode",
+				"copy:deepflow",
+				"copy:resource-deepflow",
 				"copy:resource-host",
 				"copy:resource-logs",
 				"copy:resource-nodemodules",
@@ -88,8 +88,8 @@
 			"dependsOn": [
 				"sync:version",
 				"sync:changelog",
-				"copy:kilocode",
-				"copy:resource-kilocode",
+				"copy:deepflow",
+				"copy:resource-deepflow",
 				"copy:resource-host",
 				"copy:resource-logs",
 				"copy:resource-nodemodules",

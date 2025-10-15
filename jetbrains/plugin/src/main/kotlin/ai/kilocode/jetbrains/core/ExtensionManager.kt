@@ -3,16 +3,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 import com.google.gson.Gson
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
-import ai.kilocode.jetbrains.ipc.proxy.IRPCProtocol
-import ai.kilocode.jetbrains.ipc.proxy.ProxyIdentifier
-import ai.kilocode.jetbrains.ipc.proxy.createProxyIdentifier
-import ai.kilocode.jetbrains.util.URI
-import ai.kilocode.jetbrains.util.toCompletableFuture
+import ai.deepflow.jetbrains.ipc.proxy.IRPCProtocol
+import ai.deepflow.jetbrains.ipc.proxy.ProxyIdentifier
+import ai.deepflow.jetbrains.ipc.proxy.createProxyIdentifier
+import ai.deepflow.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.toCompletableFuture
 import java.io.File
 import java.nio.file.Paths
 import java.util.concurrent.CompletableFuture

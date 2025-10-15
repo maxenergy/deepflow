@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-code/jetbrains-plugin",
+	"name": "@deep-flow/jetbrains-plugin",
 	"license": "Apache-2.0",
 	"type": "module",
 	"devDependencies": {
@@ -14,10 +14,10 @@
 		"run:bundle": "./gradlew runIde -PdebugMode=release",
 		"bundle": "./gradlew buildPlugin -PdebugMode=release",
 		"bundle:name": "node scripts/get_bundle_name.js",
-		"clean:kilocode": "npx del-cli ./plugins/kilocode --force && npx mkdirp ./plugins/kilocode",
-		"copy:kilocode": "npx cpy '../../bin-unpacked/extension/**' './plugins/kilocode/extension' --parents",
-		"clean:resource-kilocode": "npx del-cli ../resources/kilocode --force",
-		"copy:resource-kilocode": "npx cpy '../../bin-unpacked/extension/**' '../resources/kilocode' --parents",
+		"clean:deepflow": "npx del-cli ./plugins/deepflow --force && npx mkdirp ./plugins/deepflow",
+		"copy:deepflow": "npx cpy '../../bin-unpacked/extension/**' './plugins/deepflow/extension' --parents",
+		"clean:resource-deepflow": "npx del-cli ../resources/deepflow --force",
+		"copy:resource-deepflow": "npx cpy '../../bin-unpacked/extension/**' '../resources/deepflow' --parents",
 		"clean:resource-host": "npx del-cli ../resources/runtime --force",
 		"copy:resource-host": "npx cpy '../host/dist/**' '../resources/runtime' --parents",
 		"clean:resource-logs": "npx del-cli ../resources/logs --force",

@@ -328,7 +328,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			expect(cline.consecutiveMistakeLimit).toBe(3)
@@ -341,7 +341,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 5,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			expect(cline.consecutiveMistakeLimit).toBe(5)
@@ -354,7 +354,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 0,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			expect(cline.consecutiveMistakeLimit).toBe(0)
@@ -367,7 +367,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 0,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// The toolRepetitionDetector should be initialized with 0 for unlimited mode
@@ -383,7 +383,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 5,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// The toolRepetitionDetector should be initialized with the same limit
@@ -1114,11 +1114,11 @@ describe("Cline", () => {
 				await parentIterator.next()
 
 				// Simulate time passing (more than rate limit)
-				// kilocode_change start: use performance instead of Date
+				// deepflow_change start: use performance instead of Date
 				const originalPerformanceNow = performance.now
 				const mockTime = performance.now() + (mockApiConfig.rateLimitSeconds + 1) * 1000
 				performance.now = vi.fn(() => mockTime)
-				// kilocode_change end
+				// deepflow_change end
 
 				// Create a subtask after time has passed
 				const child = new Task({
@@ -1140,9 +1140,9 @@ describe("Cline", () => {
 				// Verify no rate limiting was applied
 				expect(mockDelay).not.toHaveBeenCalled()
 
-				// kilocode_change start
+				// deepflow_change start
 				performance.now = originalPerformanceNow
-				// kilocode_change end
+				// deepflow_change end
 			})
 
 			it("should share rate limiting across multiple subtasks", async () => {
@@ -1421,7 +1421,7 @@ describe("Cline", () => {
 					enableDiff: false,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // deepflow_change
 				})
 
 				expect(task.diffEnabled).toBe(false)
@@ -1442,7 +1442,7 @@ describe("Cline", () => {
 					apiConfiguration: anthropicConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // deepflow_change
 				})
 				// Should use anthropic protocol even with non-claude model
 				expect(anthropicTask.apiConfiguration.apiProvider).toBe("anthropic")
@@ -1457,7 +1457,7 @@ describe("Cline", () => {
 					apiConfiguration: openrouterClaudeConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // deepflow_change
 				})
 				expect(openrouterClaudeTask.apiConfiguration.apiProvider).toBe("openrouter")
 
@@ -1471,7 +1471,7 @@ describe("Cline", () => {
 					apiConfiguration: openrouterGptConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // deepflow_change
 				})
 				expect(openrouterGptTask.apiConfiguration.apiProvider).toBe("openrouter")
 
@@ -1494,7 +1494,7 @@ describe("Cline", () => {
 						apiConfiguration: config,
 						task: "test task",
 						startTask: false,
-						context: mockExtensionContext, // kilocode_change
+						context: mockExtensionContext, // deepflow_change
 					})
 					// Verify the model ID contains claude (case-insensitive)
 					expect(modelId.toLowerCase()).toContain("claude")
@@ -1511,7 +1511,7 @@ describe("Cline", () => {
 					apiConfiguration: undefinedProviderConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // deepflow_change
 				})
 				expect(undefinedProviderTask.apiConfiguration.apiProvider).toBeUndefined()
 
@@ -1524,7 +1524,7 @@ describe("Cline", () => {
 					apiConfiguration: noModelConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // deepflow_change
 				})
 				expect(noModelTask.apiConfiguration.apiProvider).toBe("openai")
 			})
@@ -1663,7 +1663,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "initial task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// Ensure provider state returns required fields for attemptApiRequest
@@ -1726,7 +1726,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// Spy on emit method
@@ -1751,7 +1751,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// Mock the dispose method to track cleanup
@@ -1771,7 +1771,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// Cast to TaskLike to ensure interface compliance
@@ -1796,7 +1796,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // deepflow_change
 			})
 
 			// Mock dispose to throw an error

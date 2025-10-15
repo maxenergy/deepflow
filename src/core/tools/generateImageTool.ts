@@ -9,10 +9,10 @@ import { getReadablePath } from "../../utils/path"
 import { isPathOutsideWorkspace } from "../../utils/pathUtils"
 import { EXPERIMENT_IDS, experiments } from "../../shared/experiments"
 import { OpenRouterHandler } from "../../api/providers/openrouter"
-import { KilocodeOpenrouterHandler } from "../../api/providers/kilocode-openrouter"
+import { DeepflowOpenrouterHandler } from "../../api/providers/deepflow-openrouter"
 
 // Hardcoded list of image generation models for now
-const IMAGE_GENERATION_MODELS = ["google/gemini-2.5-flash-image"] // kilocode_change
+const IMAGE_GENERATION_MODELS = ["google/gemini-2.5-flash-image"] // deepflow_change
 
 export async function generateImageTool(
 	cline: Task,
@@ -179,32 +179,32 @@ export async function generateImageTool(
 			}
 
 			// Create a temporary OpenRouter handler with minimal options
-			// kilocode_change start
+			// deepflow_change start
 			const openRouterHandler = openRouterApiKey
 				? new OpenRouterHandler({})
-				: new KilocodeOpenrouterHandler({
-						kilocodeToken: kiloCodeApiKey,
-						kilocodeOrganizationId:
-							cline.apiConfiguration.apiProvider === "kilocode" &&
-							cline.apiConfiguration.kilocodeToken === kiloCodeApiKey
-								? cline.apiConfiguration.kilocodeOrganizationId
+				: new DeepflowOpenrouterHandler({
+						deepflowToken: kiloCodeApiKey,
+						deepflowOrganizationId:
+							cline.apiConfiguration.apiProvider === "deepflow" &&
+							cline.apiConfiguration.deepflowToken === kiloCodeApiKey
+								? cline.apiConfiguration.deepflowOrganizationId
 								: undefined,
 					})
-			// kilocode_change end
+			// deepflow_change end
 
 			// Call the generateImage method with the explicit API key and optional input image
 			const result = await openRouterHandler.generateImage(
 				prompt,
 				selectedModel,
-				// kilocode_change start
+				// deepflow_change start
 				openRouterApiKey ||
 					kiloCodeApiKey ||
 					(() => {
 						throw new Error("Unreachable because of earlier check.")
 					})(),
-				// kilocode_change end
+				// deepflow_change end
 				inputImageData,
-				cline.taskId, // kilocode_change
+				cline.taskId, // deepflow_change
 			)
 
 			if (!result.success) {

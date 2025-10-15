@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.editor.EditorAndDocManager
+import ai.deepflow.jetbrains.editor.EditorAndDocManager
 
 
 interface MainThreadEditorTabsShape {

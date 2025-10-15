@@ -13,7 +13,7 @@ import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { Tab, TabContent, TabHeader } from "@src/components/common/Tab"
 import { Button } from "@src/components/ui"
-import KiloCodeAuth from "../common/KiloCodeAuth"
+import DeepFlowAuth from "../common/DeepFlowAuth"
 import { OrganizationSelector } from "../common/OrganizationSelector"
 
 interface ProfileViewProps {
@@ -35,7 +35,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 		vscode.postMessage({
 			type: "fetchBalanceDataRequest",
 		})
-	}, [apiConfiguration?.kilocodeToken, apiConfiguration?.kilocodeOrganizationId])
+	}, [apiConfiguration?.deepflowToken, apiConfiguration?.deepflowOrganizationId])
 
 	useEffect(() => {
 		const handleMessage = (event: MessageEvent<WebviewMessage>) => {
@@ -83,8 +83,8 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 			text: currentApiConfigName,
 			apiConfiguration: {
 				...apiConfiguration,
-				kilocodeToken: "",
-				kilocodeOrganizationId: undefined,
+				deepflowToken: "",
+				deepflowOrganizationId: undefined,
 			},
 		})
 	}
@@ -126,7 +126,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 	return (
 		<Tab>
 			<TabHeader className="flex justify-between items-center">
-				<h3 className="text-vscode-foreground m-0">{t("kilocode:profile.title")}</h3>
+				<h3 className="text-vscode-foreground m-0">{t("deepflow:profile.title")}</h3>
 				<Button onClick={onDone}>{t("settings:common.done")}</Button>
 			</TabHeader>
 			<TabContent>
@@ -165,17 +165,17 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 								<div className="w-full flex gap-2 flex-col min-[225px]:flex-row">
 									<div className="w-full min-[225px]:w-1/2">
 										<VSCodeButtonLink
-											href="https://kilocode.ai/profile"
+											href="https://deepflow.ai/profile"
 											appearance="primary"
 											className="w-full">
-											{t("kilocode:profile.dashboard")}
+											{t("deepflow:profile.dashboard")}
 										</VSCodeButtonLink>
 									</div>
 									<VSCodeButton
 										appearance="secondary"
 										onClick={handleLogout}
 										className="w-full min-[225px]:w-1/2">
-										{t("kilocode:profile.logOut")}
+										{t("deepflow:profile.logOut")}
 									</VSCodeButton>
 								</div>
 
@@ -183,13 +183,13 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 
 								<div className="w-full flex flex-col items-center">
 									<div className="text-sm text-[var(--vscode-descriptionForeground)] mb-3">
-										{t("kilocode:profile.currentBalance")}
+										{t("deepflow:profile.currentBalance")}
 									</div>
 
 									<div className="text-4xl font-bold text-[var(--vscode-foreground)] mb-6 flex items-center gap-2">
 										{isLoadingBalance ? (
 											<div className="text-[var(--vscode-descriptionForeground)]">
-												{t("kilocode:profile.loading")}
+												{t("deepflow:profile.loading")}
 											</div>
 										) : (
 											balance && (
@@ -211,10 +211,10 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 									</div>
 
 									{/* Buy Credits Section - Only show for personal accounts */}
-									{!apiConfiguration?.kilocodeOrganizationId && (
+									{!apiConfiguration?.deepflowOrganizationId && (
 										<div className="w-full mt-8">
 											<div className="text-lg font-semibold text-[var(--vscode-foreground)] mb-4 text-center">
-												{t("kilocode:profile.shop.title")}
+												{t("deepflow:profile.shop.title")}
 											</div>
 
 											<div className="grid grid-cols-1 min-[300px]:grid-cols-2 gap-3 mb-6">
@@ -229,7 +229,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 														{pkg.popular && (
 															<div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
 																<span className="bg-[var(--vscode-button-background)] text-[var(--vscode-button-foreground)] text-xs px-2 py-1 rounded-full font-medium">
-																	{t("kilocode:profile.shop.popular")}
+																	{t("deepflow:profile.shop.popular")}
 																</span>
 															</div>
 														)}
@@ -239,13 +239,13 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 																${pkg.credits}
 															</div>
 															<div className="text-sm text-[var(--vscode-descriptionForeground)] mb-2">
-																{t("kilocode:profile.shop.credits")}
+																{t("deepflow:profile.shop.credits")}
 															</div>
 															<VSCodeButton
 																appearance={pkg.popular ? "primary" : "secondary"}
 																className="w-full"
 																onClick={handleBuyCredits(pkg.credits)}>
-																{t("kilocode:profile.shop.action")}
+																{t("deepflow:profile.shop.action")}
 															</VSCodeButton>
 														</div>
 													</div>
@@ -254,10 +254,10 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 
 											<div className="text-center">
 												<VSCodeButtonLink
-													href="https://kilocode.ai/profile"
+													href="https://deepflow.ai/profile"
 													appearance="secondary"
 													className="text-sm">
-													{t("kilocode:profile.shop.viewAll")}
+													{t("deepflow:profile.shop.viewAll")}
 												</VSCodeButtonLink>
 											</div>
 										</div>
@@ -266,7 +266,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ onDone }) => {
 							</div>
 						) : (
 							<div className="flex flex-col items-center pr-3">
-								<KiloCodeAuth className="w-full" />
+								<DeepFlowAuth className="w-full" />
 							</div>
 						)}
 					</div>

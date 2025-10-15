@@ -262,14 +262,14 @@ vi.mock("@src/components/ui/hooks/useSelectedModel", () => ({
 			}
 		}
 	}),
-	// kilocode_change start
+	// deepflow_change start
 	useModelProviders: vi.fn(() => ({
 		data: {
 			openai: { id: "openai", name: "OpenAI" },
 			anthropic: { id: "anthropic", name: "Anthropic" },
 		},
 	})),
-	// kilocode_change end
+	// deepflow_change end
 }))
 
 const renderApiOptions = (props: Partial<ApiOptionsProps> = {}) => {
@@ -352,7 +352,7 @@ describe("ApiOptions", () => {
 		// it's included in the ApiOptions component when appropriate.
 	})
 
-	// kilocode_change: skip, we use a custom provider select component
+	// deepflow_change: skip, we use a custom provider select component
 	it.skip("filters providers by search input and shows no match message when appropriate", () => {
 		renderApiOptions({
 			apiConfiguration: {},

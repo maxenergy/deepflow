@@ -19,10 +19,10 @@ import type {
 import { GitCommit } from "../utils/git"
 
 import { McpServer } from "./mcp"
-import { McpMarketplaceCatalog, McpDownloadResponse } from "./kilocode/mcp"
+import { McpMarketplaceCatalog, McpDownloadResponse } from "./deepflow/mcp"
 import { Mode } from "./modes"
 import { ModelRecord, RouterModels } from "./api"
-// kilocode_change start
+// deepflow_change start
 import {
 	ProfileDataResponsePayload,
 	BalanceDataResponsePayload,
@@ -30,8 +30,8 @@ import {
 	TasksByIdResponsePayload,
 } from "./WebviewMessage"
 import { ClineRulesToggles } from "./cline-rules"
-import { KiloCodeWrapperProperties } from "./kilocode/wrapper"
-// kilocode_change end
+import { DeepFlowWrapperProperties } from "./deepflow/wrapper"
+// deepflow_change end
 
 // Command interface for frontend/backend communication
 export interface Command {
@@ -106,7 +106,7 @@ export interface ExtensionMessage {
 		| "showHumanRelayDialog"
 		| "humanRelayResponse"
 		| "humanRelayCancel"
-		| "insertTextToChatArea" // kilocode_change
+		| "insertTextToChatArea" // deepflow_change
 		| "browserToolEnabled"
 		| "browserConnectionResult"
 		| "remoteBrowserEnabled"
@@ -115,66 +115,66 @@ export interface ExtensionMessage {
 		| "maxReadFileLine"
 		| "fileSearchResults"
 		| "toggleApiConfigPin"
-		| "mcpMarketplaceCatalog" // kilocode_change
-		| "mcpDownloadDetails" // kilocode_change
-		| "showSystemNotification" // kilocode_change
-		| "openInBrowser" // kilocode_change
+		| "mcpMarketplaceCatalog" // deepflow_change
+		| "mcpDownloadDetails" // deepflow_change
+		| "showSystemNotification" // deepflow_change
+		| "openInBrowser" // deepflow_change
 		| "acceptInput"
-		| "focusChatInput" // kilocode_change
+		| "focusChatInput" // deepflow_change
 		| "setHistoryPreviewCollapsed"
 		| "commandExecutionStatus"
 		| "mcpExecutionStatus"
 		| "vsCodeSetting"
-		| "profileDataResponse" // kilocode_change
-		| "balanceDataResponse" // kilocode_change
-		| "updateProfileData" // kilocode_change
+		| "profileDataResponse" // deepflow_change
+		| "balanceDataResponse" // deepflow_change
+		| "updateProfileData" // deepflow_change
 		| "authenticatedUser"
 		| "condenseTaskContextResponse"
 		| "singleRouterModelFetchResponse"
 		| "indexingStatusUpdate"
 		| "indexCleared"
 		| "codebaseIndexConfig"
-		| "rulesData" // kilocode_change
+		| "rulesData" // deepflow_change
 		| "marketplaceInstallResult"
 		| "marketplaceRemoveResult"
 		| "marketplaceData"
-		| "mermaidFixResponse" // kilocode_change
-		| "tasksByIdResponse" // kilocode_change
-		| "taskHistoryResponse" // kilocode_change
+		| "mermaidFixResponse" // deepflow_change
+		| "tasksByIdResponse" // deepflow_change
+		| "taskHistoryResponse" // deepflow_change
 		| "shareTaskSuccess"
 		| "codeIndexSettingsSaved"
 		| "codeIndexSecretStatus"
 		| "showDeleteMessageDialog"
 		| "showEditMessageDialog"
-		| "kilocodeNotificationsResponse" // kilocode_change
-		| "usageDataResponse" // kilocode_change
-		| "keybindingsResponse" // kilocode_change
+		| "deepflowNotificationsResponse" // deepflow_change
+		| "usageDataResponse" // deepflow_change
+		| "keybindingsResponse" // deepflow_change
 		| "commands"
 		| "insertTextIntoTextarea"
 		| "dismissedUpsells"
-		| "showTimestamps" // kilocode_change
+		| "showTimestamps" // deepflow_change
 		| "organizationSwitchResult"
 	text?: string
-	// kilocode_change start
+	// deepflow_change start
 	payload?:
 		| ProfileDataResponsePayload
 		| BalanceDataResponsePayload
 		| TasksByIdResponsePayload
 		| TaskHistoryResponsePayload
-	// kilocode_change end
+	// deepflow_change end
 	action?:
 		| "chatButtonClicked"
 		| "mcpButtonClicked"
 		| "settingsButtonClicked"
 		| "historyButtonClicked"
 		| "promptsButtonClicked"
-		| "profileButtonClicked" // kilocode_change
+		| "profileButtonClicked" // deepflow_change
 		| "marketplaceButtonClicked"
 		| "cloudButtonClicked"
 		| "didBecomeVisible"
 		| "focusInput"
 		| "switchTab"
-		| "focusChatInput" // kilocode_change
+		| "focusChatInput" // deepflow_change
 		| "toggleAutoApprove"
 	invoke?: "newChat" | "sendMessage" | "primaryButtonClick" | "secondaryButtonClick" | "setChatBoxMessage"
 	state?: ExtensionState
@@ -220,15 +220,15 @@ export interface ExtensionMessage {
 	promptText?: string
 	results?: { path: string; type: "file" | "folder"; label?: string }[]
 	error?: string
-	mcpMarketplaceCatalog?: McpMarketplaceCatalog // kilocode_change
-	mcpDownloadDetails?: McpDownloadResponse // kilocode_change
+	mcpMarketplaceCatalog?: McpMarketplaceCatalog // deepflow_change
+	mcpDownloadDetails?: McpDownloadResponse // deepflow_change
 	notificationOptions?: {
 		title?: string
 		subtitle?: string
 		message: string
-	} // kilocode_change
-	url?: string // kilocode_change
-	keybindings?: Record<string, string> // kilocode_change
+	} // deepflow_change
+	url?: string // deepflow_change
+	keybindings?: Record<string, string> // deepflow_change
 	setting?: string
 	value?: any
 	hasContent?: boolean // For checkRulesDirectoryResult
@@ -236,7 +236,7 @@ export interface ExtensionMessage {
 	userInfo?: CloudUserInfo
 	organizationAllowList?: OrganizationAllowList
 	tab?: string
-	// kilocode_change: Rules data
+	// deepflow_change: Rules data
 	globalRules?: ClineRulesToggles
 	localRules?: ClineRulesToggles
 	globalWorkflows?: ClineRulesToggles
@@ -244,7 +244,7 @@ export interface ExtensionMessage {
 	marketplaceItems?: MarketplaceItem[]
 	organizationMcps?: MarketplaceItem[]
 	marketplaceInstalledMetadata?: MarketplaceInstalledMetadata
-	fixedCode?: string | null // For mermaidFixResponse // kilocode_change
+	fixedCode?: string | null // For mermaidFixResponse // deepflow_change
 	errors?: string[]
 	visibility?: ShareVisibility
 	rulesFolderPath?: string
@@ -252,7 +252,7 @@ export interface ExtensionMessage {
 	messageTs?: number
 	hasCheckpoint?: boolean
 	context?: string
-	// kilocode_change start: Notifications
+	// deepflow_change start: Notifications
 	notifications?: Array<{
 		id: string
 		title: string
@@ -262,7 +262,7 @@ export interface ExtensionMessage {
 			actionURL: string
 		}
 	}>
-	// kilocode_change end
+	// deepflow_change end
 	commands?: Command[]
 	queuedMessages?: QueuedMessage[]
 	list?: string[] // For dismissedUpsells
@@ -301,8 +301,8 @@ export type ExtensionState = Pick<
 	| "allowedMaxCost"
 	| "browserToolEnabled"
 	| "browserViewportSize"
-	| "showAutoApproveMenu" // kilocode_change
-	| "hideCostBelowThreshold" // kilocode_change
+	| "showAutoApproveMenu" // deepflow_change
+	| "hideCostBelowThreshold" // deepflow_change
 	| "screenshotQuality"
 	| "remoteBrowserEnabled"
 	| "cachedChromeHostUrl"
@@ -317,7 +317,7 @@ export type ExtensionState = Pick<
 	// | "showRooIgnoredFiles" // Optional in GlobalSettings, required here.
 	// | "maxReadFileLine" // Optional in GlobalSettings, required here.
 	| "maxConcurrentFileReads" // Optional in GlobalSettings, required here.
-	| "allowVeryLargeReads" // kilocode_change
+	| "allowVeryLargeReads" // deepflow_change
 	| "terminalOutputLineLimit"
 	| "terminalOutputCharacterLimit"
 	| "terminalShellIntegrationTimeout"
@@ -332,8 +332,8 @@ export type ExtensionState = Pick<
 	| "diagnosticsEnabled"
 	| "diffEnabled"
 	| "fuzzyMatchThreshold"
-	| "morphApiKey" // kilocode_change: Morph fast apply - global setting
-	| "fastApplyModel" // kilocode_change: Fast Apply model selection
+	| "morphApiKey" // deepflow_change: Morph fast apply - global setting
+	| "fastApplyModel" // deepflow_change: Fast Apply model selection
 	// | "experiments" // Optional in GlobalSettings, required here.
 	| "language"
 	// | "telemetrySetting" // Optional in GlobalSettings, required here.
@@ -345,20 +345,20 @@ export type ExtensionState = Pick<
 	| "customModePrompts"
 	| "customSupportPrompts"
 	| "enhancementApiConfigId"
-	| "localWorkflowToggles" // kilocode_change
-	| "globalRulesToggles" // kilocode_change
-	| "localRulesToggles" // kilocode_change
-	| "globalWorkflowToggles" // kilocode_change
-	| "commitMessageApiConfigId" // kilocode_change
-	| "terminalCommandApiConfigId" // kilocode_change
-	| "dismissedNotificationIds" // kilocode_change
-	| "ghostServiceSettings" // kilocode_change
+	| "localWorkflowToggles" // deepflow_change
+	| "globalRulesToggles" // deepflow_change
+	| "localRulesToggles" // deepflow_change
+	| "globalWorkflowToggles" // deepflow_change
+	| "commitMessageApiConfigId" // deepflow_change
+	| "terminalCommandApiConfigId" // deepflow_change
+	| "dismissedNotificationIds" // deepflow_change
+	| "ghostServiceSettings" // deepflow_change
 	| "condensingApiConfigId"
 	| "customCondensingPrompt"
 	| "codebaseIndexConfig"
 	| "codebaseIndexModels"
 	| "profileThresholds"
-	| "systemNotificationsEnabled" // kilocode_change
+	| "systemNotificationsEnabled" // deepflow_change
 	| "includeDiagnosticMessages"
 	| "maxDiagnosticMessages"
 	| "openRouterImageGenerationSelectedModel"
@@ -371,15 +371,15 @@ export type ExtensionState = Pick<
 	currentTaskTodos?: TodoItem[] // Initial todos for the current task
 	apiConfiguration: ProviderSettings
 	uriScheme?: string
-	uiKind?: string // kilocode_change
+	uiKind?: string // deepflow_change
 
-	kiloCodeWrapperProperties?: KiloCodeWrapperProperties // kilocode_change: Wrapper information
+	kiloCodeWrapperProperties?: DeepFlowWrapperProperties // deepflow_change: Wrapper information
 
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 	shouldShowAnnouncement: boolean
 
-	taskHistoryFullLength: number // kilocode_change
-	taskHistoryVersion: number // kilocode_change
+	taskHistoryFullLength: number // deepflow_change
+	taskHistoryVersion: number // deepflow_change
 
 	writeDelayMs: number
 	requestDelaySeconds: number
@@ -387,9 +387,9 @@ export type ExtensionState = Pick<
 	enableCheckpoints: boolean
 	maxOpenTabsContext: number // Maximum number of VSCode open tabs to include in context (0-500)
 	maxWorkspaceFiles: number // Maximum number of files to include in current working directory details (0-500)
-	showRooIgnoredFiles: boolean // Whether to show .kilocodeignore'd files in listings
+	showRooIgnoredFiles: boolean // Whether to show .deepflowignore'd files in listings
 	maxReadFileLine: number // Maximum number of lines to read from a file before truncating
-	showAutoApproveMenu: boolean // kilocode_change: Whether to show the auto-approve menu in the chat view
+	showAutoApproveMenu: boolean // deepflow_change: Whether to show the auto-approve menu in the chat view
 	maxImageFileSize: number // Maximum size of image files to process in MB
 	maxTotalImageSize: number // Maximum total size for all images in a single read operation in MB
 
@@ -410,8 +410,8 @@ export type ExtensionState = Pick<
 	renderContext: "sidebar" | "editor"
 	settingsImportedAt?: number
 	historyPreviewCollapsed?: boolean
-	showTaskTimeline?: boolean // kilocode_change
-	hideCostBelowThreshold?: number // kilocode_change
+	showTaskTimeline?: boolean // deepflow_change
+	hideCostBelowThreshold?: number // deepflow_change
 
 	cloudUserInfo: CloudUserInfo | null
 	cloudIsAuthenticated: boolean
@@ -439,7 +439,7 @@ export type ExtensionState = Pick<
 	remoteControlEnabled: boolean
 	taskSyncEnabled: boolean
 	featureRoomoteControlEnabled: boolean
-	showTimestamps?: boolean // kilocode_change: Show timestamps in chat messages
+	showTimestamps?: boolean // deepflow_change: Show timestamps in chat messages
 }
 
 export interface ClineSayTool {
@@ -498,14 +498,14 @@ export interface ClineSayTool {
 		}>
 	}>
 	question?: string
-	// kilocode_change start
+	// deepflow_change start
 	fastApplyResult?: {
 		description?: string
 		tokensIn?: number
 		tokensOut?: number
 		cost?: number
 	}
-	// kilocode_change end
+	// deepflow_change end
 	imageData?: string // Base64 encoded image data for generated images
 	// Properties for runSlashCommand tool
 	command?: string
@@ -558,10 +558,10 @@ export interface ClineApiReqInfo {
 	cacheWrites?: number
 	cacheReads?: number
 	cost?: number
-	// kilocode_change
+	// deepflow_change
 	usageMissing?: boolean
 	inferenceProvider?: string
-	// kilocode_change end
+	// deepflow_change end
 	cancelReason?: ClineApiReqCancelReason
 	streamingFailedMessage?: string
 	apiProtocol?: "anthropic" | "openai"

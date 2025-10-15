@@ -11,10 +11,10 @@ export interface LLMResponse {
 	tokensUsed?: number
 }
 
-function getKiloBaseUriFromToken(kilocodeToken?: string): string {
-	if (kilocodeToken) {
+function getKiloBaseUriFromToken(deepflowToken?: string): string {
+	if (deepflowToken) {
 		try {
-			const payload_string = kilocodeToken.split(".")[1]
+			const payload_string = deepflowToken.split(".")[1]
 			const payload_json = Buffer.from(payload_string, "base64").toString()
 			const payload = JSON.parse(payload_json)
 			// Note: this is UNTRUSTED, so we need to make sure we're OK with this being manipulated by an attacker
@@ -23,7 +23,7 @@ function getKiloBaseUriFromToken(kilocodeToken?: string): string {
 			console.warn("Failed to get base URL from Kilo Code token")
 		}
 	}
-	return "https://api.kilocode.ai"
+	return "https://api.deepflow.ai"
 }
 
 export class LLMClient {
@@ -32,25 +32,25 @@ export class LLMClient {
 	private openai: OpenAI
 
 	constructor() {
-		this.provider = process.env.LLM_PROVIDER || "kilocode"
+		this.provider = process.env.LLM_PROVIDER || "deepflow"
 		this.model = process.env.LLM_MODEL || "mistralai/codestral-2508"
 
-		if (this.provider !== "kilocode") {
-			throw new Error(`Only kilocode provider is supported. Got: ${this.provider}`)
+		if (this.provider !== "deepflow") {
+			throw new Error(`Only deepflow provider is supported. Got: ${this.provider}`)
 		}
 
-		if (!process.env.KILOCODE_API_KEY) {
-			throw new Error("KILOCODE_API_KEY is required for Kilocode provider")
+		if (!process.env.DEEPFLOW_API_KEY) {
+			throw new Error("DEEPFLOW_API_KEY is required for Deepflow provider")
 		}
 
-		const baseUrl = getKiloBaseUriFromToken(process.env.KILOCODE_API_KEY)
+		const baseUrl = getKiloBaseUriFromToken(process.env.DEEPFLOW_API_KEY)
 
 		this.openai = new OpenAI({
 			baseURL: `${baseUrl}/api/openrouter/`,
-			apiKey: process.env.KILOCODE_API_KEY,
+			apiKey: process.env.DEEPFLOW_API_KEY,
 			defaultHeaders: {
 				...DEFAULT_HEADERS,
-				"X-KILOCODE-TESTER": "SUPPRESS",
+				"X-DEEPFLOW-TESTER": "SUPPRESS",
 			},
 		})
 	}

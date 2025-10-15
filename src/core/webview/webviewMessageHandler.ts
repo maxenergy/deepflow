@@ -4,16 +4,16 @@ import * as os from "os"
 import * as fs from "fs/promises"
 import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
-// kilocode_change start
+// deepflow_change start
 import axios from "axios"
-import { getKiloBaseUriFromToken } from "../../shared/kilocode/token"
+import { getKiloBaseUriFromToken } from "../../shared/deepflow/token"
 import {
 	ProfileData,
 	SeeNewChangesPayload,
 	TaskHistoryRequestPayload,
 	TasksByIdRequestPayload,
 } from "../../shared/WebviewMessage"
-// kilocode_change end
+// deepflow_change end
 
 import {
 	type Language,
@@ -21,10 +21,10 @@ import {
 	type ClineMessage,
 	type TelemetrySetting,
 	TelemetryEventName,
-	// kilocode_change start
+	// deepflow_change start
 	ghostServiceSettingsSchema,
 	fastApplyModelSchema,
-	// kilocode_change end
+	// deepflow_change end
 	UserSettingsConfig,
 } from "@roo-code/types"
 import { CloudService } from "@roo-code/cloud"
@@ -57,8 +57,8 @@ import { discoverChromeHostUrl, tryChromeHostUrl } from "../../services/browser/
 import { searchWorkspaceFiles } from "../../services/search/file-search"
 import { fileExistsAtPath } from "../../utils/fs"
 import { playTts, setTtsEnabled, setTtsSpeed, stopTts } from "../../utils/tts"
-import { showSystemNotification } from "../../integrations/notifications" // kilocode_change
-import { singleCompletionHandler } from "../../utils/single-completion-handler" // kilocode_change
+import { showSystemNotification } from "../../integrations/notifications" // deepflow_change
+import { singleCompletionHandler } from "../../utils/single-completion-handler" // deepflow_change
 import { searchCommits } from "../../utils/git"
 import { exportSettings, importSettingsWithFeedback } from "../config/importExport"
 import { getOpenAiModels } from "../../api/providers/openai"
@@ -71,16 +71,16 @@ import { GetModelsOptions } from "../../shared/api"
 import { generateSystemPrompt } from "./generateSystemPrompt"
 import { getCommand } from "../../utils/commands"
 import { toggleWorkflow, toggleRule, createRuleFile, deleteRuleFile } from "./kilorules"
-import { mermaidFixPrompt } from "../prompts/utilities/mermaid" // kilocode_change
-import { editMessageHandler, fetchKilocodeNotificationsHandler } from "../kilocode/webview/webviewMessageHandlerUtils" // kilocode_change
+import { mermaidFixPrompt } from "../prompts/utilities/mermaid" // deepflow_change
+import { editMessageHandler, fetchDeepflowNotificationsHandler } from "../deepflow/webview/webviewMessageHandlerUtils" // deepflow_change
 
 const ALLOWED_VSCODE_SETTINGS = new Set(["terminal.integrated.inheritEnv"])
 
 import { MarketplaceManager, MarketplaceItemType } from "../../services/marketplace"
 import { setPendingTodoList } from "../tools/updateTodoListTool"
 import { UsageTracker } from "../../utils/usage-tracker"
-import { seeNewChanges } from "../checkpoints/kilocode/seeNewChanges" // kilocode_change
-import { getTaskHistory } from "../../shared/kilocode/getTaskHistory" // kilocode_change
+import { seeNewChanges } from "../checkpoints/deepflow/seeNewChanges" // deepflow_change
+import { getTaskHistory } from "../../shared/deepflow/getTaskHistory" // deepflow_change
 import { fetchAndRefreshOrganizationModesOnStartup, refreshOrganizationModes } from "./kiloWebviewMessgeHandlerHelpers"
 
 export const webviewMessageHandler = async (
@@ -453,17 +453,17 @@ export const webviewMessageHandler = async (
 			const customModes = await provider.customModesManager.getCustomModes()
 			await updateGlobalState("customModes", customModes)
 
-			// kilocode_change start: Fetch organization modes on startup
+			// deepflow_change start: Fetch organization modes on startup
 			// Fetch organization modes on startup if an organization is selected
 			await fetchAndRefreshOrganizationModesOnStartup(provider, updateGlobalState)
-			// kilocode_change end
+			// deepflow_change end
 
 			// Refresh workflow toggles
-			const { refreshWorkflowToggles } = await import("../context/instructions/workflows") // kilocode_change
-			await refreshWorkflowToggles(provider.context, provider.cwd) // kilocode_change
+			const { refreshWorkflowToggles } = await import("../context/instructions/workflows") // deepflow_change
+			await refreshWorkflowToggles(provider.context, provider.cwd) // deepflow_change
 
 			provider.postStateToWebview()
-			provider.postRulesDataToWebview() // kilocode_change: send workflows and rules immediately
+			provider.postRulesDataToWebview() // deepflow_change: send workflows and rules immediately
 			provider.workspaceTracker?.initializeFilePaths() // Don't await.
 
 			getTheme().then((theme) => provider.postMessageToWebview({ type: "theme", text: JSON.stringify(theme) }))
@@ -524,11 +524,11 @@ export const webviewMessageHandler = async (
 				)
 
 			// If user already opted in to telemetry, enable telemetry service
-			provider.getStateToPostToWebview().then(async (/*kilocode_change*/ state) => {
+			provider.getStateToPostToWebview().then(async (/*deepflow_change*/ state) => {
 				const { telemetrySetting } = state
 				const isOptedIn = telemetrySetting !== "disabled"
 				TelemetryService.instance.updateTelemetryState(isOptedIn)
-				await TelemetryService.instance.updateIdentity(state.apiConfiguration.kilocodeToken ?? "") // kilocode_change
+				await TelemetryService.instance.updateIdentity(state.apiConfiguration.deepflowToken ?? "") // deepflow_change
 			})
 
 			provider.isViewLaunched = true
@@ -556,11 +556,11 @@ export const webviewMessageHandler = async (
 				)
 			}
 			break
-		// kilocode_change start
+		// deepflow_change start
 		case "condense":
 			provider.getCurrentTask()?.handleWebviewAskResponse("yesButtonClicked")
 			break
-		// kilocode_change end
+		// deepflow_change end
 		case "customInstructions":
 			await provider.updateCustomInstructions(message.text)
 			break
@@ -797,20 +797,20 @@ export const webviewMessageHandler = async (
 
 			const routerModels: Record<RouterName, ModelRecord> = {
 				openrouter: {},
-				gemini: {}, // kilocode_change
+				gemini: {}, // deepflow_change
 				"vercel-ai-gateway": {},
 				huggingface: {},
 				litellm: {},
-				"kilocode-openrouter": {}, // kilocode_change
+				"deepflow-openrouter": {}, // deepflow_change
 				deepinfra: {},
 				"io-intelligence": {},
 				requesty: {},
 				unbound: {},
 				glama: {},
-				chutes: {}, // kilocode_change
+				chutes: {}, // deepflow_change
 				ollama: {},
 				lmstudio: {},
-				ovhcloud: {}, // kilocode_change
+				ovhcloud: {}, // deepflow_change
 			}
 
 			const safeGetModels = async (options: GetModelsOptions): Promise<ModelRecord> => {
@@ -826,7 +826,7 @@ export const webviewMessageHandler = async (
 				}
 			}
 
-			// kilocode_change start: openrouter auth, kilocode provider
+			// deepflow_change start: openrouter auth, deepflow provider
 			const openRouterApiKey = apiConfiguration.openRouterApiKey || message?.values?.openRouterApiKey
 			const openRouterBaseUrl = apiConfiguration.openRouterBaseUrl || message?.values?.openRouterBaseUrl
 
@@ -835,7 +835,7 @@ export const webviewMessageHandler = async (
 					key: "openrouter",
 					options: { provider: "openrouter", apiKey: openRouterApiKey, baseUrl: openRouterBaseUrl },
 				},
-				// kilocode_change start
+				// deepflow_change start
 				{
 					key: "gemini",
 					options: {
@@ -844,7 +844,7 @@ export const webviewMessageHandler = async (
 						baseUrl: apiConfiguration.googleGeminiBaseUrl,
 					},
 				},
-				// kilocode_change end
+				// deepflow_change end
 				{
 					key: "requesty",
 					options: {
@@ -855,13 +855,13 @@ export const webviewMessageHandler = async (
 				},
 				{ key: "glama", options: { provider: "glama" } },
 				{ key: "unbound", options: { provider: "unbound", apiKey: apiConfiguration.unboundApiKey } },
-				{ key: "chutes", options: { provider: "chutes", apiKey: apiConfiguration.chutesApiKey } }, // kilocode_change
+				{ key: "chutes", options: { provider: "chutes", apiKey: apiConfiguration.chutesApiKey } }, // deepflow_change
 				{
-					key: "kilocode-openrouter",
+					key: "deepflow-openrouter",
 					options: {
-						provider: "kilocode-openrouter",
-						kilocodeToken: apiConfiguration.kilocodeToken,
-						kilocodeOrganizationId: apiConfiguration.kilocodeOrganizationId,
+						provider: "deepflow-openrouter",
+						deepflowToken: apiConfiguration.deepflowToken,
+						deepflowOrganizationId: apiConfiguration.deepflowOrganizationId,
 					},
 				},
 				{ key: "ollama", options: { provider: "ollama", baseUrl: apiConfiguration.ollamaBaseUrl } },
@@ -874,7 +874,7 @@ export const webviewMessageHandler = async (
 						baseUrl: apiConfiguration.deepInfraBaseUrl,
 					},
 				},
-				// kilocode_change start
+				// deepflow_change start
 				{
 					key: "ovhcloud",
 					options: {
@@ -883,9 +883,9 @@ export const webviewMessageHandler = async (
 						baseUrl: apiConfiguration.ovhCloudAiEndpointsBaseUrl,
 					},
 				},
-				// kilocode_change end
+				// deepflow_change end
 			]
-			// kilocode_change end
+			// deepflow_change end
 
 			// Add IO Intelligence if API key is provided.
 			const ioIntelligenceApiKey = apiConfiguration.ioIntelligenceApiKey
@@ -964,7 +964,7 @@ export const webviewMessageHandler = async (
 					provider: "ollama",
 					baseUrl: ollamaApiConfig.ollamaBaseUrl,
 					apiKey: ollamaApiConfig.ollamaApiKey,
-					numCtx: ollamaApiConfig.ollamaNumCtx, // kilocode_change
+					numCtx: ollamaApiConfig.ollamaNumCtx, // deepflow_change
 				})
 
 				if (Object.keys(ollamaModels).length > 0) {
@@ -1061,7 +1061,7 @@ export const webviewMessageHandler = async (
 			}
 
 			break
-		// kilocode_change start
+		// deepflow_change start
 		case "seeNewChanges":
 			const task = provider.getCurrentTask()
 			if (task && message.payload && message.payload) {
@@ -1090,7 +1090,7 @@ export const webviewMessageHandler = async (
 			})
 			break
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "checkpointRestore": {
 			const result = checkoutRestorePayloadSchema.safeParse(message.payload)
 
@@ -1184,7 +1184,7 @@ export const webviewMessageHandler = async (
 			}
 
 			const workspaceFolder = getCurrentCwd()
-			const rooDir = path.join(workspaceFolder, ".kilocode")
+			const rooDir = path.join(workspaceFolder, ".deepflow")
 			const mcpPath = path.join(rooDir, "mcp.json")
 
 			try {
@@ -1297,9 +1297,9 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("enableMcpServerCreation", message.bool ?? true)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change begin
+		// deepflow_change begin
 		case "openGlobalKeybindings":
-			vscode.commands.executeCommand("workbench.action.openGlobalKeybindings", message.text ?? "kilo-code.")
+			vscode.commands.executeCommand("workbench.action.openGlobalKeybindings", message.text ?? "deep-flow.")
 			break
 		case "showSystemNotification":
 			const isSystemNotificationsEnabled = getGlobalState("systemNotificationsEnabled") ?? true
@@ -1320,7 +1320,7 @@ export const webviewMessageHandler = async (
 				vscode.env.openExternal(vscode.Uri.parse(message.url))
 			}
 			break
-		// kilocode_change end
+		// deepflow_change end
 		case "remoteControlEnabled":
 			try {
 				await CloudService.instance.updateUserSettings({ extensionBridgeEnabled: message.bool ?? false })
@@ -1457,7 +1457,7 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("fuzzyMatchThreshold", message.value)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start
+		// deepflow_change start
 		case "morphApiKey":
 			await updateGlobalState("morphApiKey", message.text)
 			await provider.postStateToWebview()
@@ -1468,7 +1468,7 @@ export const webviewMessageHandler = async (
 			await provider.postStateToWebview()
 			break
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "updateVSCodeSetting": {
 			const { setting, value } = message
 
@@ -1738,7 +1738,7 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("maxReadFileLine", message.value)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start
+		// deepflow_change start
 		case "kiloCodeImageApiKey":
 			await provider.contextProxy.setValue("kiloCodeImageApiKey", message.text)
 			await provider.postStateToWebview()
@@ -1763,7 +1763,7 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("allowVeryLargeReads", message.bool ?? false)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end
+		// deepflow_change end
 		case "maxImageFileSize":
 			await updateGlobalState("maxImageFileSize", message.value)
 			await provider.postStateToWebview()
@@ -1814,19 +1814,19 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("enhancementApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start - commitMessageApiConfigId
+		// deepflow_change start - commitMessageApiConfigId
 		case "commitMessageApiConfigId":
 			await updateGlobalState("commitMessageApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end - commitMessageApiConfigId
-		// kilocode_change start - terminalCommandApiConfigId
+		// deepflow_change end - commitMessageApiConfigId
+		// deepflow_change start - terminalCommandApiConfigId
 		case "terminalCommandApiConfigId":
 			await updateGlobalState("terminalCommandApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end - terminalCommandApiConfigId
-		// kilocode_change start - ghostServiceSettings
+		// deepflow_change end - terminalCommandApiConfigId
+		// deepflow_change start - ghostServiceSettings
 		case "ghostServiceSettings":
 			if (!message.values) {
 				return
@@ -1835,9 +1835,9 @@ export const webviewMessageHandler = async (
 			const ghostServiceSettings = ghostServiceSettingsSchema.parse(message.values)
 			await updateGlobalState("ghostServiceSettings", ghostServiceSettings)
 			await provider.postStateToWebview()
-			vscode.commands.executeCommand("kilo-code.ghost.reload")
+			vscode.commands.executeCommand("deep-flow.ghost.reload")
 			break
-		// kilocode_change end
+		// deepflow_change end
 		case "includeTaskHistoryInEnhance":
 			await updateGlobalState("includeTaskHistoryInEnhance", message.bool ?? true)
 			await provider.postStateToWebview()
@@ -1901,7 +1901,7 @@ export const webviewMessageHandler = async (
 						`Error enhancing prompt: ${JSON.stringify(error, Object.getOwnPropertyNames(error), 2)}`,
 					)
 
-					TelemetryService.instance.captureException(error, { context: "enhance_prompt" }) // kilocode_change
+					TelemetryService.instance.captureException(error, { context: "enhance_prompt" }) // deepflow_change
 					vscode.window.showErrorMessage(t("common:errors.enhance_prompt"))
 					await provider.postMessageToWebview({ type: "enhancedPrompt" })
 				}
@@ -1954,7 +1954,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "showFeedbackOptions": {
 			const githubIssuesText = t("common:feedback.githubIssues")
 			const discordText = t("common:feedback.discord")
@@ -1969,15 +1969,15 @@ export const webviewMessageHandler = async (
 			)
 
 			if (answer === githubIssuesText) {
-				await vscode.env.openExternal(vscode.Uri.parse("https://github.com/Kilo-Org/kilocode/issues"))
+				await vscode.env.openExternal(vscode.Uri.parse("https://github.com/Kilo-Org/deepflow/issues"))
 			} else if (answer === discordText) {
 				await vscode.env.openExternal(vscode.Uri.parse("https://discord.gg/fxrhCFGhkP"))
 			} else if (answer === customerSupport) {
-				await vscode.env.openExternal(vscode.Uri.parse("https://kilocode.ai/support"))
+				await vscode.env.openExternal(vscode.Uri.parse("https://deepflow.ai/support"))
 			}
 			break
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "searchFiles": {
 			const workspacePath = getCurrentCwd()
 
@@ -2041,7 +2041,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		case "upsertApiConfiguration":
-			// kilocode_change start: check for kilocodeToken change to remove organizationId and fetch organization modes
+			// deepflow_change start: check for deepflowToken change to remove organizationId and fetch organization modes
 			if (message.text && message.apiConfiguration) {
 				let configToSave = message.apiConfiguration
 				let organizationChanged = false
@@ -2050,33 +2050,33 @@ export const webviewMessageHandler = async (
 					const { ...currentConfig } = await provider.providerSettingsManager.getProfile({
 						name: message.text,
 					})
-					// Only clear organization ID if we actually had a kilocode token before and it's different now
-					const hadPreviousToken = currentConfig.kilocodeToken !== undefined
-					const hasNewToken = message.apiConfiguration.kilocodeToken !== undefined
-					const tokensAreDifferent = currentConfig.kilocodeToken !== message.apiConfiguration.kilocodeToken
+					// Only clear organization ID if we actually had a deepflow token before and it's different now
+					const hadPreviousToken = currentConfig.deepflowToken !== undefined
+					const hasNewToken = message.apiConfiguration.deepflowToken !== undefined
+					const tokensAreDifferent = currentConfig.deepflowToken !== message.apiConfiguration.deepflowToken
 
 					if (hadPreviousToken && hasNewToken && tokensAreDifferent) {
-						configToSave = { ...message.apiConfiguration, kilocodeOrganizationId: undefined }
+						configToSave = { ...message.apiConfiguration, deepflowOrganizationId: undefined }
 						await updateGlobalState("hasPerformedOrganizationAutoSwitch", undefined)
 					}
 
 					organizationChanged =
-						currentConfig.kilocodeOrganizationId !== message.apiConfiguration.kilocodeOrganizationId
+						currentConfig.deepflowOrganizationId !== message.apiConfiguration.deepflowOrganizationId
 
 					if (organizationChanged) {
 						// Fetch organization-specific custom modes
 						await refreshOrganizationModes(message, provider, updateGlobalState)
 
 						// Flush and refetch models
-						await flushModels("kilocode-openrouter")
+						await flushModels("deepflow-openrouter")
 						const models = await getModels({
-							provider: "kilocode-openrouter",
-							kilocodeOrganizationId: message.apiConfiguration.kilocodeOrganizationId,
-							kilocodeToken: message.apiConfiguration.kilocodeToken,
+							provider: "deepflow-openrouter",
+							deepflowOrganizationId: message.apiConfiguration.deepflowOrganizationId,
+							deepflowToken: message.apiConfiguration.deepflowToken,
 						})
 						provider.postMessageToWebview({
 							type: "routerModels",
-							routerModels: { "kilocode-openrouter": models } as Record<RouterName, ModelRecord>,
+							routerModels: { "deepflow-openrouter": models } as Record<RouterName, ModelRecord>,
 						})
 					}
 				} catch (error) {
@@ -2090,7 +2090,7 @@ export const webviewMessageHandler = async (
 					await provider.postStateToWebview()
 				}
 			}
-			// kilocode_change end: check for kilocodeToken change to remove organizationId and fetch organization modes
+			// deepflow_change end: check for deepflowToken change to remove organizationId and fetch organization modes
 			break
 		case "renameApiConfiguration":
 			if (message.values && message.apiConfiguration) {
@@ -2564,37 +2564,37 @@ export const webviewMessageHandler = async (
 			}
 			break
 
-		// kilocode_change_start
+		// deepflow_change_start
 		case "fetchProfileDataRequest":
 			try {
 				const { apiConfiguration, currentApiConfigName } = await provider.getState()
-				const kilocodeToken = apiConfiguration?.kilocodeToken
+				const deepflowToken = apiConfiguration?.deepflowToken
 
-				if (!kilocodeToken) {
-					provider.log("KiloCode token not found in extension state.")
+				if (!deepflowToken) {
+					provider.log("DeepFlow token not found in extension state.")
 					provider.postMessageToWebview({
 						type: "profileDataResponse",
-						payload: { success: false, error: "KiloCode API token not configured." },
+						payload: { success: false, error: "DeepFlow API token not configured." },
 					})
 					break
 				}
 
 				// Changed to /api/profile
 				const headers: Record<string, string> = {
-					Authorization: `Bearer ${kilocodeToken}`,
+					Authorization: `Bearer ${deepflowToken}`,
 					"Content-Type": "application/json",
 				}
 
-				// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+				// Add X-DEEPFLOW-TESTER: SUPPRESS header if the setting is enabled
 				if (
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil &&
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil > Date.now()
+					apiConfiguration.deepflowTesterWarningsDisabledUntil &&
+					apiConfiguration.deepflowTesterWarningsDisabledUntil > Date.now()
 				) {
-					headers["X-KILOCODE-TESTER"] = "SUPPRESS"
+					headers["X-DEEPFLOW-TESTER"] = "SUPPRESS"
 				}
 
-				const response = await axios.get<Omit<ProfileData, "kilocodeToken">>(
-					`${getKiloBaseUriFromToken(kilocodeToken)}/api/profile`,
+				const response = await axios.get<Omit<ProfileData, "deepflowToken">>(
+					`${getKiloBaseUriFromToken(deepflowToken)}/api/profile`,
 					{
 						headers,
 					},
@@ -2602,12 +2602,12 @@ export const webviewMessageHandler = async (
 
 				// Go back to Personal when no longer part of the current set organization
 				const organizationExists = (response.data.organizations ?? []).some(
-					({ id }) => id === apiConfiguration?.kilocodeOrganizationId,
+					({ id }) => id === apiConfiguration?.deepflowOrganizationId,
 				)
-				if (apiConfiguration?.kilocodeOrganizationId && !organizationExists) {
+				if (apiConfiguration?.deepflowOrganizationId && !organizationExists) {
 					provider.upsertProviderProfile(currentApiConfigName ?? "default", {
 						...apiConfiguration,
-						kilocodeOrganizationId: undefined,
+						deepflowOrganizationId: undefined,
 					})
 				}
 
@@ -2615,7 +2615,7 @@ export const webviewMessageHandler = async (
 					const shouldAutoSwitch =
 						response.data.organizations &&
 						response.data.organizations.length > 0 &&
-						!apiConfiguration.kilocodeOrganizationId &&
+						!apiConfiguration.deepflowOrganizationId &&
 						!getGlobalState("hasPerformedOrganizationAutoSwitch")
 
 					if (shouldAutoSwitch) {
@@ -2629,7 +2629,7 @@ export const webviewMessageHandler = async (
 							text: currentApiConfigName ?? "default",
 							apiConfiguration: {
 								...apiConfiguration,
-								kilocodeOrganizationId: firstOrg.id,
+								deepflowOrganizationId: firstOrg.id,
 							},
 						}
 
@@ -2648,7 +2648,7 @@ export const webviewMessageHandler = async (
 
 				provider.postMessageToWebview({
 					type: "profileDataResponse",
-					payload: { success: true, data: { kilocodeToken, ...response.data } },
+					payload: { success: true, data: { deepflowToken, ...response.data } },
 				})
 			} catch (error: any) {
 				const errorMessage =
@@ -2665,35 +2665,35 @@ export const webviewMessageHandler = async (
 		case "fetchBalanceDataRequest": // New handler
 			try {
 				const { apiConfiguration } = await provider.getState()
-				const { kilocodeToken, kilocodeOrganizationId } = apiConfiguration ?? {}
+				const { deepflowToken, deepflowOrganizationId } = apiConfiguration ?? {}
 
-				if (!kilocodeToken) {
-					provider.log("KiloCode token not found in extension state for balance data.")
+				if (!deepflowToken) {
+					provider.log("DeepFlow token not found in extension state for balance data.")
 					provider.postMessageToWebview({
 						type: "balanceDataResponse", // New response type
-						payload: { success: false, error: "KiloCode API token not configured." },
+						payload: { success: false, error: "DeepFlow API token not configured." },
 					})
 					break
 				}
 
 				const headers: Record<string, string> = {
-					Authorization: `Bearer ${kilocodeToken}`,
+					Authorization: `Bearer ${deepflowToken}`,
 					"Content-Type": "application/json",
 				}
 
-				if (kilocodeOrganizationId) {
-					headers["X-KiloCode-OrganizationId"] = kilocodeOrganizationId
+				if (deepflowOrganizationId) {
+					headers["X-DeepFlow-OrganizationId"] = deepflowOrganizationId
 				}
 
-				// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+				// Add X-DEEPFLOW-TESTER: SUPPRESS header if the setting is enabled
 				if (
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil &&
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil > Date.now()
+					apiConfiguration.deepflowTesterWarningsDisabledUntil &&
+					apiConfiguration.deepflowTesterWarningsDisabledUntil > Date.now()
 				) {
-					headers["X-KILOCODE-TESTER"] = "SUPPRESS"
+					headers["X-DEEPFLOW-TESTER"] = "SUPPRESS"
 				}
 
-				const response = await axios.get(`${getKiloBaseUriFromToken(kilocodeToken)}/api/profile/balance`, {
+				const response = await axios.get(`${getKiloBaseUriFromToken(deepflowToken)}/api/profile/balance`, {
 					// Original path for balance
 					headers,
 				})
@@ -2714,9 +2714,9 @@ export const webviewMessageHandler = async (
 		case "shopBuyCredits": // New handler
 			try {
 				const { apiConfiguration } = await provider.getState()
-				const kilocodeToken = apiConfiguration?.kilocodeToken
-				if (!kilocodeToken) {
-					provider.log("KiloCode token not found in extension state for buy credits.")
+				const deepflowToken = apiConfiguration?.deepflowToken
+				if (!deepflowToken) {
+					provider.log("DeepFlow token not found in extension state for buy credits.")
 					break
 				}
 				const credits = message.values?.credits || 50
@@ -2724,13 +2724,13 @@ export const webviewMessageHandler = async (
 				const uiKind = message.values?.uiKind || "Desktop"
 				const source = uiKind === "Web" ? "web" : uriScheme
 
-				const baseUrl = getKiloBaseUriFromToken(kilocodeToken)
+				const baseUrl = getKiloBaseUriFromToken(deepflowToken)
 				const response = await axios.post(
 					`${baseUrl}/payments/topup?origin=extension&source=${source}&amount=${credits}`,
 					{},
 					{
 						headers: {
-							Authorization: `Bearer ${kilocodeToken}`,
+							Authorization: `Bearer ${deepflowToken}`,
 							"Content-Type": "application/json",
 						},
 						maxRedirects: 0, // Prevent axios from following redirects automatically
@@ -2811,7 +2811,7 @@ export const webviewMessageHandler = async (
 					await createRuleFile(message.filename, message.isGlobal, message.ruleType)
 				} catch (error) {
 					console.error("Error creating rule file:", error)
-					vscode.window.showErrorMessage(t("kilocode:rules.errors.failedToCreateRuleFile"))
+					vscode.window.showErrorMessage(t("deepflow:rules.errors.failedToCreateRuleFile"))
 				}
 				await provider.postRulesDataToWebview()
 			}
@@ -2824,7 +2824,7 @@ export const webviewMessageHandler = async (
 					await deleteRuleFile(message.rulePath)
 				} catch (error) {
 					console.error("Error deleting rule file:", error)
-					vscode.window.showErrorMessage(t("kilocode:rules.errors.failedToDeleteRuleFile"))
+					vscode.window.showErrorMessage(t("deepflow:rules.errors.failedToDeleteRuleFile"))
 				}
 				await provider.postRulesDataToWebview()
 			}
@@ -2834,7 +2834,7 @@ export const webviewMessageHandler = async (
 		case "reportBug":
 			provider.getCurrentTask()?.handleWebviewAskResponse("yesButtonClicked")
 			break
-		// end kilocode_change
+		// end deepflow_change
 		case "telemetrySetting": {
 			const telemetrySetting = message.text as TelemetrySetting
 			await updateGlobalState("telemetrySetting", telemetrySetting)
@@ -3208,7 +3208,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "cancelIndexing": {
 			try {
 				const manager = provider.getCurrentWorkspaceCodeIndexManager()
@@ -3239,7 +3239,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "clearIndexData": {
 			try {
 				const manager = provider.getCurrentWorkspaceCodeIndexManager()
@@ -3268,7 +3268,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start - add clearUsageData
+		// deepflow_change start - add clearUsageData
 		case "clearUsageData": {
 			try {
 				const usageTracker = UsageTracker.getInstance()
@@ -3281,7 +3281,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start - add getUsageData
+		// deepflow_change start - add getUsageData
 		case "getUsageData": {
 			if (message.text) {
 				try {
@@ -3299,14 +3299,14 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end - add getUsageData
-		// kilocode_change start - add toggleTaskFavorite
+		// deepflow_change end - add getUsageData
+		// deepflow_change start - add toggleTaskFavorite
 		case "toggleTaskFavorite":
 			if (message.text) {
 				await provider.toggleTaskFavorite(message.text)
 			}
 			break
-		// kilocode_change start - add fixMermaidSyntax
+		// deepflow_change start - add fixMermaidSyntax
 		case "fixMermaidSyntax":
 			if (message.text && message.requestId) {
 				try {
@@ -3335,7 +3335,7 @@ export const webviewMessageHandler = async (
 				}
 			}
 			break
-		// kilocode_change end
+		// deepflow_change end
 		case "focusPanelRequest": {
 			// Execute the focusPanel command to focus the WebView
 			await vscode.commands.executeCommand(getCommand("focusPanel"))
@@ -3477,13 +3477,13 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "editMessage": {
 			await editMessageHandler(provider, message)
 			break
 		}
-		case "fetchKilocodeNotifications": {
-			await fetchKilocodeNotificationsHandler(provider)
+		case "fetchDeepflowNotifications": {
+			await fetchDeepflowNotificationsHandler(provider)
 			break
 		}
 		case "dismissNotificationId": {
@@ -3497,7 +3497,7 @@ export const webviewMessageHandler = async (
 			await provider.postStateToWebview()
 			break
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "insertTextToChatArea":
 			provider.postMessageToWebview({ type: "insertTextToChatArea", text: message.text })
 			break

@@ -55,9 +55,9 @@ describe("Config Persistence - Merge with Defaults", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "valid-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4",
+					provider: "deepflow",
+					deepflowToken: "valid-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4",
 				},
 			],
 		}
@@ -81,9 +81,9 @@ describe("Config Persistence - Merge with Defaults", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "valid-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4",
+					provider: "deepflow",
+					deepflowToken: "valid-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4",
 				},
 			],
 			autoApproval: {
@@ -120,9 +120,9 @@ describe("Config Persistence - Merge with Defaults", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "test-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4",
+					provider: "deepflow",
+					deepflowToken: "test-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4",
 				},
 			],
 			autoApproval: {
@@ -164,9 +164,9 @@ describe("Config Persistence - Merge with Defaults", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "valid-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4",
+					provider: "deepflow",
+					deepflowToken: "valid-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4",
 				},
 			],
 		}
@@ -195,9 +195,9 @@ describe("Config Persistence - Merge with Defaults", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "valid-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4",
+					provider: "deepflow",
+					deepflowToken: "valid-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4",
 				},
 			],
 			autoApproval: {

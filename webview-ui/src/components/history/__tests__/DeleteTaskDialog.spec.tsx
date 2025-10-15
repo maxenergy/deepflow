@@ -20,8 +20,8 @@ vi.mock("@/i18n/TranslationContext", () => ({
 	}),
 }))
 
-// kilocode_change start: add mocks
-vi.mock("@/kilocode/hooks/useTaskHistory", () => ({
+// deepflow_change start: add mocks
+vi.mock("@/deepflow/hooks/useTaskHistory", () => ({
 	useTaskWithId: () => ({
 		data: [
 			{ id: "task-1", isFavorited: false },
@@ -31,7 +31,7 @@ vi.mock("@/kilocode/hooks/useTaskHistory", () => ({
 		],
 	}),
 }))
-// kilocode_change end
+// deepflow_change end
 
 vi.mock("react-use", () => ({
 	useKeyPress: vi.fn(),

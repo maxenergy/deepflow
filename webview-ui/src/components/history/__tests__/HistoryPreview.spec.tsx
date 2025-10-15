@@ -4,7 +4,7 @@ import type { HistoryItem } from "@roo-code/types"
 
 import HistoryPreview from "../HistoryPreview"
 
-vi.mock("@/kilocode/hooks/useTaskHistory")
+vi.mock("@/deepflow/hooks/useTaskHistory")
 
 vi.mock("../TaskItem", () => {
 	return {
@@ -19,7 +19,7 @@ vi.mock("../TaskItem", () => {
 import { useTaskSearch } from "../useTaskSearch"
 import TaskItem from "../TaskItem"
 
-import { useTaskHistory } from "@/kilocode/hooks/useTaskHistory"
+import { useTaskHistory } from "@/deepflow/hooks/useTaskHistory"
 
 function kiloCodeSetUpUseTaskHistoryMock(useTaskSearchReturnValue: Partial<ReturnType<typeof useTaskSearch>>) {
 	;(useTaskHistory as ReturnType<typeof vi.fn>).mockReturnValue({
@@ -91,7 +91,7 @@ const mockTasks: HistoryItem[] = [
 	},
 ]
 
-const mockKiloCodeTaskHistoryVersion = 0
+const mockDeepFlowTaskHistoryVersion = 0
 
 describe("HistoryPreview", () => {
 	beforeEach(() => {
@@ -111,7 +111,7 @@ describe("HistoryPreview", () => {
 			setShowAllWorkspaces: vi.fn(),
 		})
 
-		const { container } = render(<HistoryPreview taskHistoryVersion={mockKiloCodeTaskHistoryVersion} />)
+		const { container } = render(<HistoryPreview taskHistoryVersion={mockDeepFlowTaskHistoryVersion} />)
 
 		// Should render the container but no task items
 		expect(container.firstChild).toHaveClass("flex", "flex-col", "gap-3")
@@ -131,7 +131,7 @@ describe("HistoryPreview", () => {
 			setShowAllWorkspaces: vi.fn(),
 		})
 
-		render(<HistoryPreview taskHistoryVersion={mockKiloCodeTaskHistoryVersion} />)
+		render(<HistoryPreview taskHistoryVersion={mockDeepFlowTaskHistoryVersion} />)
 
 		// Should render only the first 3 tasks
 		expect(screen.getByTestId("task-item-task-1")).toBeInTheDocument()
@@ -156,7 +156,7 @@ describe("HistoryPreview", () => {
 			setShowAllWorkspaces: vi.fn(),
 		})
 
-		render(<HistoryPreview taskHistoryVersion={mockKiloCodeTaskHistoryVersion} />)
+		render(<HistoryPreview taskHistoryVersion={mockDeepFlowTaskHistoryVersion} />)
 
 		expect(screen.getByTestId("task-item-task-1")).toBeInTheDocument()
 		expect(screen.getByTestId("task-item-task-2")).toBeInTheDocument()
@@ -180,7 +180,7 @@ describe("HistoryPreview", () => {
 			setShowAllWorkspaces: vi.fn(),
 		})
 
-		render(<HistoryPreview taskHistoryVersion={mockKiloCodeTaskHistoryVersion} />)
+		render(<HistoryPreview taskHistoryVersion={mockDeepFlowTaskHistoryVersion} />)
 
 		expect(screen.getByTestId("task-item-task-1")).toBeInTheDocument()
 		expect(screen.queryByTestId("task-item-task-2")).not.toBeInTheDocument()
@@ -199,7 +199,7 @@ describe("HistoryPreview", () => {
 			setShowAllWorkspaces: vi.fn(),
 		})
 
-		render(<HistoryPreview taskHistoryVersion={mockKiloCodeTaskHistoryVersion} />)
+		render(<HistoryPreview taskHistoryVersion={mockDeepFlowTaskHistoryVersion} />)
 
 		// Verify TaskItem was called with correct props for first 3 tasks
 		expect(mockTaskItem).toHaveBeenCalledWith(
@@ -238,7 +238,7 @@ describe("HistoryPreview", () => {
 			setShowAllWorkspaces: vi.fn(),
 		})
 
-		const { container } = render(<HistoryPreview taskHistoryVersion={mockKiloCodeTaskHistoryVersion} />)
+		const { container } = render(<HistoryPreview taskHistoryVersion={mockDeepFlowTaskHistoryVersion} />)
 
 		expect(container.firstChild).toHaveClass("flex", "flex-col", "gap-3")
 	})

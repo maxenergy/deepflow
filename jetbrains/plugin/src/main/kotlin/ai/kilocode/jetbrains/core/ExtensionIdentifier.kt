@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 /**
  * Extension identifier class

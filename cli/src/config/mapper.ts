@@ -60,8 +60,8 @@ function mapProviderToApiConfig(provider: ProviderConfig): ProviderSettings {
 
 function getModelIdForProvider(provider: ProviderConfig): string {
 	switch (provider.provider) {
-		case "kilocode":
-			return provider.kilocodeModel || ""
+		case "deepflow":
+			return provider.deepflowModel || ""
 		case "anthropic":
 			return provider.apiModelId || ""
 		case "openai-native":
@@ -111,7 +111,7 @@ export function mapExtensionStateToConfig(state: ExtensionState, currentConfig?:
 		if (!existingProvider) {
 			const newProvider: ProviderConfig = {
 				id: providerId,
-				provider: state.apiConfiguration.apiProvider || "kilocode",
+				provider: state.apiConfiguration.apiProvider || "deepflow",
 				...state.apiConfiguration,
 			}
 			config.providers.push(newProvider)

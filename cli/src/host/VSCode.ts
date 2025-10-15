@@ -1,7 +1,7 @@
 import * as fs from "fs"
 import * as path from "path"
 import { logs } from "../services/logs.js"
-import { KiloCodePaths } from "../utils/paths.js"
+import { DeepFlowPaths } from "../utils/paths.js"
 import { Package } from "../constants/package.js"
 
 // Identity information for VSCode environment
@@ -581,11 +581,11 @@ export class ExtensionContext {
 
 		// Setup storage paths using centralized path utility
 		// Initialize workspace to ensure all directories exist
-		KiloCodePaths.initializeWorkspace(workspacePath)
+		DeepFlowPaths.initializeWorkspace(workspacePath)
 
-		const globalStoragePath = KiloCodePaths.getGlobalStorageDir()
-		const workspaceStoragePath = KiloCodePaths.getWorkspaceStorageDir(workspacePath)
-		const logPath = KiloCodePaths.getLogsDir()
+		const globalStoragePath = DeepFlowPaths.getGlobalStorageDir()
+		const workspaceStoragePath = DeepFlowPaths.getWorkspaceStorageDir(workspacePath)
+		const logPath = DeepFlowPaths.getLogsDir()
 
 		this.globalStoragePath = globalStoragePath
 		this.globalStorageUri = Uri.file(globalStoragePath)
@@ -1097,8 +1097,8 @@ export class MockWorkspaceConfiguration implements WorkspaceConfiguration {
 			this.workspaceMemento = context.workspaceState as unknown as MemoryMemento
 		} else {
 			// Fallback: create our own mementos (shouldn't happen in normal usage)
-			const globalStoragePath = KiloCodePaths.getGlobalStorageDir()
-			const workspaceStoragePath = KiloCodePaths.getWorkspaceStorageDir(process.cwd())
+			const globalStoragePath = DeepFlowPaths.getGlobalStorageDir()
+			const workspaceStoragePath = DeepFlowPaths.getWorkspaceStorageDir(process.cwd())
 
 			this.ensureDirectoryExists(globalStoragePath)
 			this.ensureDirectoryExists(workspaceStoragePath)
@@ -1851,7 +1851,7 @@ export function createVSCodeAPIMock(extensionRootPath: string, workspacePath: st
 			all: [],
 			getExtension: (extensionId: string) => {
 				// Mock the extension object with extensionUri for theme loading
-				if (extensionId === "kilocode.kilo-code") {
+				if (extensionId === "deepflow.deep-flow") {
 					return {
 						id: extensionId,
 						extensionUri: context.extensionUri,

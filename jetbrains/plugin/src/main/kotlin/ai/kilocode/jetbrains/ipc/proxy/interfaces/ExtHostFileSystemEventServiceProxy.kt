@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.interfaces
+package ai.deepflow.jetbrains.ipc.proxy.interfaces
 
 import java.util.concurrent.CompletableFuture
 

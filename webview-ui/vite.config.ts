@@ -55,7 +55,7 @@ const persistPortPlugin = (): Plugin => ({
 export default defineConfig(({ mode }) => {
 	let outDir = "../src/webview-ui/build"
 
-	// kilocode_change start - read package.json fresh every time to avoid caching issues
+	// deepflow_change start - read package.json fresh every time to avoid caching issues
 	const getPkg = () => {
 		try {
 			return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src", "package.json"), "utf8"))
@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => {
 	}
 
 	const pkg = getPkg()
-	// kilocode_change end
+	// deepflow_change end
 	const gitSha = getGitSha()
 
 	const define: Record<string, any> = {
@@ -111,7 +111,7 @@ export default defineConfig(({ mode }) => {
 			// Ensure source maps are properly included in the build
 			minify: mode === "production" ? "esbuild" : false,
 			rollupOptions: {
-				external: ["vscode"], // kilocode_change: we inadvertently import vscode into the webview: @roo/modes => src/shared/modes => ../core/prompts/sections/custom-instructions
+				external: ["vscode"], // deepflow_change: we inadvertently import vscode into the webview: @roo/modes => src/shared/modes => ../core/prompts/sections/custom-instructions
 				output: {
 					entryFileNames: `assets/[name].js`,
 					chunkFileNames: (chunkInfo) => {
@@ -164,9 +164,9 @@ export default defineConfig(({ mode }) => {
 			},
 		},
 		server: {
-			host: "0.0.0.0", // kilocode_change
+			host: "0.0.0.0", // deepflow_change
 			hmr: {
-				// host: "localhost", kilocode_change
+				// host: "localhost", deepflow_change
 				protocol: "ws",
 			},
 			cors: {
@@ -182,7 +182,7 @@ export default defineConfig(({ mode }) => {
 				"dagre", // Explicitly include dagre for pre-bundling
 				// Add other known large mermaid dependencies if identified
 			],
-			exclude: ["@vscode/codicons", "vscode-oniguruma", "shiki", "vscode" /*kilocode_change*/],
+			exclude: ["@vscode/codicons", "vscode-oniguruma", "shiki", "vscode" /*deepflow_change*/],
 		},
 		assetsInclude: ["**/*.wasm", "**/*.wav"],
 	}

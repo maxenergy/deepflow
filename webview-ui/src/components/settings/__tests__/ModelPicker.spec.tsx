@@ -6,14 +6,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
 import {
 	ModelInfo,
-	openRouterDefaultModelId, // kilocode_change
+	openRouterDefaultModelId, // deepflow_change
 } from "@roo-code/types"
 
 import { ModelPicker } from "../ModelPicker"
 
 vi.mock("@src/context/ExtensionStateContext", () => ({
 	useExtensionState: vi.fn(() => ({
-		kilocodeDefaultModel: openRouterDefaultModelId, // kilocode_change
+		deepflowDefaultModel: openRouterDefaultModelId, // deepflow_change
 	})),
 }))
 

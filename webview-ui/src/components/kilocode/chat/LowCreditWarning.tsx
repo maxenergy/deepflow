@@ -54,7 +54,7 @@ export const LowCreditWarning = ({ message }: LowCreditWarningProps) => {
 					justifyContent: "center",
 				}}>
 				<div className="flex justify-between items-center">
-					{t("kilocode:lowCreditWarning.lowBalance")}
+					{t("deepflow:lowCreditWarning.lowBalance")}
 					<RetryIconButton
 						onClick={() => {
 							vscode.postMessage({
@@ -75,7 +75,7 @@ export const LowCreditWarning = ({ message }: LowCreditWarningProps) => {
 							url: data.buyCreditsUrl,
 						})
 					}}>
-					{t("kilocode:lowCreditWarning.addCredit")}
+					{t("deepflow:lowCreditWarning.addCredit")}
 				</VSCodeButton>
 				<FreeModelsLink className="p-1 w-full rounded mt-1" origin="chat" />
 			</div>

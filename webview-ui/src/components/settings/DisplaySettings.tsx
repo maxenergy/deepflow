@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// deepflow_change - new file
 import { HTMLAttributes, useMemo, useState } from "react"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"

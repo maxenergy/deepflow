@@ -3,30 +3,30 @@ import { CompletionUsage, OpenRouterHandler } from "./openrouter"
 import { getModelParams } from "../transform/model-params"
 import { getModels } from "./fetchers/modelCache"
 import { DEEP_SEEK_DEFAULT_TEMPERATURE, openRouterDefaultModelId, openRouterDefaultModelInfo } from "@roo-code/types"
-import { getKiloBaseUriFromToken } from "../../shared/kilocode/token"
+import { getKiloBaseUriFromToken } from "../../shared/deepflow/token"
 import { ApiHandlerCreateMessageMetadata } from ".."
 import { getModelEndpoints } from "./fetchers/modelEndpointCache"
-import { getKilocodeDefaultModel } from "./kilocode/getKilocodeDefaultModel"
-import { X_KILOCODE_ORGANIZATIONID, X_KILOCODE_TASKID, X_KILOCODE_TESTER } from "../../shared/kilocode/headers"
+import { getDeepflowDefaultModel } from "./deepflow/getDeepflowDefaultModel"
+import { X_DEEPFLOW_ORGANIZATIONID, X_DEEPFLOW_TASKID, X_DEEPFLOW_TESTER } from "../../shared/deepflow/headers"
 
 /**
  * A custom OpenRouter handler that overrides the getModel function
- * to provide custom model information and fetches models from the KiloCode OpenRouter endpoint.
+ * to provide custom model information and fetches models from the DeepFlow OpenRouter endpoint.
  */
-export class KilocodeOpenrouterHandler extends OpenRouterHandler {
+export class DeepflowOpenrouterHandler extends OpenRouterHandler {
 	protected override models: ModelRecord = {}
 	defaultModel: string = openRouterDefaultModelId
 
 	protected override get providerName() {
-		return "KiloCode" as const
+		return "DeepFlow" as const
 	}
 
 	constructor(options: ApiHandlerOptions) {
-		const baseUri = getKiloBaseUriFromToken(options.kilocodeToken ?? "")
+		const baseUri = getKiloBaseUriFromToken(options.deepflowToken ?? "")
 		options = {
 			...options,
 			openRouterBaseUrl: `${baseUri}/api/openrouter/`,
-			openRouterApiKey: options.kilocodeToken,
+			openRouterApiKey: options.deepflowToken,
 		}
 
 		super(options)
@@ -36,21 +36,21 @@ export class KilocodeOpenrouterHandler extends OpenRouterHandler {
 		const headers: Record<string, string> = {}
 
 		if (metadata?.taskId) {
-			headers[X_KILOCODE_TASKID] = metadata.taskId
+			headers[X_DEEPFLOW_TASKID] = metadata.taskId
 		}
 
-		const kilocodeOptions = this.options
+		const deepflowOptions = this.options
 
-		if (kilocodeOptions.kilocodeOrganizationId) {
-			headers[X_KILOCODE_ORGANIZATIONID] = kilocodeOptions.kilocodeOrganizationId
+		if (deepflowOptions.deepflowOrganizationId) {
+			headers[X_DEEPFLOW_ORGANIZATIONID] = deepflowOptions.deepflowOrganizationId
 		}
 
-		// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+		// Add X-DEEPFLOW-TESTER: SUPPRESS header if the setting is enabled
 		if (
-			kilocodeOptions.kilocodeTesterWarningsDisabledUntil &&
-			kilocodeOptions.kilocodeTesterWarningsDisabledUntil > Date.now()
+			deepflowOptions.deepflowTesterWarningsDisabledUntil &&
+			deepflowOptions.deepflowTesterWarningsDisabledUntil > Date.now()
 		) {
-			headers[X_KILOCODE_TESTER] = "SUPPRESS"
+			headers[X_DEEPFLOW_TESTER] = "SUPPRESS"
 		}
 
 		return Object.keys(headers).length > 0 ? { headers } : undefined
@@ -61,7 +61,7 @@ export class KilocodeOpenrouterHandler extends OpenRouterHandler {
 		if (!model.inputPrice && !model.outputPrice) {
 			return 0
 		}
-		// https://github.com/Kilo-Org/kilocode-backend/blob/eb3d382df1e933a089eea95b9c4387db0c676e35/src/lib/processUsage.ts#L281
+		// https://github.com/Kilo-Org/deepflow-backend/blob/eb3d382df1e933a089eea95b9c4387db0c676e35/src/lib/processUsage.ts#L281
 		if (lastUsage.is_byok) {
 			return lastUsage.cost_details?.upstream_inference_cost || 0
 		}
@@ -69,7 +69,7 @@ export class KilocodeOpenrouterHandler extends OpenRouterHandler {
 	}
 
 	override getModel() {
-		let id = this.options.kilocodeModel ?? this.defaultModel
+		let id = this.options.deepflowModel ?? this.defaultModel
 		let info = this.models[id] ?? openRouterDefaultModelInfo
 
 		// If a specific provider is requested, use the endpoint for that provider.
@@ -91,22 +91,22 @@ export class KilocodeOpenrouterHandler extends OpenRouterHandler {
 	}
 
 	public override async fetchModel() {
-		if (!this.options.kilocodeToken || !this.options.openRouterBaseUrl) {
-			throw new Error("KiloCode token + baseUrl is required to fetch models")
+		if (!this.options.deepflowToken || !this.options.openRouterBaseUrl) {
+			throw new Error("DeepFlow token + baseUrl is required to fetch models")
 		}
 
 		const [models, endpoints, defaultModel] = await Promise.all([
 			getModels({
-				provider: "kilocode-openrouter",
-				kilocodeToken: this.options.kilocodeToken,
-				kilocodeOrganizationId: this.options.kilocodeOrganizationId,
+				provider: "deepflow-openrouter",
+				deepflowToken: this.options.deepflowToken,
+				deepflowOrganizationId: this.options.deepflowOrganizationId,
 			}),
 			getModelEndpoints({
 				router: "openrouter",
-				modelId: this.options.kilocodeModel,
+				modelId: this.options.deepflowModel,
 				endpoint: this.options.openRouterSpecificProvider,
 			}),
-			getKilocodeDefaultModel(this.options.kilocodeToken, this.options.kilocodeOrganizationId, this.options),
+			getDeepflowDefaultModel(this.options.deepflowToken, this.options.deepflowOrganizationId, this.options),
 		])
 
 		this.models = models

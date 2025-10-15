@@ -2,12 +2,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.terminal
+package ai.deepflow.jetbrains.terminal
 
 import com.intellij.openapi.diagnostic.Logger
-import ai.kilocode.jetbrains.ipc.proxy.IRPCProtocol
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.ipc.proxy.IRPCProtocol
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.util.URI
 
 /**
  * Terminal shell integration manager

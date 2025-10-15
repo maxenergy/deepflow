@@ -420,7 +420,7 @@ export class AutoDevExecutor {
 
 **命令**: `deepflow migrate`
 
-**用途**: 将 Kilo Code 配置迁移到 DeepFlow
+**用途**: 将 DeepFlow 配置迁移到 DeepFlow
 
 **实现文件**: `cli/src/commands/migrate.ts`
 
@@ -431,26 +431,26 @@ import * as path from "path"
 import chalk from "chalk"
 
 export const migrateCommand = new Command("migrate")
-  .description("Migrate Kilo Code configuration to DeepFlow")
+  .description("Migrate DeepFlow configuration to DeepFlow")
   .option("--dry-run", "Show what would be migrated without making changes")
   .option("--force", "Overwrite existing DeepFlow configuration")
   .action(async (options) => {
-    console.log(chalk.blue("🔄 Starting migration from Kilo Code to DeepFlow...\n"))
+    console.log(chalk.blue("🔄 Starting migration from DeepFlow to DeepFlow...\n"))
     
     const cwd = process.cwd()
     const dryRun = options.dryRun || false
     const force = options.force || false
     
     try {
-      // 1. 检查是否存在 .kilocode 目录
-      const kilocodeDir = path.join(cwd, ".kilocode")
+      // 1. 检查是否存在 .deepflow 目录
+      const deepflowDir = path.join(cwd, ".deepflow")
       const deepflowDir = path.join(cwd, ".deepflow")
       
-      const kilocodeExists = await fs.access(kilocodeDir).then(() => true).catch(() => false)
+      const deepflowExists = await fs.access(deepflowDir).then(() => true).catch(() => false)
       const deepflowExists = await fs.access(deepflowDir).then(() => true).catch(() => false)
       
-      if (!kilocodeExists) {
-        console.log(chalk.yellow("⚠️  No .kilocode directory found. Nothing to migrate."))
+      if (!deepflowExists) {
+        console.log(chalk.yellow("⚠️  No .deepflow directory found. Nothing to migrate."))
         return
       }
       
@@ -459,19 +459,19 @@ export const migrateCommand = new Command("migrate")
         return
       }
       
-      // 2. 迁移 .kilocode → .deepflow
-      console.log(chalk.blue("📁 Migrating .kilocode → .deepflow..."))
+      // 2. 迁移 .deepflow → .deepflow
+      console.log(chalk.blue("📁 Migrating .deepflow → .deepflow..."))
       if (!dryRun) {
-        await fs.cp(kilocodeDir, deepflowDir, { recursive: true })
+        await fs.cp(deepflowDir, deepflowDir, { recursive: true })
       }
       console.log(chalk.green("✅ Directory migrated"))
       
       // 3. 迁移配置文件
       const configFiles = [
-        [".kilocodemodes", ".deepflowmodes"],
-        [".kilocoderules", ".deepflowrules"],
-        [".kilocodeignore", ".deepflowignore"],
-        [".kilocodeprotected", ".deepflowprotected"]
+        [".deepflowmodes", ".deepflowmodes"],
+        [".deepflowrules", ".deepflowrules"],
+        [".deepflowignore", ".deepflowignore"],
+        [".deepflowprotected", ".deepflowprotected"]
       ]
       
       for (const [oldFile, newFile] of configFiles) {
@@ -567,9 +567,9 @@ echo -e "${GREEN}🔍 DeepFlow 重命名验证脚本${NC}\n"
 
 ERRORS=0
 
-# 1. 检查残留的 kilocode 引用
-echo -e "${YELLOW}1. 检查残留的 'kilocode' 引用...${NC}"
-KILOCODE_COUNT=$(rg 'kilocode' \
+# 1. 检查残留的 deepflow 引用
+echo -e "${YELLOW}1. 检查残留的 'deepflow' 引用...${NC}"
+KILOCODE_COUNT=$(rg 'deepflow' \
   --glob '!node_modules/**' \
   --glob '!.git/**' \
   --glob '!dist/**' \
@@ -579,8 +579,8 @@ KILOCODE_COUNT=$(rg 'kilocode' \
   --count-matches 2>/dev/null | wc -l || echo "0")
 
 if [ "$KILOCODE_COUNT" -gt 0 ]; then
-  echo -e "${RED}❌ 发现 $KILOCODE_COUNT 处残留的 'kilocode' 引用${NC}"
-  rg 'kilocode' \
+  echo -e "${RED}❌ 发现 $KILOCODE_COUNT 处残留的 'deepflow' 引用${NC}"
+  rg 'deepflow' \
     --glob '!node_modules/**' \
     --glob '!.git/**' \
     --glob '!dist/**' \
@@ -588,7 +588,7 @@ if [ "$KILOCODE_COUNT" -gt 0 ]; then
     --glob '!scripts/*.sh' | head -20
   ERRORS=$((ERRORS + 1))
 else
-  echo -e "${GREEN}✅ 未发现残留的 'kilocode' 引用${NC}"
+  echo -e "${GREEN}✅ 未发现残留的 'deepflow' 引用${NC}"
 fi
 
 # 2. 运行 pnpm lint
@@ -620,11 +620,11 @@ fi
 
 # 5. 检查 package.json 依赖
 echo -e "\n${YELLOW}5. 检查 package.json 依赖...${NC}"
-if pnpm why kilocode 2>&1 | grep -q "No dependencies"; then
-  echo -e "${GREEN}✅ 未发现 kilocode 依赖${NC}"
+if pnpm why deepflow 2>&1 | grep -q "No dependencies"; then
+  echo -e "${GREEN}✅ 未发现 deepflow 依赖${NC}"
 else
-  echo -e "${RED}❌ 发现 kilocode 依赖${NC}"
-  pnpm why kilocode
+  echo -e "${RED}❌ 发现 deepflow 依赖${NC}"
+  pnpm why deepflow
   ERRORS=$((ERRORS + 1))
 fi
 

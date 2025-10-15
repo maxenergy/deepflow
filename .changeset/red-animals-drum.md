@@ -1,5 +1,5 @@
 ---
-"@kilocode/cli": patch
+"@deepflow/cli": patch
 ---
 
 Fixed the --version flag

@@ -13,7 +13,7 @@
 		"cancel": "Отмена"
 	},
 	"ui": {
-		"initializing": "Kilo Code инициализируется...",
+		"initializing": "DeepFlow инициализируется...",
 		"systemInformation": "Информация о системе"
 	}
 }

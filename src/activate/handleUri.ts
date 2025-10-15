@@ -28,15 +28,15 @@ export const handleUri = async (uri: vscode.Uri) => {
 			}
 			break
 		}
-		case "/kilocode": {
+		case "/deepflow": {
 			const token = query.get("token")
 			if (token) {
-				await visibleProvider.handleKiloCodeCallback(token)
+				await visibleProvider.handleDeepFlowCallback(token)
 			}
 			break
 		}
-		// kilocode_change start
-		case "/kilocode/profile": {
+		// deepflow_change start
+		case "/deepflow/profile": {
 			await visibleProvider.postMessageToWebview({
 				type: "action",
 				action: "profileButtonClicked",
@@ -46,7 +46,7 @@ export const handleUri = async (uri: vscode.Uri) => {
 			})
 			break
 		}
-		// kilocode_change end
+		// deepflow_change end
 		case "/requesty": {
 			const code = query.get("code")
 			if (code) {

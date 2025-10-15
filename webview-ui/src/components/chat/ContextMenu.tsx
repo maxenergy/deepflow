@@ -146,10 +146,10 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 				return <span>{t("chat:contextMenu.url")}</span>
 			case ContextMenuOptionType.NoResults:
 				return <span>{t("chat:contextMenu.noResults")}</span>
-			// kilocode_change start
+			// deepflow_change start
 			case ContextMenuOptionType.Image:
 				return <span>Add Image</span>
-			// kilocode_change end
+			// deepflow_change end
 			case ContextMenuOptionType.Git:
 				if (option.value) {
 					return (
@@ -232,10 +232,10 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 				return "terminal"
 			case ContextMenuOptionType.URL:
 				return "link"
-			// kilocode_change start
+			// deepflow_change start
 			case ContextMenuOptionType.Image:
 				return "device-camera"
-			// kilocode_change end
+			// deepflow_change end
 			case ContextMenuOptionType.Git:
 				return "git-commit"
 			case ContextMenuOptionType.NoResults:

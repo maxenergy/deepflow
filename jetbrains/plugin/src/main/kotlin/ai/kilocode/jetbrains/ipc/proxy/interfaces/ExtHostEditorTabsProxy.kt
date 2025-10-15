@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.interfaces
+package ai.deepflow.jetbrains.ipc.proxy.interfaces
 
-import ai.kilocode.jetbrains.editor.EditorTabGroupDto
-import ai.kilocode.jetbrains.editor.TabOperation
+import ai.deepflow.jetbrains.editor.EditorTabGroupDto
+import ai.deepflow.jetbrains.editor.TabOperation
 
 interface ExtHostEditorTabsProxy {
     fun acceptEditorTabModel(tabGroups: List<EditorTabGroupDto>)

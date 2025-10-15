@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { kiloCodeMetaDataSchema } from "./kilocode.js"
+import { kiloCodeMetaDataSchema } from "./deepflow.js"
 
 /**
  * ClineAsk
@@ -39,12 +39,12 @@ export const clineAsks = [
 	"browser_action_launch",
 	"use_mcp_server",
 	"auto_approval_max_req_reached",
-	// kilocode_change start
+	// deepflow_change start
 	"payment_required_prompt", // Added for the low credits dialog
 	"invalid_model",
 	"report_bug",
 	"condense",
-	// kilocode_change end
+	// deepflow_change end
 ] as const
 
 export const clineAskSchema = z.enum(clineAsks)

@@ -441,7 +441,7 @@ function createProviderContext(
 		baseContext.commandContext = {
 			routerModels: commandContext.routerModels || null,
 			currentProvider: commandContext.currentProvider || null,
-			kilocodeDefaultModel: commandContext.kilocodeDefaultModel || "",
+			deepflowDefaultModel: commandContext.deepflowDefaultModel || "",
 			updateProviderModel: commandContext.updateProviderModel,
 			refreshRouterModels: commandContext.refreshRouterModels,
 		}

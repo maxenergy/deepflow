@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.model
+package ai.deepflow.jetbrains.model
 
-import ai.kilocode.jetbrains.util.URI
-import ai.kilocode.jetbrains.util.URIComponents
+import ai.deepflow.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URIComponents
 
 /**
  * Workspace base data

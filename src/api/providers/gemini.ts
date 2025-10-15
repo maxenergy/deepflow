@@ -5,20 +5,20 @@ import {
 	type GenerateContentParameters,
 	type GenerateContentConfig,
 	type GroundingMetadata,
-	FinishReason, // kilocode_change
+	FinishReason, // deepflow_change
 } from "@google/genai"
 import type { JWTInput } from "google-auth-library"
 
 import {
 	type ModelInfo,
-	// type GeminiModelId, // kilocode_change
+	// type GeminiModelId, // deepflow_change
 	geminiDefaultModelId,
 	geminiModels,
 } from "@roo-code/types"
 
 import type {
 	ApiHandlerOptions,
-	ModelRecord, // kilocode_change
+	ModelRecord, // deepflow_change
 } from "../../shared/api"
 import { safeJsonParse } from "../../shared/safeJsonParse"
 
@@ -29,8 +29,8 @@ import { getModelParams } from "../transform/model-params"
 
 import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata } from "../index"
 import { BaseProvider } from "./base-provider"
-import { throwMaxCompletionTokensReachedError } from "./kilocode/verifyFinishReason"
-import { getGeminiModels } from "./fetchers/gemini" // kilocode_change
+import { throwMaxCompletionTokensReachedError } from "./deepflow/verifyFinishReason"
+import { getGeminiModels } from "./fetchers/gemini" // deepflow_change
 
 type GeminiHandlerOptions = ApiHandlerOptions & {
 	isVertex?: boolean
@@ -41,18 +41,18 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 
 	private client: GoogleGenAI
 
-	// kilocode_change start
+	// deepflow_change start
 	private models: ModelRecord = { ...geminiModels }
 	private modelsLoaded = false
 	private modelsLoading?: Promise<void>
 	private readonly isVertex: boolean
-	// kilocode_change end
+	// deepflow_change end
 
 	constructor({ isVertex, ...options }: GeminiHandlerOptions) {
 		super()
 
 		this.options = options
-		this.isVertex = !!isVertex // kilocode_change
+		this.isVertex = !!isVertex // deepflow_change
 
 		const project = this.options.vertexProjectId ?? "not-provided"
 		const location = this.options.vertexRegion ?? "not-provided"
@@ -79,7 +79,7 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 					: new GoogleGenAI({ apiKey })
 	}
 
-	// kilocode_change start
+	// deepflow_change start
 	private async ensureModelsLoaded() {
 		if (this.isVertex) {
 			return
@@ -110,14 +110,14 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 			this.models = { ...geminiModels }
 		}
 	}
-	// kilocode_change end
+	// deepflow_change end
 
 	async *createMessage(
 		systemInstruction: string,
 		messages: Anthropic.Messages.MessageParam[],
 		metadata?: ApiHandlerCreateMessageMetadata,
 	): ApiStream {
-		await this.ensureModelsLoaded() // kilocode_change
+		await this.ensureModelsLoaded() // deepflow_change
 		const { id: model, info, reasoning: thinkingConfig, maxTokens } = this.getModel()
 
 		const contents = messages.map(convertAnthropicMessageToGemini)
@@ -153,11 +153,11 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 				if (chunk.candidates && chunk.candidates.length > 0) {
 					const candidate = chunk.candidates[0]
 
-					// kilocode_change start
+					// deepflow_change start
 					if (candidate.finishReason === FinishReason.MAX_TOKENS) {
 						throwMaxCompletionTokensReachedError()
 					}
-					// kilocode_change end
+					// deepflow_change end
 
 					if (candidate.groundingMetadata) {
 						pendingGroundingMetadata = candidate.groundingMetadata
@@ -222,7 +222,7 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 	}
 
 	override getModel() {
-		// kilocode_change start: dynamic loading
+		// deepflow_change start: dynamic loading
 		const requestedId = this.options.apiModelId
 		const availableModels = this.models
 		const staticModels = geminiModels as Record<string, ModelInfo>
@@ -240,7 +240,7 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 		const apiModelId = id.endsWith(":thinking") ? id.replace(":thinking", "") : id
 
 		return { id: apiModelId, info, ...params }
-		// kilocode_change end
+		// deepflow_change end
 	}
 
 	private extractGroundingSources(groundingMetadata?: GroundingMetadata): GroundingSource[] {
@@ -279,7 +279,7 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 
 	async completePrompt(prompt: string): Promise<string> {
 		try {
-			await this.ensureModelsLoaded() // kilocode_change
+			await this.ensureModelsLoaded() // deepflow_change
 			const { id: model } = this.getModel()
 
 			const tools: GenerateContentConfig["tools"] = []
@@ -325,7 +325,7 @@ export class GeminiHandler extends BaseProvider implements SingleCompletionHandl
 
 	override async countTokens(content: Array<Anthropic.Messages.ContentBlockParam>): Promise<number> {
 		try {
-			await this.ensureModelsLoaded() // kilocode_change
+			await this.ensureModelsLoaded() // deepflow_change
 			const { id: model } = this.getModel()
 
 			const response = await this.client.models.countTokens({

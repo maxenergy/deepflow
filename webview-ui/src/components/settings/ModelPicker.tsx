@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef, Fragment } from "react" // kilocode_change Fragment
+import { useState, useCallback, useEffect, useRef, Fragment } from "react" // deepflow_change Fragment
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import { Trans } from "react-i18next"
 import { ChevronsUpDown, Check, X } from "lucide-react"
@@ -7,8 +7,8 @@ import type { ProviderSettings, ModelInfo, OrganizationAllowList } from "@roo-co
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useSelectedModel } from "@/components/ui/hooks/useSelectedModel"
-import { usePreferredModels } from "@/components/ui/hooks/kilocode/usePreferredModels" // kilocode_change
-// import { filterModels } from "./utils/organizationFilters" // kilocode_change: not doing this
+import { usePreferredModels } from "@/components/ui/hooks/deepflow/usePreferredModels" // deepflow_change
+// import { filterModels } from "./utils/organizationFilters" // deepflow_change: not doing this
 import { cn } from "@src/lib/utils"
 import {
 	Command,
@@ -21,13 +21,13 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 	Button,
-	SelectSeparator, // kilocode_change
+	SelectSeparator, // deepflow_change
 } from "@src/components/ui"
 import { useEscapeKey } from "@src/hooks/useEscapeKey"
 
 import { ModelInfoView } from "./ModelInfoView"
 import { ApiErrorMessage } from "./ApiErrorMessage"
-import { KiloModelInfoView } from "../kilocode/settings/KiloModelInfoView"
+import { KiloModelInfoView } from "../deepflow/settings/KiloModelInfoView"
 
 type ModelIdKey = keyof Pick<
 	ProviderSettings,
@@ -37,11 +37,11 @@ type ModelIdKey = keyof Pick<
 	| "requestyModelId"
 	| "openAiModelId"
 	| "litellmModelId"
-	// kilocode_change start
+	// deepflow_change start
 	| "apiModelId"
-	| "kilocodeModel"
+	| "deepflowModel"
 	| "ovhCloudAiEndpointsModelId"
-	// kilocode_change end
+	// deepflow_change end
 	| "deepInfraModelId"
 	| "ioIntelligenceModelId"
 	| "vercelAiGatewayModelId"
@@ -71,7 +71,7 @@ export const ModelPicker = ({
 	serviceUrl,
 	apiConfiguration,
 	setApiConfigurationField,
-	// organizationAllowList, // kilocode_change: unused
+	// organizationAllowList, // deepflow_change: unused
 	errorMessage,
 }: ModelPickerProps) => {
 	const { t } = useAppTranslation()
@@ -83,10 +83,10 @@ export const ModelPicker = ({
 	const selectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-	// kilocode_change start
+	// deepflow_change start
 	const modelIds = usePreferredModels(models)
 	const [isPricingExpanded, setIsPricingExpanded] = useState(false)
-	// kilocode_change end
+	// deepflow_change end
 
 	const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
 
@@ -201,7 +201,7 @@ export const ModelPicker = ({
 									)}
 								</CommandEmpty>
 								<CommandGroup>
-									{/* kilocode_change start */}
+									{/* deepflow_change start */}
 									{modelIds.map((model, i) => {
 										const isPreferred = Number.isInteger(models?.[model]?.preferredIndex)
 										const previousModelWasPreferred = Number.isInteger(
@@ -228,7 +228,7 @@ export const ModelPicker = ({
 											</Fragment>
 										)
 									})}
-									{/* kilocode_change end */}
+									{/* deepflow_change end */}
 								</CommandGroup>
 							</CommandList>
 							{searchValue && !modelIds.includes(searchValue) && (
@@ -244,10 +244,10 @@ export const ModelPicker = ({
 			</div>
 			{errorMessage && <ApiErrorMessage errorMessage={errorMessage} />}
 			{
-				// kilocode_change start
+				// deepflow_change start
 				selectedModelId &&
 					selectedModelInfo &&
-					(apiConfiguration.apiProvider === "kilocode" || apiConfiguration.apiProvider === "openrouter" ? (
+					(apiConfiguration.apiProvider === "deepflow" || apiConfiguration.apiProvider === "openrouter" ? (
 						<KiloModelInfoView
 							apiConfiguration={apiConfiguration}
 							modelId={selectedModelId}
@@ -266,13 +266,13 @@ export const ModelPicker = ({
 							setIsDescriptionExpanded={setIsDescriptionExpanded}
 						/>
 					))
-				// kilocode_change end
+				// deepflow_change end
 			}
 			<div className="text-sm text-vscode-descriptionForeground">
 				{
-					/*kilocode_change start*/
-					apiConfiguration.apiProvider === "kilocode" ? (
-						<Trans i18nKey="kilocode:settings.provider.automaticFetch" />
+					/*deepflow_change start*/
+					apiConfiguration.apiProvider === "deepflow" ? (
+						<Trans i18nKey="deepflow:settings.provider.automaticFetch" />
 					) : (
 						<Trans
 							i18nKey="settings:modelPicker.automaticFetch"
@@ -284,7 +284,7 @@ export const ModelPicker = ({
 							}}
 							values={{ serviceName, defaultModelId }}
 						/>
-					) /*kilocode_change end*/
+					) /*deepflow_change end*/
 				}
 			</div>
 		</>

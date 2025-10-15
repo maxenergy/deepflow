@@ -1,4 +1,4 @@
-//kilocode_change - new file
+//deepflow_change - new file
 import { HTMLAttributes } from "react"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { Trans } from "react-i18next"
@@ -28,7 +28,7 @@ export const GhostServiceSettingsView = ({
 	const { t } = useAppTranslation()
 	const { enableAutoTrigger, autoTriggerDelay, enableQuickInlineTaskKeybinding, enableSmartInlineTaskKeybinding } =
 		ghostServiceSettings || {}
-	const keybindings = useKeybindings(["kilo-code.ghost.promptCodeSuggestion", "kilo-code.ghost.generateSuggestions"])
+	const keybindings = useKeybindings(["deep-flow.ghost.promptCodeSuggestion", "deep-flow.ghost.generateSuggestions"])
 
 	const normalizedDelay = normalizeAutoTriggerDelay(autoTriggerDelay)
 	const currentDelayIndex = DELAY_VALUES.indexOf(normalizedDelay)
@@ -72,7 +72,7 @@ export const GhostServiceSettingsView = ({
 			<SectionHeader>
 				<div className="flex items-center gap-2">
 					<Bot className="w-4" />
-					<div>{t("kilocode:ghost.title")}</div>
+					<div>{t("deepflow:ghost.title")}</div>
 				</div>
 			</SectionHeader>
 
@@ -81,23 +81,23 @@ export const GhostServiceSettingsView = ({
 					<div className="flex flex-col gap-1">
 						<div className="flex items-center gap-2 font-bold">
 							<Zap className="w-4" />
-							<div>{t("kilocode:ghost.settings.triggers")}</div>
+							<div>{t("deepflow:ghost.settings.triggers")}</div>
 						</div>
 					</div>
 
 					<div className="flex flex-col gap-1">
 						<ControlledCheckbox checked={enableAutoTrigger || false} onChange={onEnableAutoTriggerChange}>
-							<span className="font-medium">{t("kilocode:ghost.settings.enableAutoTrigger.label")}</span>
+							<span className="font-medium">{t("deepflow:ghost.settings.enableAutoTrigger.label")}</span>
 						</ControlledCheckbox>
 						<div className="text-vscode-descriptionForeground text-sm mt-1">
-							<Trans i18nKey="kilocode:ghost.settings.enableAutoTrigger.description" />
+							<Trans i18nKey="deepflow:ghost.settings.enableAutoTrigger.description" />
 						</div>
 					</div>
 
 					{enableAutoTrigger && (
 						<div className="flex flex-col gap-1">
 							<label className="block font-medium text-sm">
-								{t("kilocode:ghost.settings.autoTriggerDelay.label")}
+								{t("deepflow:ghost.settings.autoTriggerDelay.label")}
 							</label>
 							<div className="flex items-center gap-3">
 								<Slider
@@ -114,7 +114,7 @@ export const GhostServiceSettingsView = ({
 								</span>
 							</div>
 							<div className="text-vscode-descriptionForeground text-xs mt-1">
-								<Trans i18nKey="kilocode:ghost.settings.autoTriggerDelay.description" />
+								<Trans i18nKey="deepflow:ghost.settings.autoTriggerDelay.description" />
 							</div>
 						</div>
 					)}
@@ -124,20 +124,20 @@ export const GhostServiceSettingsView = ({
 							checked={enableQuickInlineTaskKeybinding || false}
 							onChange={onEnableQuickInlineTaskKeybindingChange}>
 							<span className="font-medium">
-								{t("kilocode:ghost.settings.enableQuickInlineTaskKeybinding.label", {
-									keybinding: keybindings["kilo-code.ghost.promptCodeSuggestion"],
+								{t("deepflow:ghost.settings.enableQuickInlineTaskKeybinding.label", {
+									keybinding: keybindings["deep-flow.ghost.promptCodeSuggestion"],
 								})}
 							</span>
 						</ControlledCheckbox>
 						<div className="text-vscode-descriptionForeground text-sm mt-1">
 							<Trans
-								i18nKey="kilocode:ghost.settings.enableQuickInlineTaskKeybinding.description"
+								i18nKey="deepflow:ghost.settings.enableQuickInlineTaskKeybinding.description"
 								components={{
 									DocsLink: (
 										<a
 											href="#"
 											onClick={() =>
-												openGlobalKeybindings("kilo-code.ghost.promptCodeSuggestion")
+												openGlobalKeybindings("deep-flow.ghost.promptCodeSuggestion")
 											}
 											className="text-[var(--vscode-list-highlightForeground)] hover:underline cursor-pointer"></a>
 									),
@@ -150,20 +150,20 @@ export const GhostServiceSettingsView = ({
 							checked={enableSmartInlineTaskKeybinding || false}
 							onChange={onEnableSmartInlineTaskKeybindingChange}>
 							<span className="font-medium">
-								{t("kilocode:ghost.settings.enableSmartInlineTaskKeybinding.label", {
-									keybinding: keybindings["kilo-code.ghost.generateSuggestions"],
+								{t("deepflow:ghost.settings.enableSmartInlineTaskKeybinding.label", {
+									keybinding: keybindings["deep-flow.ghost.generateSuggestions"],
 								})}
 							</span>
 						</ControlledCheckbox>
 						<div className="text-vscode-descriptionForeground text-sm mt-1">
 							<Trans
-								i18nKey="kilocode:ghost.settings.enableSmartInlineTaskKeybinding.description"
-								values={{ keybinding: keybindings["kilo-code.ghost.generateSuggestions"] }}
+								i18nKey="deepflow:ghost.settings.enableSmartInlineTaskKeybinding.description"
+								values={{ keybinding: keybindings["deep-flow.ghost.generateSuggestions"] }}
 								components={{
 									DocsLink: (
 										<a
 											href="#"
-											onClick={() => openGlobalKeybindings("kilo-code.ghost.generateSuggestions")}
+											onClick={() => openGlobalKeybindings("deep-flow.ghost.generateSuggestions")}
 											className="text-[var(--vscode-list-highlightForeground)] hover:underline cursor-pointer"></a>
 									),
 								}}

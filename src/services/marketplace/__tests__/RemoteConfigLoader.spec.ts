@@ -13,11 +13,11 @@ vi.mock("@roo-code/cloud", () => ({
 	getRooCodeApiUrl: () => "https://test.api.com",
 }))
 
-// kilocode_change start
-vi.mock("../../../shared/kilocode/token", () => ({
+// deepflow_change start
+vi.mock("../../../shared/deepflow/token", () => ({
 	getKiloBaseUriFromToken: () => "https://test.api.com",
 }))
-// kilocode_change end
+// deepflow_change end
 
 describe("RemoteConfigLoader", () => {
 	let loader: RemoteConfigLoader

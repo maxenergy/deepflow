@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// deepflow_change - new file
 
 import { GlobalState } from "@roo-code/types"
 import { WebviewMessage } from "../../shared/WebviewMessage"
@@ -9,12 +9,12 @@ export async function refreshOrganizationModes(
 	provider: ClineProvider,
 	updateGlobalState: <K extends keyof GlobalState>(key: K, value: GlobalState[K]) => Promise<void>,
 ) {
-	if (message.apiConfiguration?.kilocodeToken) {
+	if (message.apiConfiguration?.deepflowToken) {
 		try {
 			const orgModes = await provider.customModesManager.fetchOrganizationModes(
-				message.apiConfiguration.kilocodeToken,
-				message.apiConfiguration.kilocodeOrganizationId,
-				message.apiConfiguration.kilocodeTesterWarningsDisabledUntil,
+				message.apiConfiguration.deepflowToken,
+				message.apiConfiguration.deepflowOrganizationId,
+				message.apiConfiguration.deepflowTesterWarningsDisabledUntil,
 			)
 
 			// Refresh custom modes with organization modes
@@ -41,12 +41,12 @@ export async function fetchAndRefreshOrganizationModesOnStartup(
 	updateGlobalState: <K extends keyof GlobalState>(key: K, value: GlobalState[K]) => Promise<void>,
 ) {
 	const startupState = await provider.getState()
-	if (startupState.apiConfiguration.kilocodeToken && startupState.apiConfiguration.kilocodeOrganizationId) {
+	if (startupState.apiConfiguration.deepflowToken && startupState.apiConfiguration.deepflowOrganizationId) {
 		try {
 			const orgModes = await provider.customModesManager.fetchOrganizationModes(
-				startupState.apiConfiguration.kilocodeToken,
-				startupState.apiConfiguration.kilocodeOrganizationId,
-				startupState.apiConfiguration.kilocodeTesterWarningsDisabledUntil,
+				startupState.apiConfiguration.deepflowToken,
+				startupState.apiConfiguration.deepflowOrganizationId,
+				startupState.apiConfiguration.deepflowTesterWarningsDisabledUntil,
 			)
 
 			if (orgModes.length > 0) {
@@ -55,7 +55,7 @@ export async function fetchAndRefreshOrganizationModesOnStartup(
 				await updateGlobalState("customModes", updatedCustomModes)
 
 				provider.log(
-					`Loaded ${orgModes.length} organization modes on startup for organization ${startupState.apiConfiguration.kilocodeOrganizationId}`,
+					`Loaded ${orgModes.length} organization modes on startup for organization ${startupState.apiConfiguration.deepflowOrganizationId}`,
 				)
 			}
 		} catch (error) {

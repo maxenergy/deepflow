@@ -23,7 +23,7 @@ describe("StatusBar", () => {
 
 		// Setup default mock implementations
 		vi.mocked(useAtomValue).mockImplementation((atom: any) => {
-			if (atom === atoms.cwdAtom) return "/home/user/kilocode"
+			if (atom === atoms.cwdAtom) return "/home/user/deepflow"
 			if (atom === atoms.extensionModeAtom) return "code"
 			if (atom === atoms.apiConfigurationAtom)
 				return {
@@ -53,7 +53,7 @@ describe("StatusBar", () => {
 
 	it("should render project name", () => {
 		const { lastFrame } = render(<StatusBar />)
-		expect(lastFrame()).toContain("kilocode")
+		expect(lastFrame()).toContain("deepflow")
 	})
 
 	it("should render git branch when in a repo", () => {
@@ -84,7 +84,7 @@ describe("StatusBar", () => {
 		const { lastFrame } = render(<StatusBar />)
 		const frame = lastFrame()
 		// Should only contain project name, not branch
-		expect(frame).toContain("kilocode")
+		expect(frame).toContain("deepflow")
 		expect(frame).not.toContain("main")
 	})
 
@@ -177,7 +177,7 @@ describe("StatusBar", () => {
 		const { lastFrame } = render(<StatusBar />)
 		const frame = lastFrame()
 		// Should contain project name
-		expect(frame).toContain("kilocode")
+		expect(frame).toContain("deepflow")
 		// Should contain context percentage
 		expect(frame).toContain("45%")
 	})

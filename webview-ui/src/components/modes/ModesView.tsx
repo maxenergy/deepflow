@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
-import BottomControls from "../kilocode/BottomControls" // kilocode_change
+import BottomControls from "../deepflow/BottomControls" // deepflow_change
 import {
 	VSCodeCheckbox,
 	VSCodeRadioGroup,
@@ -50,7 +50,7 @@ import {
 } from "@src/components/ui"
 import { DeleteModeDialog } from "@src/components/modes/DeleteModeDialog"
 import { useEscapeKey } from "@src/hooks/useEscapeKey"
-import { OrganizationModeWarning } from "../kilocode/OrganizationModeWarning"
+import { OrganizationModeWarning } from "../deepflow/OrganizationModeWarning"
 
 // Get all available groups that should show in prompts view
 const availableGroups = (Object.keys(TOOL_GROUPS) as ToolGroup[]).filter((group) => !TOOL_GROUPS[group].alwaysAvailable)
@@ -212,11 +212,11 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 		return customModes?.find(findMode) || modes.find(findMode)
 	}, [visualMode, customModes, modes])
 
-	// kilocode_change start
+	// deepflow_change start
 	const isOrganizationMode = useMemo(() => {
 		return getCurrentMode()?.source === "organization"
 	}, [getCurrentMode])
-	// kilocode_change end
+	// deepflow_change end
 
 	// Check if the current mode has rules to export
 	const checkRulesDirectory = useCallback((slug: string) => {
@@ -571,7 +571,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 												e.preventDefault() // Prevent blur
 												vscode.postMessage({
 													type: "openFile",
-													text: "./.kilocodemodes",
+													text: "./.deepflowmodes",
 													values: {
 														create: true,
 														content: JSON.stringify({ customModes: [] }, null, 2),
@@ -745,9 +745,9 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 
 				{/* Name section */}
 				<div className="mb-5">
-					{isOrganizationMode && <OrganizationModeWarning />} {/* kilocode_change start */}
+					{isOrganizationMode && <OrganizationModeWarning />} {/* deepflow_change start */}
 					{/* Only show name and delete for custom modes that are not organization modes */}
-					{/* kilocode_change end */}
+					{/* deepflow_change end */}
 					{visualMode && findModeBySlug(visualMode, customModes) && !isOrganizationMode && (
 						<div className="flex gap-3 mb-4">
 							<div className="flex-1">
@@ -825,7 +825,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 					<div className="mb-4">
 						<div className="flex justify-between items-center mb-1">
 							<div className="font-bold">{t("prompts:roleDefinition.title")}</div>
-							{/* kilocode_change: Added !isOrganizationMode check */}
+							{/* deepflow_change: Added !isOrganizationMode check */}
 							{!findModeBySlug(visualMode, customModes) && !isOrganizationMode && (
 								<StandardTooltip content={t("prompts:roleDefinition.resetToDefault")}>
 									<Button
@@ -879,7 +879,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 							className="w-full"
 							rows={5}
 							data-testid={`${getCurrentMode()?.slug || "code"}-prompt-textarea`}
-							// kilocode_change disable editing for org modes
+							// deepflow_change disable editing for org modes
 							disabled={isOrganizationMode}
 						/>
 					</div>
@@ -887,7 +887,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 					<div className="mb-4">
 						<div className="flex justify-between items-center mb-1">
 							<div className="font-bold">{t("prompts:description.title")}</div>
-							{/* kilocode_change don't show for org modes */}
+							{/* deepflow_change don't show for org modes */}
 							{!findModeBySlug(visualMode, customModes) && !isOrganizationMode && (
 								<StandardTooltip content={t("prompts:description.resetToDefault")}>
 									<Button
@@ -935,7 +935,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 							}}
 							className="w-full"
 							data-testid={`${getCurrentMode()?.slug || "code"}-description-textfield`}
-							// kilocode_change disable editing for org modes
+							// deepflow_change disable editing for org modes
 							disabled={isOrganizationMode}
 						/>
 					</div>
@@ -943,7 +943,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 					<div className="mb-4">
 						<div className="flex justify-between items-center mb-1">
 							<div className="font-bold">{t("prompts:whenToUse.title")}</div>
-							{/* kilocode_change don't show for org modes */}
+							{/* deepflow_change don't show for org modes */}
 							{!findModeBySlug(visualMode, customModes) && !isOrganizationMode && (
 								<StandardTooltip content={t("prompts:whenToUse.resetToDefault")}>
 									<Button
@@ -993,7 +993,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 							className="w-full"
 							rows={4}
 							data-testid={`${getCurrentMode()?.slug || "code"}-when-to-use-textarea`}
-							// kilocode_change disable editing for org modes
+							// deepflow_change disable editing for org modes
 							disabled={isOrganizationMode}
 						/>
 					</div>
@@ -1003,7 +1003,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 						<div className="mb-4">
 							<div className="flex justify-between items-center mb-1">
 								<div className="font-bold">{t("prompts:tools.title")}</div>
-								{/* kilocode_change don't show for org modes */}
+								{/* deepflow_change don't show for org modes */}
 								{findModeBySlug(visualMode, customModes) && !isOrganizationMode && (
 									<StandardTooltip
 										content={
@@ -1021,14 +1021,14 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 									</StandardTooltip>
 								)}
 							</div>
-							{/* kilocode_change */}
+							{/* deepflow_change */}
 							{(!findModeBySlug(visualMode, customModes) || isOrganizationMode) && (
 								<div className="text-sm text-vscode-descriptionForeground mb-2">
-									{/* kilocode_change start */}
+									{/* deepflow_change start */}
 									{isOrganizationMode
 										? t("prompts:organizationMode.cannotEdit")
 										: t("prompts:tools.builtInModesText")}
-									{/* kilocode_change end */}
+									{/* deepflow_change end */}
 								</div>
 							)}
 							{isToolsEditMode && findModeBySlug(visualMode, customModes) ? (
@@ -1103,7 +1103,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 					<div className="mb-2">
 						<div className="flex justify-between items-center mb-1">
 							<div className="font-bold">{t("prompts:customInstructions.title")}</div>
-							{/* kilocode_change don't show for org modes */}
+							{/* deepflow_change don't show for org modes */}
 							{!findModeBySlug(visualMode, customModes) && !isOrganizationMode && (
 								<StandardTooltip content={t("prompts:customInstructions.resetToDefault")}>
 									<Button
@@ -1162,7 +1162,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 							rows={10}
 							className="w-full"
 							data-testid={`${getCurrentMode()?.slug || "code"}-custom-instructions-textarea`}
-							// kilocode_change disable editing for org modes
+							// deepflow_change disable editing for org modes
 							disabled={isOrganizationMode}
 						/>
 						<div className="text-xs text-vscode-descriptionForeground mt-1.5">
@@ -1183,7 +1183,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 												// Open or create an empty file
 												vscode.postMessage({
 													type: "openFile",
-													text: `./.kilocode/rules-${currentMode.slug}/rules.md`,
+													text: `./.deepflow/rules-${currentMode.slug}/rules.md`,
 													values: {
 														create: true,
 														content: "",
@@ -1312,7 +1312,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 
 															vscode.postMessage({
 																type: "openFile",
-																text: `./.kilocode/system-prompt-${currentMode.slug}`, // kilocode_change
+																text: `./.deepflow/system-prompt-${currentMode.slug}`, // deepflow_change
 																values: {
 																	create: true,
 																	content: "",
@@ -1381,7 +1381,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 										onClick={() =>
 											vscode.postMessage({
 												type: "openFile",
-												text: "./.kilocode/rules/rules.md",
+												text: "./.deepflow/rules/rules.md",
 												values: {
 													create: true,
 													content: "",
@@ -1705,7 +1705,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 				}}
 			/>
 
-			{/* kilocode_change */}
+			{/* deepflow_change */}
 			<BottomControls />
 		</Tab>
 	)

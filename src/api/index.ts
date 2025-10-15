@@ -29,10 +29,10 @@ import {
 	HuggingFaceHandler,
 	ChutesHandler,
 	LiteLLMHandler,
-	// kilocode_change start
+	// deepflow_change start
 	VirtualQuotaFallbackHandler,
 	GeminiCliHandler,
-	// kilocode_change end
+	// deepflow_change end
 	ClaudeCodeHandler,
 	QwenCodeHandler,
 	SambaNovaHandler,
@@ -40,16 +40,16 @@ import {
 	DoubaoHandler,
 	ZAiHandler,
 	FireworksHandler,
-	SyntheticHandler, // kilocode_change
+	SyntheticHandler, // deepflow_change
 	RooHandler,
 	FeatherlessHandler,
 	VercelAiGatewayHandler,
 	DeepInfraHandler,
-	OVHcloudAIEndpointsHandler, // kilocode_change
+	OVHcloudAIEndpointsHandler, // deepflow_change
 } from "./providers"
-// kilocode_change start
-import { KilocodeOpenrouterHandler } from "./providers/kilocode-openrouter"
-// kilocode_change end
+// deepflow_change start
+import { DeepflowOpenrouterHandler } from "./providers/deepflow-openrouter"
+// deepflow_change end
 import { NativeOllamaHandler } from "./providers/native-ollama"
 
 export interface SingleCompletionHandler {
@@ -100,16 +100,16 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 	const { apiProvider, ...options } = configuration
 
 	switch (apiProvider) {
-		// kilocode_change start
-		case "kilocode":
-			return new KilocodeOpenrouterHandler(options)
-		case "kilocode-openrouter": // temp typing fix
-			return new KilocodeOpenrouterHandler(options)
+		// deepflow_change start
+		case "deepflow":
+			return new DeepflowOpenrouterHandler(options)
+		case "deepflow-openrouter": // temp typing fix
+			return new DeepflowOpenrouterHandler(options)
 		case "gemini-cli":
 			return new GeminiCliHandler(options)
 		case "virtual-quota-fallback":
 			return new VirtualQuotaFallbackHandler(options)
-		// kilocode_change end
+		// deepflow_change end
 		case "anthropic":
 			return new AnthropicHandler(options)
 		case "claude-code":
@@ -174,10 +174,10 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new ZAiHandler(options)
 		case "fireworks":
 			return new FireworksHandler(options)
-		// kilocode_change start
+		// deepflow_change start
 		case "synthetic":
 			return new SyntheticHandler(options)
-		// kilocode_change end
+		// deepflow_change end
 		case "io-intelligence":
 			return new IOIntelligenceHandler(options)
 		case "roo":
@@ -188,10 +188,10 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new FeatherlessHandler(options)
 		case "vercel-ai-gateway":
 			return new VercelAiGatewayHandler(options)
-		// kilocode_change start
+		// deepflow_change start
 		case "ovhcloud":
 			return new OVHcloudAIEndpointsHandler(options)
-		// kilocode_change end
+		// deepflow_change end
 		default:
 			apiProvider satisfies "gemini-cli" | undefined
 			return new AnthropicHandler(options)

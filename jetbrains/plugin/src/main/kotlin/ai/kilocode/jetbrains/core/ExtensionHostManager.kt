@@ -3,21 +3,21 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 import com.google.gson.Gson
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.application.ApplicationInfo
-import ai.kilocode.jetbrains.editor.EditorAndDocManager
-import ai.kilocode.jetbrains.ipc.NodeSocket
-import ai.kilocode.jetbrains.ipc.PersistentProtocol
-import ai.kilocode.jetbrains.ipc.proxy.ResponsiveState
-import ai.kilocode.jetbrains.util.PluginConstants
-import ai.kilocode.jetbrains.util.PluginResourceUtil
-import ai.kilocode.jetbrains.util.URI
-import ai.kilocode.jetbrains.workspace.WorkspaceFileChangeManager
+import ai.deepflow.jetbrains.editor.EditorAndDocManager
+import ai.deepflow.jetbrains.ipc.NodeSocket
+import ai.deepflow.jetbrains.ipc.PersistentProtocol
+import ai.deepflow.jetbrains.ipc.proxy.ResponsiveState
+import ai.deepflow.jetbrains.util.PluginConstants
+import ai.deepflow.jetbrains.util.PluginResourceUtil
+import ai.deepflow.jetbrains.util.URI
+import ai.deepflow.jetbrains.workspace.WorkspaceFileChangeManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -236,8 +236,8 @@ class ExtensionHostManager : Disposable {
                 "appLanguage" to "en",
                 "appUriScheme" to "vscode",
                 "appRoot" to uriFromPath(pluginDir),
-                "globalStorageHome" to uriFromPath(Paths.get(System.getProperty("user.home"),".kilocode", "globalStorage").toString()),
-                "workspaceStorageHome" to uriFromPath(Paths.get(System.getProperty("user.home"),".kilocode", "workspaceStorage").toString()),
+                "globalStorageHome" to uriFromPath(Paths.get(System.getProperty("user.home"),".deepflow", "globalStorage").toString()),
+                "workspaceStorageHome" to uriFromPath(Paths.get(System.getProperty("user.home"),".deepflow", "workspaceStorage").toString()),
                 "extensionDevelopmentLocationURI" to null,
                 "extensionTestsLocationURI" to null,
                 "useHostProxy" to false,

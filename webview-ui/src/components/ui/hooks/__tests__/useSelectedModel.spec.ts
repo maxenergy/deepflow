@@ -10,7 +10,7 @@ import { ProviderSettings, ModelInfo, BEDROCK_1M_CONTEXT_MODEL_IDS } from "@roo-
 import { useSelectedModel } from "../useSelectedModel"
 import { useRouterModels } from "../useRouterModels"
 import { useOpenRouterModelProviders } from "../useOpenRouterModelProviders"
-import { ExtensionStateContextProvider } from "@src/context/ExtensionStateContext" // kilocode_change
+import { ExtensionStateContextProvider } from "@src/context/ExtensionStateContext" // deepflow_change
 
 vi.mock("../useRouterModels")
 vi.mock("../useOpenRouterModelProviders")
@@ -26,14 +26,14 @@ const createWrapper = () => {
 			},
 		},
 	})
-	// kilocode_change start: wrap with ExtensionStateContextProvider
+	// deepflow_change start: wrap with ExtensionStateContextProvider
 	return ({ children }: { children: React.ReactNode }) =>
 		React.createElement(
 			ExtensionStateContextProvider,
 			null,
 			React.createElement(QueryClientProvider, { client: queryClient }, children),
 		)
-	// kilocode_change end
+	// deepflow_change end
 }
 
 describe("useSelectedModel", () => {

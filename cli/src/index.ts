@@ -22,7 +22,7 @@ let cli: CLI | null = null
 const validModes = DEFAULT_MODES.map((mode) => mode.slug)
 
 program
-	.name("kilocode")
+	.name("deepflow")
 	.description("Kilo Code Terminal User Interface - AI-powered coding assistant")
 	.version(Package.version)
 	.option("-m, --mode <mode>", `Set the mode of operation (${validModes.join(", ")})`)

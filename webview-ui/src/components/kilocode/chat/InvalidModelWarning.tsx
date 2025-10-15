@@ -6,7 +6,7 @@ import { getModelIdKey, getSelectedModelId } from "../hooks/useSelectedModel"
 import { useProviderModels } from "../hooks/useProviderModels"
 import { safeJsonParse } from "@roo/safeJsonParse"
 import { useExtensionState } from "@/context/ExtensionStateContext"
-import { isAlphaPeriodEndedError, isModelNotAllowedForTeamError } from "@roo/kilocode/errorUtils"
+import { isAlphaPeriodEndedError, isModelNotAllowedForTeamError } from "@roo/deepflow/errorUtils"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import i18next from "i18next"
@@ -22,12 +22,12 @@ type InnerMessage = {
 function warningText(innerMessage?: InnerMessage) {
 	const unavailableModel = innerMessage?.modelId || "(unknown)"
 	if (isAlphaPeriodEndedError(innerMessage?.error)) {
-		return i18next.t("kilocode:invalidModel.alphaPeriodEnded", { model: unavailableModel })
+		return i18next.t("deepflow:invalidModel.alphaPeriodEnded", { model: unavailableModel })
 	}
 	if (isModelNotAllowedForTeamError(innerMessage?.error)) {
-		return i18next.t("kilocode:invalidModel.notAllowedForTeam", { model: unavailableModel })
+		return i18next.t("deepflow:invalidModel.notAllowedForTeam", { model: unavailableModel })
 	}
-	return i18next.t("kilocode:invalidModel.modelUnavailable", { model: unavailableModel })
+	return i18next.t("deepflow:invalidModel.modelUnavailable", { model: unavailableModel })
 }
 
 export const InvalidModelWarning = ({ message, isLast }: { message: ClineMessage; isLast: boolean }) => {
@@ -91,10 +91,10 @@ export const InvalidModelWarning = ({ message, isLast }: { message: ClineMessage
 							})
 						}}>
 						{canChangeToDefaultModel
-							? t("kilocode:invalidModel.continueWith", {
+							? t("deepflow:invalidModel.continueWith", {
 									model: providerModels[defaultModelId]?.displayName ?? defaultModelId,
 								})
-							: t("kilocode:invalidModel.continue")}
+							: t("deepflow:invalidModel.continue")}
 					</VSCodeButton>
 					{didAlphaPeriodEnd && <FreeModelsLink className="w-full" origin="invalid_model" />}
 				</>

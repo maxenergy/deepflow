@@ -1,7 +1,7 @@
-export function getKiloBaseUriFromToken(kilocodeToken?: string) {
-	if (kilocodeToken) {
+export function getKiloBaseUriFromToken(deepflowToken?: string) {
+	if (deepflowToken) {
 		try {
-			const payload_string = kilocodeToken.split(".")[1]
+			const payload_string = deepflowToken.split(".")[1]
 			const payload_json =
 				typeof atob !== "undefined" ? atob(payload_string) : Buffer.from(payload_string, "base64").toString()
 			const payload = JSON.parse(payload_json)
@@ -11,5 +11,5 @@ export function getKiloBaseUriFromToken(kilocodeToken?: string) {
 			console.warn("Failed to get base URL from Kilo Code token")
 		}
 	}
-	return "https://api.kilocode.ai"
+	return "https://api.deepflow.ai"
 }

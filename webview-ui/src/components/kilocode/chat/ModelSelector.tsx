@@ -7,7 +7,7 @@ import { cn } from "@src/lib/utils"
 import { prettyModelName } from "../../../utils/prettyModelName"
 import { useProviderModels } from "../hooks/useProviderModels"
 import { getModelIdKey, getSelectedModelId } from "../hooks/useSelectedModel"
-import { usePreferredModels } from "@/components/ui/hooks/kilocode/usePreferredModels"
+import { usePreferredModels } from "@/components/ui/hooks/deepflow/usePreferredModels"
 
 interface ModelSelectorProps {
 	currentApiConfigName?: string

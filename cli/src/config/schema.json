@@ -226,7 +226,7 @@
 				"provider": {
 					"type": "string",
 					"enum": [
-						"kilocode",
+						"deepflow",
 						"anthropic",
 						"openai-native",
 						"openrouter",
@@ -270,47 +270,47 @@
 			"allOf": [
 				{
 					"if": {
-						"properties": { "provider": { "const": "kilocode" } }
+						"properties": { "provider": { "const": "deepflow" } }
 					},
 					"then": {
 						"properties": {
-							"kilocodeToken": {
+							"deepflowToken": {
 								"type": "string",
 								"description": "Kilocode API token"
 							},
-							"kilocodeModel": {
+							"deepflowModel": {
 								"type": "string",
 								"description": "Kilocode model ID"
 							},
-							"kilocodeOrganizationId": { "type": "string" }
+							"deepflowOrganizationId": { "type": "string" }
 						}
 					}
 				},
 				{
 					"if": {
 						"properties": {
-							"provider": { "const": "kilocode" },
-							"kilocodeToken": { "type": "string", "minLength": 1 }
+							"provider": { "const": "deepflow" },
+							"deepflowToken": { "type": "string", "minLength": 1 }
 						},
-						"required": ["kilocodeToken"]
+						"required": ["deepflowToken"]
 					},
 					"then": {
 						"properties": {
-							"kilocodeToken": { "minLength": 10 }
+							"deepflowToken": { "minLength": 10 }
 						}
 					}
 				},
 				{
 					"if": {
 						"properties": {
-							"provider": { "const": "kilocode" },
-							"kilocodeModel": { "type": "string", "minLength": 1 }
+							"provider": { "const": "deepflow" },
+							"deepflowModel": { "type": "string", "minLength": 1 }
 						},
-						"required": ["kilocodeModel"]
+						"required": ["deepflowModel"]
 					},
 					"then": {
 						"properties": {
-							"kilocodeModel": { "minLength": 1 }
+							"deepflowModel": { "minLength": 1 }
 						}
 					}
 				},

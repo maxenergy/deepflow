@@ -6,13 +6,13 @@
 
 ```bash
 # 配置目录
-.kilocode/                    → .deepflow/
-.kilocode/rules/              → .deepflow/rules/
-.kilocode/workflows/          → .deepflow/workflows/
-.kilocode/rules-translate/    → .deepflow/rules-translate/
+.deepflow/                    → .deepflow/
+.deepflow/rules/              → .deepflow/rules/
+.deepflow/workflows/          → .deepflow/workflows/
+.deepflow/rules-translate/    → .deepflow/rules-translate/
 
 # 文档目录
-apps/kilocode-docs/           → apps/deepflow-docs/
+apps/deepflow-docs/           → apps/deepflow-docs/
 
 # 资源文件
 kilo.gif                      → deepflow.gif
@@ -21,10 +21,10 @@ kilo.gif                      → deepflow.gif
 ### 1.2 配置文件重命名
 
 ```bash
-.kilocodemodes                → .deepflowmodes
-.kilocoderules                → .deepflowrules
-.kilocodeignore               → .deepflowignore
-.kilocodeprotected            → .deepflowprotected
+.deepflowmodes                → .deepflowmodes
+.deepflowrules                → .deepflowrules
+.deepflowignore               → .deepflowignore
+.deepflowprotected            → .deepflowprotected
 ```
 
 ---
@@ -49,29 +49,29 @@ kilo.gif                      → deepflow.gif
 ```yaml
 # pnpm-workspace.yaml
 packages:
-  - "apps/kilocode-docs"  # → apps/deepflow-docs
+  - "apps/deepflow-docs"  # → apps/deepflow-docs
 ```
 
 ```json
 // turbo.json
 {
   "pipeline": {
-    "kilocode-docs#build": {}  // → deepflow-docs#build
+    "deepflow-docs#build": {}  // → deepflow-docs#build
   }
 }
 
-// knip.json - 检查所有 entry 和 project 路径中的 kilocode 引用
+// knip.json - 检查所有 entry 和 project 路径中的 deepflow 引用
 
 // .changeset/config.json
 {
   "changelog": ["@changesets/changelog-github", {
-    "repo": "Kilo-Org/kilocode"  // → DeepFlow-Org/deepflow
+    "repo": "DeepFlow-Org/deepflow"  // → DeepFlow-Org/deepflow
   }]
 }
 ```
 
 **特别注意**:
-- ✅ 检查所有 `tsconfig.*.json` 中的 `paths` 映射（如 `@kilocode/*`）
+- ✅ 检查所有 `tsconfig.*.json` 中的 `paths` 映射（如 `@deepflow/*`）
 - ✅ 检查 ESLint/Prettier 配置中的忽略路径
 - ✅ 检查 Vite/Vitest 配置中的别名和路径解析
 - ✅ 检查构建脚本中的注释和字符串
@@ -86,10 +86,10 @@ packages:
 {
   "name": "kilo-code" → "deep-flow",
   "scripts": {
-    "cli:deps": "pnpm --filter @kilocode/cli" → "@deepflow/cli",
-    "cli:run": "pnpm --filter @kilocode/cli" → "@deepflow/cli",
-    "docs:start": "pnpm --filter kilocode-docs" → "deepflow-docs",
-    "docs:build": "pnpm --filter kilocode-docs" → "deepflow-docs"
+    "cli:deps": "pnpm --filter @deepflow/cli" → "@deepflow/cli",
+    "cli:run": "pnpm --filter @deepflow/cli" → "@deepflow/cli",
+    "docs:start": "pnpm --filter deepflow-docs" → "deepflow-docs",
+    "docs:build": "pnpm --filter deepflow-docs" → "deepflow-docs"
   }
 }
 ```
@@ -100,21 +100,21 @@ packages:
 {
   "name": "kilo-code" → "deep-flow",
   "displayName": "%extension.displayName%",  // 通过 i18n 更新
-  "publisher": "kilocode" → "deepflow",
+  "publisher": "deepflow" → "deepflow",
   "repository": {
-    "url": "https://github.com/Kilo-Org/kilocode" → "https://github.com/DeepFlow-Org/deepflow"
+    "url": "https://github.com/DeepFlow-Org/deepflow" → "https://github.com/DeepFlow-Org/deepflow"
   },
-  "homepage": "https://kilocode.ai" → "https://deepflow.ai",
+  "homepage": "https://deepflow.ai" → "https://deepflow.ai",
   "keywords": [
     "kilo" → "deep",
-    "Kilo Code" → "DeepFlow",
-    "kilocode" → "deepflow"
+    "DeepFlow" → "DeepFlow",
+    "deepflow" → "deepflow"
   ],
   "contributes": {
     "walkthroughs": [
       {
         "id": "kiloCodeWalkthrough" → "deepFlowWalkthrough",
-        "title": "5 ways Kilo Code helps you code" → "5 ways DeepFlow helps you code"
+        "title": "5 ways DeepFlow helps you code" → "5 ways DeepFlow helps you code"
       }
     ]
   }
@@ -125,9 +125,9 @@ packages:
 
 ```json
 {
-  "name": "@kilocode/cli" → "@deepflow/cli",
+  "name": "@deepflow/cli" → "@deepflow/cli",
   "bin": {
-    "kilocode" → "deepflow"
+    "deepflow" → "deepflow"
   }
 }
 ```
@@ -168,8 +168,8 @@ packages:
 #### 导入路径更新
 ```typescript
 // 前
-import { KiloCodeWrapperProperties } from "./core/kilocode/wrapper"
-import { kiloLanguages } from "./shared/kilocode/kiloLanguages"
+import { KiloCodeWrapperProperties } from "./core/deepflow/wrapper"
+import { kiloLanguages } from "./shared/deepflow/kiloLanguages"
 
 // 后
 import { DeepFlowWrapperProperties } from "./core/deepflow/wrapper"
@@ -197,7 +197,7 @@ export interface DeepFlowWrapperProperties {
 ```typescript
 // 前
 const KILO_IPC_SOCKET_PATH = process.env.KILO_IPC_SOCKET_PATH
-const X_KILOCODE_ORGANIZATIONID = "x-kilocode-organizationid"
+const X_KILOCODE_ORGANIZATIONID = "x-deepflow-organizationid"
 
 // 后
 const DEEPFLOW_IPC_SOCKET_PATH = process.env.DEEPFLOW_IPC_SOCKET_PATH
@@ -220,17 +220,17 @@ export const getDeepFlowBaseUriFromToken = (token: string) => {}
 ```typescript
 // src/shared/globalFileNames.ts
 export const GlobalFileNames = {
-  kiloRules: ".kilocode/rules" → ".deepflow/rules",
-  workflows: ".kilocode/workflows" → ".deepflow/workflows"
+  kiloRules: ".deepflow/rules" → ".deepflow/rules",
+  workflows: ".deepflow/workflows" → ".deepflow/workflows"
 }
 
 // src/core/protect/RooProtectedController.ts
 private static readonly PROTECTED_PATTERNS = [
-  ".kilocodeignore" → ".deepflowignore",
-  ".kilocodemodes" → ".deepflowmodes",
-  ".kilocoderules" → ".deepflowrules",
-  ".kilocode/**" → ".deepflow/**",
-  ".kilocodeprotected" → ".deepflowprotected"
+  ".deepflowignore" → ".deepflowignore",
+  ".deepflowmodes" → ".deepflowmodes",
+  ".deepflowrules" → ".deepflowrules",
+  ".deepflow/**" → ".deepflow/**",
+  ".deepflowprotected" → ".deepflowprotected"
 ]
 ```
 
@@ -250,27 +250,27 @@ vscode.workspace.getConfiguration("deep-flow").get<boolean>("useAgentRules")
 
 ```bash
 # scripts/*.sh 中的注释
-# This script initializes Kilo Code environment  # → DeepFlow
+# This script initializes DeepFlow environment  # → DeepFlow
 
 # 字符串变量
-PROJECT_NAME="kilocode"  # → "deepflow"
+PROJECT_NAME="deepflow"  # → "deepflow"
 EXTENSION_ID="kilo-code"  # → "deep-flow"
 
 # 日志输出
-echo "Starting Kilo Code..."  # → "Starting DeepFlow..."
+echo "Starting DeepFlow..."  # → "Starting DeepFlow..."
 ```
 
 ```javascript
 // scripts/*.js, scripts/*.mjs 中的字符串
-const projectName = 'kilocode'  // → 'deepflow'
-console.log('Kilo Code build complete')  // → 'DeepFlow build complete'
+const projectName = 'deepflow'  // → 'deepflow'
+console.log('DeepFlow build complete')  // → 'DeepFlow build complete'
 ```
 
 **验证方法**:
 ```bash
 # 检查所有脚本文件中的字符串
-rg -t sh -t bash -t zsh 'kilocode|Kilo Code' scripts/
-rg -t js -t ts 'kilocode|Kilo Code' scripts/
+rg -t sh -t bash -t zsh 'deepflow|DeepFlow' scripts/
+rg -t js -t ts 'deepflow|DeepFlow' scripts/
 ```
 
 ---
@@ -294,8 +294,8 @@ outputChannel = vscode.window.createOutputChannel("Deep-Flow")
 ```json
 // src/package.nls.json
 {
-  "extension.displayName": "Kilo Code" → "DeepFlow",
-  "extension.description": "Kilo Code is an AI coding agent" → "DeepFlow is an AI coding agent"
+  "extension.displayName": "DeepFlow" → "DeepFlow",
+  "extension.description": "DeepFlow is an AI coding agent" → "DeepFlow is an AI coding agent"
 }
 ```
 
@@ -327,22 +327,22 @@ outputChannel = vscode.window.createOutputChannel("Deep-Flow")
 ### 4.3 webview-ui i18n 文件
 
 ```json
-// webview-ui/src/i18n/locales/en/kilocode.json → deepflow.json
+// webview-ui/src/i18n/locales/en/deepflow.json → deepflow.json
 {
   "welcome": {
-    "greeting": "Welcome to Kilo Code!" → "Welcome to DeepFlow!",
-    "introText1": "Kilo Code is a free, open source AI coding agent." 
+    "greeting": "Welcome to DeepFlow!" → "Welcome to DeepFlow!",
+    "introText1": "DeepFlow is a free, open source AI coding agent." 
                 → "DeepFlow is a free, open source AI coding agent."
   },
   "lowCreditWarning": {
-    "lowBalance": "Your Kilo Code balance is low" 
+    "lowBalance": "Your DeepFlow balance is low" 
                 → "Your DeepFlow balance is low"
   }
 }
 ```
 
 需要更新所有语言版本：
-- webview-ui/src/i18n/locales/*/kilocode.json → deepflow.json
+- webview-ui/src/i18n/locales/*/deepflow.json → deepflow.json
 
 ---
 
@@ -351,21 +351,21 @@ outputChannel = vscode.window.createOutputChannel("Deep-Flow")
 ### 5.1 README.md
 
 ```markdown
-# 🚀 Kilo Code → # 🚀 DeepFlow
+# 🚀 DeepFlow → # 🚀 DeepFlow
 
 > Kilo is an open-source VS Code AI agent
 → DeepFlow is an open-source VS Code AI agent
 
-- [VS Code Marketplace](https://kilocode.ai/vscode-marketplace)
+- [VS Code Marketplace](https://deepflow.ai/vscode-marketplace)
 → [VS Code Marketplace](https://deepflow.ai/vscode-marketplace)
 
-- [Official KiloCode.ai Home page](https://kilocode.ai)
+- [Official KiloCode.ai Home page](https://deepflow.ai)
 → [Official DeepFlow.ai Home page](https://deepflow.ai)
 ```
 
 ### 5.2 DEVELOPMENT.md
 
-更新所有提到 "Kilo Code" 的地方
+更新所有提到 "DeepFlow" 的地方
 
 ### 5.3 CHANGELOG.md
 
@@ -374,13 +374,13 @@ outputChannel = vscode.window.createOutputChannel("Deep-Flow")
 ## [5.0.0] - 2025-XX-XX
 
 ### Breaking Changes
-- **Project renamed from Kilo Code to DeepFlow**
-- All configuration files updated (.kilocode → .deepflow)
-- Extension ID changed (kilocode.Kilo-Code → deepflow.Deep-Flow)
+- **Project renamed from DeepFlow to DeepFlow**
+- All configuration files updated (.deepflow → .deepflow)
+- Extension ID changed (deepflow.Kilo-Code → deepflow.Deep-Flow)
 - See MIGRATION.md for upgrade instructions
 ```
 
-### 5.4 apps/kilocode-docs/ → apps/deepflow-docs/
+### 5.4 apps/deepflow-docs/ → apps/deepflow-docs/
 
 更新所有文档文件中的引用
 
@@ -392,12 +392,12 @@ outputChannel = vscode.window.createOutputChannel("Deep-Flow")
 
 ```xml
 <!-- 前 -->
-<projectService serviceImplementation="ai.kilocode.jetbrains.plugin.WecoderPluginService"/>
-<jbProtocolCommand implementation="ai.kilocode.jetbrains.commands.KiloCodeAuthProtocolCommand" />
-<toolWindow factoryClass="ai.kilocode.jetbrains.ui.RooToolWindowFactory"
-            id="Kilo Code"
+<projectService serviceImplementation="ai.deepflow.jetbrains.plugin.WecoderPluginService"/>
+<jbProtocolCommand implementation="ai.deepflow.jetbrains.commands.KiloCodeAuthProtocolCommand" />
+<toolWindow factoryClass="ai.deepflow.jetbrains.ui.RooToolWindowFactory"
+            id="DeepFlow"
             icon="/icons/kilo-dark.svg" />
-<notificationGroup id="kilocode" />
+<notificationGroup id="deepflow" />
 
 <!-- 后 -->
 <projectService serviceImplementation="ai.deepflow.jetbrains.plugin.WecoderPluginService"/>
@@ -411,7 +411,7 @@ outputChannel = vscode.window.createOutputChannel("Deep-Flow")
 ### 6.2 Java/Kotlin 包名
 
 ```
-ai.kilocode.jetbrains.* → ai.deepflow.jetbrains.*
+ai.deepflow.jetbrains.* → ai.deepflow.jetbrains.*
 ```
 
 ---
@@ -436,9 +436,9 @@ X_KILOCODE_TESTER → X_DEEPFLOW_TESTER
 
 ```typescript
 // API provider
-apiProvider: "kilocode" → "deepflow"
-kilocodeToken → deepflowToken
-kilocodeOrganizationId → deepflowOrganizationId
+apiProvider: "deepflow" → "deepflow"
+deepflowToken → deepflowToken
+deepflowOrganizationId → deepflowOrganizationId
 ```
 
 ---
@@ -456,9 +456,9 @@ releases/*.png                           # 需要重新生成
 ### 8.2 URL 和链接
 
 ```
-https://kilocode.ai → https://deepflow.ai
-https://github.com/Kilo-Org/kilocode → https://github.com/DeepFlow-Org/deepflow
-https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code
+https://deepflow.ai → https://deepflow.ai
+https://github.com/DeepFlow-Org/deepflow → https://github.com/DeepFlow-Org/deepflow
+https://marketplace.visualstudio.com/items?itemName=deepflow.Kilo-Code
   → https://marketplace.visualstudio.com/items?itemName=deepflow.Deep-Flow
 ```
 
@@ -482,14 +482,14 @@ https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code
 
 ```yaml
 # .github/workflows/*.yml
-- name: Build Kilo Code → Build DeepFlow
+- name: Build DeepFlow → Build DeepFlow
 ```
 
 ### 10.2 Docker 配置
 
 ```dockerfile
 # 如果有 Dockerfile
-LABEL description="Kilo Code" → "DeepFlow"
+LABEL description="DeepFlow" → "DeepFlow"
 ```
 
 ### 10.3 发布脚本
@@ -507,7 +507,7 @@ LABEL description="Kilo Code" → "DeepFlow"
 
 创建迁移脚本 `scripts/migrate-user-config.ts`:
 ```typescript
-// 迁移用户的 .kilocode 配置到 .deepflow
+// 迁移用户的 .deepflow 配置到 .deepflow
 // 保留旧配置以支持回滚
 ```
 
@@ -524,8 +524,8 @@ LABEL description="Kilo Code" → "DeepFlow"
 
 ### 12.1 自动化检查
 
-- [ ] 运行 `grep -r "kilocode" --exclude-dir=node_modules .`
-- [ ] 运行 `grep -r "Kilo Code" --exclude-dir=node_modules .`
+- [ ] 运行 `grep -r "deepflow" --exclude-dir=node_modules .`
+- [ ] 运行 `grep -r "DeepFlow" --exclude-dir=node_modules .`
 - [ ] 运行 `grep -r "KiloCode" --exclude-dir=node_modules .`
 - [ ] 检查所有 package.json 文件
 - [ ] 检查所有 i18n 文件

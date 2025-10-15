@@ -1,5 +1,5 @@
-// kilocode_change - new file
-// npx vitest core/webview/__tests__/ClineProvider.kilocode-organization.spec.ts
+// deepflow_change - new file
+// npx vitest core/webview/__tests__/ClineProvider.deepflow-organization.spec.ts
 
 import { setupCommonMocks, setupProvider, createMockWebviewView } from "../../../__tests__/common-mocks"
 
@@ -17,8 +17,8 @@ describe("ClineProvider", () => {
 		mockWebviewView = createMockWebviewView()
 	})
 
-	describe("kilocodeOrganizationId", () => {
-		test("preserves kilocodeOrganizationId when no previous token exists", async () => {
+	describe("deepflowOrganizationId", () => {
+		test("preserves deepflowOrganizationId when no previous token exists", async () => {
 			await provider.resolveWebviewView(mockWebviewView)
 			const messageHandler = (mockWebviewView.webview.onDidReceiveMessage as any).mock.calls[0][0]
 
@@ -26,7 +26,7 @@ describe("ClineProvider", () => {
 			;(provider as any).upsertProviderProfile = mockUpsertProviderProfile
 			;(provider as any).providerSettingsManager = {
 				getProfile: vi.fn().mockResolvedValue({
-					// Simulate saved config with NO kilocodeToken (common case)
+					// Simulate saved config with NO deepflowToken (common case)
 					name: "test-config",
 					apiProvider: "anthropic",
 					apiKey: "test-key",
@@ -40,21 +40,21 @@ describe("ClineProvider", () => {
 				apiConfiguration: {
 					apiProvider: "anthropic" as const,
 					apiKey: "test-key",
-					kilocodeToken: "test-kilo-token",
-					kilocodeOrganizationId: "org-123",
+					deepflowToken: "test-kilo-token",
+					deepflowOrganizationId: "org-123",
 				},
 			})
 
 			expect(mockUpsertProviderProfile).toHaveBeenCalledWith(
 				"test-config",
 				expect.objectContaining({
-					kilocodeToken: "test-kilo-token",
-					kilocodeOrganizationId: "org-123", // Should be preserved
+					deepflowToken: "test-kilo-token",
+					deepflowOrganizationId: "org-123", // Should be preserved
 				}),
 			)
 		})
 
-		test("clears kilocodeOrganizationId when token actually changes", async () => {
+		test("clears deepflowOrganizationId when token actually changes", async () => {
 			await provider.resolveWebviewView(mockWebviewView)
 			const messageHandler = (mockWebviewView.webview.onDidReceiveMessage as any).mock.calls[0][0]
 
@@ -62,11 +62,11 @@ describe("ClineProvider", () => {
 			;(provider as any).upsertProviderProfile = mockUpsertProviderProfile
 			;(provider as any).providerSettingsManager = {
 				getProfile: vi.fn().mockResolvedValue({
-					// Simulate saved config with DIFFERENT kilocodeToken
+					// Simulate saved config with DIFFERENT deepflowToken
 					name: "test-config",
 					apiProvider: "anthropic",
 					apiKey: "test-key",
-					kilocodeToken: "old-kilo-token",
+					deepflowToken: "old-kilo-token",
 					id: "test-id",
 				}),
 			} as any
@@ -77,8 +77,8 @@ describe("ClineProvider", () => {
 				apiConfiguration: {
 					apiProvider: "anthropic" as const,
 					apiKey: "test-key",
-					kilocodeToken: "new-kilo-token", // Different token
-					kilocodeOrganizationId: "org-123",
+					deepflowToken: "new-kilo-token", // Different token
+					deepflowOrganizationId: "org-123",
 				},
 			})
 
@@ -86,8 +86,8 @@ describe("ClineProvider", () => {
 			expect(mockUpsertProviderProfile).toHaveBeenCalledWith(
 				"test-config",
 				expect.objectContaining({
-					kilocodeToken: "new-kilo-token",
-					kilocodeOrganizationId: undefined, // Should be cleared
+					deepflowToken: "new-kilo-token",
+					deepflowOrganizationId: undefined, // Should be cleared
 				}),
 			)
 		})

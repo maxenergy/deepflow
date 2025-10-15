@@ -94,12 +94,12 @@ describe("context utilities", () => {
 
 		it("should get context window from model info", () => {
 			const apiConfig: ProviderSettings = {
-				apiProvider: "kilocode",
-				kilocodeModel: "anthropic/claude-sonnet-4.5",
+				apiProvider: "deepflow",
+				deepflowModel: "anthropic/claude-sonnet-4.5",
 			}
 
 			const routerModels: Partial<RouterModels> = {
-				"kilocode-openrouter": {
+				"deepflow-openrouter": {
 					"anthropic/claude-sonnet-4.5": {
 						contextWindow: 200000,
 						supportsPromptCache: true,

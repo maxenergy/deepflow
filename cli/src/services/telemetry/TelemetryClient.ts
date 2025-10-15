@@ -106,20 +106,20 @@ export class TelemetryClient {
 	}
 
 	/**
-	 * Update Kilocode user ID
+	 * Update Deepflow user ID
 	 */
-	public async updateKilocodeUserId(kilocodeToken: string): Promise<void> {
+	public async updateDeepflowUserId(deepflowToken: string): Promise<void> {
 		const identityManager = getIdentityManager()
-		await identityManager.updateKilocodeUserId(kilocodeToken)
+		await identityManager.updateDeepflowUserId(deepflowToken)
 		this.identity = identityManager.getIdentity()
 	}
 
 	/**
-	 * Clear Kilocode user ID
+	 * Clear Deepflow user ID
 	 */
-	public clearKilocodeUserId(): void {
+	public clearDeepflowUserId(): void {
 		const identityManager = getIdentityManager()
-		identityManager.clearKilocodeUserId()
+		identityManager.clearDeepflowUserId()
 		this.identity = identityManager.getIdentity()
 	}
 
@@ -342,9 +342,9 @@ export class TelemetryClient {
 			cliUserId: this.identity.cliUserId,
 		}
 
-		// Only include kilocodeUserId if it exists
-		if (this.identity.kilocodeUserId) {
-			baseProps.kilocodeUserId = this.identity.kilocodeUserId
+		// Only include deepflowUserId if it exists
+		if (this.identity.deepflowUserId) {
+			baseProps.deepflowUserId = this.identity.deepflowUserId
 		}
 
 		return baseProps

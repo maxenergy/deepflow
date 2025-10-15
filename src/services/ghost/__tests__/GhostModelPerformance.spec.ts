@@ -7,7 +7,7 @@ import { GhostModel } from "../GhostModel"
 import { allowNetConnect } from "../../../vitest.setup"
 
 const KEYS = {
-	KILOCODE: null,
+	DEEPFLOW: null,
 	OPENROUTER: null,
 	MISTRAL: null,
 }
@@ -64,26 +64,26 @@ describe("GhostModelPerformance", () => {
 
 	describe("Kilo Code", () => {
 		it("google/gemini-2.5-flash", async () => {
-			if (!KEYS.KILOCODE) {
+			if (!KEYS.DEEPFLOW) {
 				return
 			}
-			allowNetConnect("api.kilocode.ai")
+			allowNetConnect("api.deepflow.ai")
 			const apiHandler = buildApiHandler({
-				apiProvider: "kilocode",
-				kilocodeModel: "google/gemini-2.5-flash",
-				kilocodeToken: KEYS.KILOCODE,
+				apiProvider: "deepflow",
+				deepflowModel: "google/gemini-2.5-flash",
+				deepflowToken: KEYS.DEEPFLOW,
 			})
 			await performTestBattery(apiHandler)
 		})
 		it("mistralai/codestral-2501", async () => {
-			if (!KEYS.KILOCODE) {
+			if (!KEYS.DEEPFLOW) {
 				return
 			}
-			allowNetConnect("api.kilocode.ai")
+			allowNetConnect("api.deepflow.ai")
 			const apiHandler = buildApiHandler({
-				apiProvider: "kilocode",
-				kilocodeModel: "mistralai/codestral-2501",
-				kilocodeToken: KEYS.KILOCODE,
+				apiProvider: "deepflow",
+				deepflowModel: "mistralai/codestral-2501",
+				deepflowToken: KEYS.DEEPFLOW,
 			})
 			await performTestBattery(apiHandler)
 		})

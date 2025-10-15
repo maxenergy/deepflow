@@ -21,16 +21,16 @@ import {
 	AlertTriangle,
 	Globe,
 	Info,
-	Server, // kilocode_change
-	Bot, // kilocode_change
+	Server, // deepflow_change
+	Bot, // deepflow_change
 	MessageSquare,
 	Monitor,
 	LucideIcon,
-	// SquareSlash, // kilocode_change
-	// Glasses, // kilocode_change
+	// SquareSlash, // deepflow_change
+	// Glasses, // deepflow_change
 } from "lucide-react"
 
-// kilocode_change
+// deepflow_change
 import { ensureBodyPointerEventsRestored } from "@/utils/fixPointerEvents"
 
 import type { ProviderSettings, ExperimentId, TelemetrySetting } from "@roo-code/types"
@@ -64,7 +64,7 @@ import ApiOptions from "./ApiOptions"
 import { AutoApproveSettings } from "./AutoApproveSettings"
 import { BrowserSettings } from "./BrowserSettings"
 import { CheckpointSettings } from "./CheckpointSettings"
-import { DisplaySettings } from "./DisplaySettings" // kilocode_change
+import { DisplaySettings } from "./DisplaySettings" // deepflow_change
 import { NotificationSettings } from "./NotificationSettings"
 import { ContextManagementSettings } from "./ContextManagementSettings"
 import { TerminalSettings } from "./TerminalSettings"
@@ -73,9 +73,9 @@ import { LanguageSettings } from "./LanguageSettings"
 import { About } from "./About"
 import { Section } from "./Section"
 import PromptsSettings from "./PromptsSettings"
-import McpView from "../kilocodeMcp/McpView" // kilocode_change
-import deepEqual from "fast-deep-equal" // kilocode_change
-import { GhostServiceSettingsView } from "../kilocode/settings/GhostServiceSettings" // kilocode_change
+import McpView from "../deepflowMcp/McpView" // deepflow_change
+import deepEqual from "fast-deep-equal" // deepflow_change
+import { GhostServiceSettingsView } from "../deepflow/settings/GhostServiceSettings" // deepflow_change
 import { SlashCommandsSettings } from "./SlashCommandsSettings"
 import { UISettings } from "./UISettings"
 
@@ -83,9 +83,9 @@ export const settingsTabsContainer = "flex flex-1 overflow-hidden [&.narrow_.tab
 export const settingsTabList =
 	"w-48 data-[compact=true]:w-12 flex-shrink-0 flex flex-col overflow-y-auto overflow-x-hidden border-r border-vscode-sideBar-background"
 export const settingsTabTrigger =
-	"whitespace-nowrap overflow-hidden min-w-0 h-12 px-4 py-3 box-border flex items-center border-l-2 border-transparent text-vscode-foreground opacity-70 hover:bg-vscode-list-hoverBackground data-[compact=true]:w-12 data-[compact=true]:p-4 cursor-pointer" // kilocode_change add cursor-pointer
+	"whitespace-nowrap overflow-hidden min-w-0 h-12 px-4 py-3 box-border flex items-center border-l-2 border-transparent text-vscode-foreground opacity-70 hover:bg-vscode-list-hoverBackground data-[compact=true]:w-12 data-[compact=true]:p-4 cursor-pointer" // deepflow_change add cursor-pointer
 export const settingsTabTriggerActive =
-	"opacity-100 border-vscode-focusBorder bg-vscode-list-activeSelectionBackground hover:bg-vscode-list-activeSelectionBackground cursor-default" // kilocode_change add hover:bg-* and cursor-default
+	"opacity-100 border-vscode-focusBorder bg-vscode-list-activeSelectionBackground hover:bg-vscode-list-activeSelectionBackground cursor-default" // deepflow_change add hover:bg-* and cursor-default
 
 export interface SettingsViewRef {
 	checkUnsaveChanges: (then: () => void) => void
@@ -96,8 +96,8 @@ const sectionNames = [
 	"slashCommands",
 	"browser",
 	"checkpoints",
-	"ghost", // kilocode_change
-	"display", // kilocode_change
+	"ghost", // deepflow_change
+	"display", // deepflow_change
 	"notifications",
 	"contextManagement",
 	"terminal",
@@ -109,7 +109,7 @@ const sectionNames = [
 	"about",
 ] as const
 
-type SectionName = (typeof sectionNames)[number] // kilocode_change
+type SectionName = (typeof sectionNames)[number] // deepflow_change
 
 type SettingsViewProps = {
 	onDone: () => void
@@ -124,7 +124,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		currentApiConfigName,
 		listApiConfigMeta,
 		uriScheme,
-		kiloCodeWrapperProperties, // kilocode_change
+		kiloCodeWrapperProperties, // deepflow_change
 		settingsImportedAt,
 	} = extensionState
 
@@ -147,7 +147,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	const [cachedState, setCachedState] = useState(() => extensionState)
 
-	// kilocode_change begin
+	// deepflow_change begin
 	useEffect(() => {
 		ensureBodyPointerEventsRestored()
 	}, [isDiscardDialogShow])
@@ -155,7 +155,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	useEffect(() => {
 		setChangeDetected(JSON.stringify(cachedState) !== JSON.stringify(extensionState))
 	}, [cachedState, extensionState])
-	// kilocode_change end
+	// deepflow_change end
 
 	const {
 		alwaysAllowReadOnly,
@@ -181,8 +181,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		enableCheckpoints,
 		diffEnabled,
 		experiments,
-		morphApiKey, // kilocode_change
-		fastApplyModel, // kilocode_change: Fast Apply model selection
+		morphApiKey, // deepflow_change
+		fastApplyModel, // deepflow_change: Fast Apply model selection
 		fuzzyMatchThreshold,
 		maxOpenTabsContext,
 		maxWorkspaceFiles,
@@ -209,25 +209,25 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		showRooIgnoredFiles,
 		remoteBrowserEnabled,
 		maxReadFileLine,
-		showAutoApproveMenu, // kilocode_change
-		showTaskTimeline, // kilocode_change
-		showTimestamps, // kilocode_change
-		hideCostBelowThreshold, // kilocode_change
+		showAutoApproveMenu, // deepflow_change
+		showTaskTimeline, // deepflow_change
+		showTimestamps, // deepflow_change
+		hideCostBelowThreshold, // deepflow_change
 		maxImageFileSize,
 		maxTotalImageSize,
 		terminalCompressProgressBar,
 		maxConcurrentFileReads,
-		allowVeryLargeReads, // kilocode_change
-		terminalCommandApiConfigId, // kilocode_change
+		allowVeryLargeReads, // deepflow_change
+		terminalCommandApiConfigId, // deepflow_change
 		condensingApiConfigId,
 		customCondensingPrompt,
 		customSupportPrompts,
 		profileThresholds,
-		systemNotificationsEnabled, // kilocode_change
+		systemNotificationsEnabled, // deepflow_change
 		alwaysAllowFollowupQuestions,
 		alwaysAllowUpdateTodoList,
 		followupAutoApproveTimeoutMs,
-		ghostServiceSettings, // kilocode_change
+		ghostServiceSettings, // deepflow_change
 		includeDiagnosticMessages,
 		maxDiagnosticMessages,
 		includeTaskHistoryInEnhance,
@@ -251,10 +251,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		setChangeDetected(false)
 	}, [currentApiConfigName, extensionState])
 
-	// kilocode_change start
+	// deepflow_change start
 	// Temporary way of making sure that the Settings view updates its local state properly when receiving
 	// api keys from providers that support url callbacks. This whole Settings View needs proper with this local state thing later
-	const { kilocodeToken, openRouterApiKey, glamaApiKey, requestyApiKey } = extensionState.apiConfiguration ?? {}
+	const { deepflowToken, openRouterApiKey, glamaApiKey, requestyApiKey } = extensionState.apiConfiguration ?? {}
 	useEffect(() => {
 		setCachedState((prevCachedState) => ({
 			...prevCachedState,
@@ -262,13 +262,13 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 				...prevCachedState.apiConfiguration,
 				// Only set specific tokens/keys instead of spreading the entire
 				// `prevCachedState.apiConfiguration` since it may contain unsaved changes
-				kilocodeToken,
+				deepflowToken,
 				openRouterApiKey,
 				glamaApiKey,
 				requestyApiKey,
 			},
 		}))
-	}, [kilocodeToken, openRouterApiKey, glamaApiKey, requestyApiKey])
+	}, [deepflowToken, openRouterApiKey, glamaApiKey, requestyApiKey])
 
 	useEffect(() => {
 		// Only update if we're not already detecting changes
@@ -277,7 +277,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			setCachedState(extensionState)
 		}
 	}, [extensionState, isChangeDetected])
-	// kilocode_change end
+	// deepflow_change end
 
 	// Bust the cache when settings are imported.
 	useEffect(() => {
@@ -289,11 +289,11 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	const setCachedStateField: SetCachedStateField<keyof ExtensionStateContextType> = useCallback((field, value) => {
 		setCachedState((prevState) => {
-			// kilocode_change start
+			// deepflow_change start
 			if (deepEqual(prevState[field], value)) {
 				return prevState
 			}
-			// kilocode_change end
+			// deepflow_change end
 
 			setChangeDetected(true)
 			return { ...prevState, [field]: value }
@@ -360,7 +360,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		})
 	}, [])
 
-	const setKiloCodeImageApiKey = useCallback((apiKey: string) => {
+	const setDeepFlowImageApiKey = useCallback((apiKey: string) => {
 		setCachedState((prevState) => {
 			setChangeDetected(true)
 			return { ...prevState, kiloCodeImageApiKey: apiKey }
@@ -437,28 +437,28 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			vscode.postMessage({ type: "terminalZshP10k", bool: terminalZshP10k })
 			vscode.postMessage({ type: "terminalZdotdir", bool: terminalZdotdir })
 			vscode.postMessage({ type: "terminalCompressProgressBar", bool: terminalCompressProgressBar })
-			vscode.postMessage({ type: "terminalCommandApiConfigId", text: terminalCommandApiConfigId || "" }) // kilocode_change
+			vscode.postMessage({ type: "terminalCommandApiConfigId", text: terminalCommandApiConfigId || "" }) // deepflow_change
 			vscode.postMessage({ type: "mcpEnabled", bool: mcpEnabled })
 			vscode.postMessage({ type: "alwaysApproveResubmit", bool: alwaysApproveResubmit })
 			vscode.postMessage({ type: "requestDelaySeconds", value: requestDelaySeconds })
 			vscode.postMessage({ type: "maxOpenTabsContext", value: maxOpenTabsContext })
 			vscode.postMessage({ type: "maxWorkspaceFiles", value: maxWorkspaceFiles ?? 200 })
 			vscode.postMessage({ type: "showRooIgnoredFiles", bool: showRooIgnoredFiles })
-			vscode.postMessage({ type: "showAutoApproveMenu", bool: showAutoApproveMenu }) // kilocode_change
+			vscode.postMessage({ type: "showAutoApproveMenu", bool: showAutoApproveMenu }) // deepflow_change
 			vscode.postMessage({ type: "maxReadFileLine", value: maxReadFileLine ?? -1 })
 			vscode.postMessage({ type: "maxImageFileSize", value: maxImageFileSize ?? 5 })
 			vscode.postMessage({ type: "maxTotalImageSize", value: maxTotalImageSize ?? 20 })
 			vscode.postMessage({ type: "maxConcurrentFileReads", value: cachedState.maxConcurrentFileReads ?? 5 })
-			vscode.postMessage({ type: "allowVeryLargeReads", bool: allowVeryLargeReads }) // kilocode_change
+			vscode.postMessage({ type: "allowVeryLargeReads", bool: allowVeryLargeReads }) // deepflow_change
 			vscode.postMessage({ type: "includeDiagnosticMessages", bool: includeDiagnosticMessages })
 			vscode.postMessage({ type: "maxDiagnosticMessages", value: maxDiagnosticMessages ?? 50 })
 			vscode.postMessage({ type: "currentApiConfigName", text: currentApiConfigName })
 			vscode.postMessage({ type: "updateExperimental", values: experiments })
 			vscode.postMessage({ type: "alwaysAllowModeSwitch", bool: alwaysAllowModeSwitch })
 			vscode.postMessage({ type: "alwaysAllowSubtasks", bool: alwaysAllowSubtasks })
-			vscode.postMessage({ type: "showTaskTimeline", bool: showTaskTimeline }) // kilocode_change
-			vscode.postMessage({ type: "showTimestamps", bool: showTimestamps }) // kilocode_change
-			vscode.postMessage({ type: "hideCostBelowThreshold", value: hideCostBelowThreshold }) // kilocode_change
+			vscode.postMessage({ type: "showTaskTimeline", bool: showTaskTimeline }) // deepflow_change
+			vscode.postMessage({ type: "showTimestamps", bool: showTimestamps }) // deepflow_change
+			vscode.postMessage({ type: "hideCostBelowThreshold", value: hideCostBelowThreshold }) // deepflow_change
 			vscode.postMessage({ type: "alwaysAllowFollowupQuestions", bool: alwaysAllowFollowupQuestions })
 			vscode.postMessage({ type: "alwaysAllowUpdateTodoList", bool: alwaysAllowUpdateTodoList })
 			vscode.postMessage({ type: "followupAutoApproveTimeoutMs", value: followupAutoApproveTimeoutMs })
@@ -470,10 +470,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			vscode.postMessage({ type: "upsertApiConfiguration", text: currentApiConfigName, apiConfiguration })
 			vscode.postMessage({ type: "telemetrySetting", text: telemetrySetting })
 			vscode.postMessage({ type: "profileThresholds", values: profileThresholds })
-			vscode.postMessage({ type: "systemNotificationsEnabled", bool: systemNotificationsEnabled }) // kilocode_change
-			vscode.postMessage({ type: "ghostServiceSettings", values: ghostServiceSettings }) // kilocode_change
-			vscode.postMessage({ type: "morphApiKey", text: morphApiKey }) // kilocode_change
-			vscode.postMessage({ type: "fastApplyModel", text: fastApplyModel }) // kilocode_change: Fast Apply model selection
+			vscode.postMessage({ type: "systemNotificationsEnabled", bool: systemNotificationsEnabled }) // deepflow_change
+			vscode.postMessage({ type: "ghostServiceSettings", values: ghostServiceSettings }) // deepflow_change
+			vscode.postMessage({ type: "morphApiKey", text: morphApiKey }) // deepflow_change
+			vscode.postMessage({ type: "fastApplyModel", text: fastApplyModel }) // deepflow_change: Fast Apply model selection
 			vscode.postMessage({ type: "openRouterImageApiKey", text: openRouterImageApiKey })
 			vscode.postMessage({ type: "kiloCodeImageApiKey", text: kiloCodeImageApiKey })
 			vscode.postMessage({
@@ -500,7 +500,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	useImperativeHandle(ref, () => ({ checkUnsaveChanges }), [checkUnsaveChanges])
 
-	// kilocode_change start
+	// deepflow_change start
 	const onConfirmDialogResult = useCallback(
 		(confirm: boolean) => {
 			if (confirm) {
@@ -531,7 +531,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			}
 		}
 	}, [isChangeDetected, onConfirmDialogResult])
-	// kilocode_change end
+	// deepflow_change end
 
 	// Handle tab changes with unsaved changes check
 	const handleTabChange = useCallback(
@@ -581,29 +581,29 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		() => [
 			{ id: "providers", icon: Webhook },
 			{ id: "autoApprove", icon: CheckCheck },
-			// { id: "slashCommands", icon: SquareSlash }, // kilocode_change: needs work to be re-introduced
+			// { id: "slashCommands", icon: SquareSlash }, // deepflow_change: needs work to be re-introduced
 			{ id: "browser", icon: SquareMousePointer },
 			{ id: "checkpoints", icon: GitBranch },
-			{ id: "display", icon: Monitor }, // kilocode_change
-			...(kiloCodeWrapperProperties?.kiloCodeWrapped ? [] : [{ id: "ghost" as const, icon: Bot }]), // kilocode_change
+			{ id: "display", icon: Monitor }, // deepflow_change
+			...(kiloCodeWrapperProperties?.kiloCodeWrapped ? [] : [{ id: "ghost" as const, icon: Bot }]), // deepflow_change
 			{ id: "notifications", icon: Bell },
 			{ id: "contextManagement", icon: Database },
 			{ id: "terminal", icon: SquareTerminal },
 			{ id: "prompts", icon: MessageSquare },
-			// { id: "ui", icon: Glasses }, // kilocode_change: we have our own display section
+			// { id: "ui", icon: Glasses }, // deepflow_change: we have our own display section
 			{ id: "experimental", icon: FlaskConical },
 			{ id: "language", icon: Globe },
 			{ id: "mcp", icon: Server },
 			{ id: "about", icon: Info },
 		],
-		[kiloCodeWrapperProperties?.kiloCodeWrapped], // kilocode_change
+		[kiloCodeWrapperProperties?.kiloCodeWrapped], // deepflow_change
 	)
 	// Update target section logic to set active tab
 	useEffect(() => {
 		if (targetSection && sectionNames.includes(targetSection as SectionName)) {
 			setActiveTab(targetSection as SectionName)
 		}
-	}, [targetSection]) // kilocode_change
+	}, [targetSection]) // deepflow_change
 
 	// Function to scroll the active tab into view for vertical layout
 	const scrollToActiveTab = useCallback(() => {
@@ -702,9 +702,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 									<Icon className="w-4 h-4" />
 									<span className="tab-label">
 										{id === "mcp"
-											? t(`kilocode:settings.sections.mcp`)
+											? t(`deepflow:settings.sections.mcp`)
 											: id === "ghost"
-												? t(`kilocode:ghost.title`)
+												? t(`deepflow:ghost.title`)
 												: t(`settings:sections.${id}`)}
 									</span>
 								</div>
@@ -723,9 +723,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 										<TooltipContent side="right" className="text-base">
 											<p className="m-0">
 												{id === "mcp"
-													? t(`kilocode:settings.sections.mcp`)
+													? t(`deepflow:settings.sections.mcp`)
 													: id === "ghost"
-														? t(`kilocode:ghost.title`)
+														? t(`deepflow:ghost.title`)
 														: t(`settings:sections.${id}`)}
 											</p>
 										</TooltipContent>
@@ -795,7 +795,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					{/* Auto-Approve Section */}
 					{activeTab === "autoApprove" && (
 						<AutoApproveSettings
-							showAutoApproveMenu={showAutoApproveMenu} // kilocode_change
+							showAutoApproveMenu={showAutoApproveMenu} // deepflow_change
 							alwaysAllowReadOnly={alwaysAllowReadOnly}
 							alwaysAllowReadOnlyOutsideWorkspace={alwaysAllowReadOnlyOutsideWorkspace}
 							alwaysAllowWrite={alwaysAllowWrite}
@@ -842,12 +842,12 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						/>
 					)}
 
-					{/* kilocode_change start display section */}
+					{/* deepflow_change start display section */}
 					{activeTab === "display" && (
 						<DisplaySettings
 							reasoningBlockCollapsed={reasoningBlockCollapsed ?? true}
 							showTaskTimeline={showTaskTimeline}
-							showTimestamps={cachedState.showTimestamps} // kilocode_change
+							showTimestamps={cachedState.showTimestamps} // deepflow_change
 							ghostServiceSettings={ghostServiceSettings}
 							hideCostBelowThreshold={hideCostBelowThreshold}
 							setCachedStateField={setCachedStateField}
@@ -859,7 +859,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 							setCachedStateField={setCachedStateField}
 						/>
 					)}
-					{/* kilocode_change end display section */}
+					{/* deepflow_change end display section */}
 
 					{/* Notifications Section */}
 					{activeTab === "notifications" && (
@@ -887,7 +887,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 							maxImageFileSize={maxImageFileSize}
 							maxTotalImageSize={maxTotalImageSize}
 							maxConcurrentFileReads={maxConcurrentFileReads}
-							allowVeryLargeReads={allowVeryLargeReads /* kilocode_change */}
+							allowVeryLargeReads={allowVeryLargeReads /* deepflow_change */}
 							profileThresholds={profileThresholds}
 							includeDiagnosticMessages={includeDiagnosticMessages}
 							maxDiagnosticMessages={maxDiagnosticMessages}
@@ -910,7 +910,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 							terminalZshP10k={terminalZshP10k}
 							terminalZdotdir={terminalZdotdir}
 							terminalCompressProgressBar={terminalCompressProgressBar}
-							terminalCommandApiConfigId={terminalCommandApiConfigId} // kilocode_change
+							terminalCommandApiConfigId={terminalCommandApiConfigId} // deepflow_change
 							setCachedStateField={setCachedStateField}
 						/>
 					)}
@@ -940,11 +940,11 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						<ExperimentalSettings
 							setExperimentEnabled={setExperimentEnabled}
 							experiments={experiments}
-							// kilocode_change start
+							// deepflow_change start
 							setCachedStateField={setCachedStateField}
 							morphApiKey={morphApiKey}
 							fastApplyModel={fastApplyModel}
-							// kilocode_change end
+							// deepflow_change end
 							apiConfiguration={apiConfiguration}
 							setApiConfigurationField={setApiConfigurationField}
 							openRouterImageApiKey={openRouterImageApiKey as string | undefined}
@@ -953,9 +953,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								openRouterImageGenerationSelectedModel as string | undefined
 							}
 							setOpenRouterImageApiKey={setOpenRouterImageApiKey}
-							setKiloCodeImageApiKey={setKiloCodeImageApiKey}
+							setDeepFlowImageApiKey={setDeepFlowImageApiKey}
 							setImageGenerationSelectedModel={setImageGenerationSelectedModel}
-							currentProfileKilocodeToken={apiConfiguration.kilocodeToken}
+							currentProfileDeepflowToken={apiConfiguration.deepflowToken}
 						/>
 					)}
 
@@ -964,7 +964,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						<LanguageSettings language={language || "en"} setCachedStateField={setCachedStateField} />
 					)}
 
-					{/* kilocode_change */}
+					{/* deepflow_change */}
 					{/* MCP Section */}
 					{activeTab === "mcp" && <McpView />}
 

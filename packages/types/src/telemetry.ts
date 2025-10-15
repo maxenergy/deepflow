@@ -18,7 +18,7 @@ export type TelemetrySetting = z.infer<typeof telemetrySettingsSchema>
  */
 
 export enum TelemetryEventName {
-	// kilocode_change start
+	// deepflow_change start
 	COMMIT_MSG_GENERATED = "Commit Message Generated",
 	INLINE_ASSIST_QUICK_TASK = "Inline Assist Quick Task",
 	INLINE_ASSIST_AUTO_TASK = "Inline Assist Auto Task",
@@ -32,7 +32,7 @@ export enum TelemetryEventName {
 	FREE_MODELS_LINK_CLICKED = "Free Models Link Clicked",
 	SUGGESTION_BUTTON_CLICKED = "Suggestion Button Clicked",
 	NO_ASSISTANT_MESSAGES = "No Assistant Messages",
-	// kilocode_change end
+	// deepflow_change end
 
 	TASK_CREATED = "Task Created",
 	TASK_RESTARTED = "Task Reopened",
@@ -100,11 +100,11 @@ export const staticAppPropertiesSchema = z.object({
 	vscodeVersion: z.string(),
 	platform: z.string(),
 	editorName: z.string(),
-	wrapped: z.boolean(), // kilocode_change
-	wrapper: z.string().nullable(), // kilocode_change
-	wrapperTitle: z.string().nullable(), // kilocode_change
-	wrapperCode: z.string().nullable(), // kilocode_change
-	wrapperVersion: z.string().nullable(), // kilocode_change
+	wrapped: z.boolean(), // deepflow_change
+	wrapper: z.string().nullable(), // deepflow_change
+	wrapperTitle: z.string().nullable(), // deepflow_change
+	wrapperCode: z.string().nullable(), // deepflow_change
+	wrapperVersion: z.string().nullable(), // deepflow_change
 	hostname: z.string().optional(),
 })
 
@@ -145,10 +145,10 @@ export const taskPropertiesSchema = z.object({
 			pending: z.number(),
 		})
 		.optional(),
-	// kilocode_change start
+	// deepflow_change start
 	currentTaskSize: z.number().optional(),
 	taskHistorySize: z.number().optional(),
-	// kilocode_change end
+	// deepflow_change end
 })
 
 export type TaskProperties = z.infer<typeof taskPropertiesSchema>
@@ -186,14 +186,14 @@ export type TelemetryEvent = {
 export const rooCodeTelemetryEventSchema = z.discriminatedUnion("type", [
 	z.object({
 		type: z.enum([
-			// kilocode_change start
-			TelemetryEventName.COMMIT_MSG_GENERATED, // kilocode_change
-			TelemetryEventName.INLINE_ASSIST_QUICK_TASK, // kilocode_change
-			TelemetryEventName.INLINE_ASSIST_AUTO_TASK, // kilocode_change
-			TelemetryEventName.INLINE_ASSIST_ACCEPT_SUGGESTION, // kilocode_change
-			TelemetryEventName.INLINE_ASSIST_REJECT_SUGGESTION, // kilocode_change
-			TelemetryEventName.WEBVIEW_MEMORY_USAGE, // kilocode_change
-			// kilocode_change end
+			// deepflow_change start
+			TelemetryEventName.COMMIT_MSG_GENERATED, // deepflow_change
+			TelemetryEventName.INLINE_ASSIST_QUICK_TASK, // deepflow_change
+			TelemetryEventName.INLINE_ASSIST_AUTO_TASK, // deepflow_change
+			TelemetryEventName.INLINE_ASSIST_ACCEPT_SUGGESTION, // deepflow_change
+			TelemetryEventName.INLINE_ASSIST_REJECT_SUGGESTION, // deepflow_change
+			TelemetryEventName.WEBVIEW_MEMORY_USAGE, // deepflow_change
+			// deepflow_change end
 
 			TelemetryEventName.TASK_CREATED,
 			TelemetryEventName.TASK_RESTARTED,
@@ -293,10 +293,10 @@ export interface TelemetryClient {
 
 	setProvider(provider: TelemetryPropertiesProvider): void
 	capture(options: TelemetryEvent): Promise<void>
-	// kilocode_change start
+	// deepflow_change start
 	captureException(error: Error, properties?: Record<string | number, unknown>): void
-	updateIdentity(kilocodeToken: string): Promise<void>
-	// kilocode_change end
+	updateIdentity(deepflowToken: string): Promise<void>
+	// deepflow_change end
 	updateTelemetryState(isOptedIn: boolean): void
 	isTelemetryEnabled(): boolean
 	shutdown(): Promise<void>

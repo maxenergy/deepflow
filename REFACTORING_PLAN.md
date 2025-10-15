@@ -2,14 +2,14 @@
 
 ## 项目概述
 
-**当前项目**: Kilo Code (位于 `/home/rogers/source/tools/kilocode`)  
+**当前项目**: DeepFlow (位于 `/home/rogers/source/tools/deepflow`)  
 **目标名称**: DeepFlow  
 **参考项目**:
 1. `/home/rogers/source/tools/autoclaude_gpt5` (本地项目)
 2. https://github.com/Pythagora-io/gpt-pilot (GitHub 项目)
 
 **重构目标**:
-1. 将整个项目从 "Kilo Code" 重命名为 "DeepFlow"
+1. 将整个项目从 "DeepFlow" 重命名为 "DeepFlow"
 2. 参考 gpt-pilot 工作流，实现多阶段开发流程
 
 ---
@@ -20,10 +20,10 @@
 
 | 原字符串 | 新字符串 | 说明 |
 |---------|---------|------|
-| `kilocode` | `deepflow` | 小写标识符 |
+| `deepflow` | `deepflow` | 小写标识符 |
 | `Kilocode` | `Deepflow` | 首字母大写 |
 | `KiloCode` | `DeepFlow` | 驼峰命名 |
-| `Kilo Code` | `DeepFlow` | 显示名称 |
+| `DeepFlow` | `DeepFlow` | 显示名称 |
 | `KILOCODE` | `DEEPFLOW` | 全大写常量 |
 | `kilo-code` | `deep-flow` | 连字符命名 |
 | `kilo_code` | `deep_flow` | 下划线命名 |
@@ -70,17 +70,17 @@ webview-ui/src/i18n/locales/**/*.json
 README.md
 DEVELOPMENT.md
 CHANGELOG.md
-apps/kilocode-docs/docs/**/*.md
-apps/kilocode-docs/docs/**/*.mdx
+apps/deepflow-docs/docs/**/*.md
+apps/deepflow-docs/docs/**/*.mdx
 ```
 
 #### E. 配置和规则文件 (优先级: 中)
 ```
-.kilocode/ → .deepflow/
-.kilocodemodes → .deepflowmodes
-.kilocoderules → .deepflowrules
-.kilocodeignore → .deepflowignore
-.kilocodeprotected → .deepflowprotected
+.deepflow/ → .deepflow/
+.deepflowmodes → .deepflowmodes
+.deepflowrules → .deepflowrules
+.deepflowignore → .deepflowignore
+.deepflowprotected → .deepflowprotected
 ```
 
 #### F. 品牌资源 (优先级: 低)
@@ -94,8 +94,8 @@ releases/*.png (需要重新生成)
 
 #### URL 和 API 端点
 ```
-https://kilocode.ai → https://deepflow.ai (需要域名)
-https://github.com/Kilo-Org/kilocode → https://github.com/DeepFlow-Org/deepflow
+https://deepflow.ai → https://deepflow.ai (需要域名)
+https://github.com/DeepFlow-Org/deepflow → https://github.com/DeepFlow-Org/deepflow
 ```
 
 #### 环境变量
@@ -107,8 +107,8 @@ X_KILOCODE_TESTER → X_DEEPFLOW_TESTER
 
 #### VS Code 扩展标识符
 ```
-publisher: "kilocode" → "deepflow"
-extension ID: "kilocode.Kilo-Code" → "deepflow.Deep-Flow"
+publisher: "deepflow" → "deepflow"
+extension ID: "deepflow.Kilo-Code" → "deepflow.Deep-Flow"
 ```
 
 #### 数据库和存储
@@ -448,11 +448,11 @@ git clean -fd
 #!/bin/bash
 # scripts/verify-rename.sh
 
-echo "Checking for remaining 'kilocode' references..."
-grep -r "kilocode" --exclude-dir=node_modules --exclude-dir=.git --exclude="*.md" .
+echo "Checking for remaining 'deepflow' references..."
+grep -r "deepflow" --exclude-dir=node_modules --exclude-dir=.git --exclude="*.md" .
 
-echo "Checking for remaining 'Kilo Code' references..."
-grep -r "Kilo Code" --exclude-dir=node_modules --exclude-dir=.git --exclude="*.md" .
+echo "Checking for remaining 'DeepFlow' references..."
+grep -r "DeepFlow" --exclude-dir=node_modules --exclude-dir=.git --exclude="*.md" .
 
 echo "Running tests..."
 pnpm test

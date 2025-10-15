@@ -194,7 +194,7 @@ describe("ProfileValidator", () => {
 			"chutes",
 			"sambanova",
 			"fireworks",
-			"synthetic", // kilocode_change
+			"synthetic", // deepflow_change
 			"featherless",
 		]
 
@@ -337,7 +337,7 @@ describe("ProfileValidator", () => {
 			expect(ProfileValidator.isProfileAllowed(profile, allowList)).toBe(true)
 		})
 
-		// kilocode_change start
+		// deepflow_change start
 		it("should extract ovhCloudAiEndpointsModelId for ovhcloud provider", () => {
 			const allowList: OrganizationAllowList = {
 				allowAll: false,
@@ -352,7 +352,7 @@ describe("ProfileValidator", () => {
 
 			expect(ProfileValidator.isProfileAllowed(profile, allowList)).toBe(true)
 		})
-		// kilocode_change end
+		// deepflow_change end
 
 		it("should handle providers with undefined models list gracefully", () => {
 			const allowList: OrganizationAllowList = {

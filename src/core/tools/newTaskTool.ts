@@ -124,16 +124,16 @@ export async function newTaskTool(
 			// Preserve the current mode so we can resume with it later.
 			task.pausedModeSlug = (await provider.getState()).mode ?? defaultModeSlug
 
-			// kilocode_change start: Switch to the desired mode BEFORE creating the task
+			// deepflow_change start: Switch to the desired mode BEFORE creating the task
 			await provider.handleModeSwitch(mode)
 			// Small delay to ensure mode switch has propagated
 			await delay(100)
-			// kilocode_change end
+			// deepflow_change end
 
 			const newTask = await task.startSubtask(unescapedMessage, todoItems, mode)
 
 			if (!newTask) {
-				await provider.handleModeSwitch(task.pausedModeSlug) // kilocode_change: if task creation failed, switch back to the parent's mode
+				await provider.handleModeSwitch(task.pausedModeSlug) // deepflow_change: if task creation failed, switch back to the parent's mode
 				pushToolResult(t("tools:newTask.errors.policy_restriction"))
 				return
 			}

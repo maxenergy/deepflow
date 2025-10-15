@@ -122,7 +122,7 @@ export const selectProviderAtom = atom(null, async (get, set, providerId: string
 	getTelemetryService().trackProviderChanged(
 		previousProvider,
 		providerId,
-		provider.apiModelId || provider.kilocodeModel,
+		provider.apiModelId || provider.deepflowModel,
 	)
 })
 

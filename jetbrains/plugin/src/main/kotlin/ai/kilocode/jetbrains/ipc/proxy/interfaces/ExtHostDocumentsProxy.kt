@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.interfaces
+package ai.deepflow.jetbrains.ipc.proxy.interfaces
 
-import ai.kilocode.jetbrains.editor.ModelChangedEvent
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.editor.ModelChangedEvent
+import ai.deepflow.jetbrains.util.URI
 
 interface ExtHostDocumentsProxy {
     fun acceptModelLanguageChanged(strURL: URI, newLanguageId: String)

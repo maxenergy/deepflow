@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc
+package ai.deepflow.jetbrains.ipc
 
 import com.intellij.openapi.diagnostic.Logger
 import kotlinx.coroutines.CoroutineScope

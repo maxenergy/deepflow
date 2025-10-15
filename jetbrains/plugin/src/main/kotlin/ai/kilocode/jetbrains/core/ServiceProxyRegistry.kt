@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.diagnostic.Logger
-import ai.kilocode.jetbrains.actors.*
-import ai.kilocode.jetbrains.ipc.proxy.createProxyIdentifier
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.*
+import ai.deepflow.jetbrains.actors.*
+import ai.deepflow.jetbrains.ipc.proxy.createProxyIdentifier
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.*
 
 /**
  * Service proxy registry class, centrally manages registration of all service proxies
@@ -275,41 +275,41 @@ class ServiceProxyRegistry private constructor() {
      */
     object ExtHostContext {
         val ExtHostCodeMapper = createProxyIdentifier<Any>("ExtHostCodeMapper")
-        val ExtHostCommands = createProxyIdentifier<ExtHostCommandsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostCommandsProxy")
-        val ExtHostConfiguration = createProxyIdentifier<ExtHostConfigurationProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostConfigurationProxy")
+        val ExtHostCommands = createProxyIdentifier<ExtHostCommandsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostCommandsProxy")
+        val ExtHostConfiguration = createProxyIdentifier<ExtHostConfigurationProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostConfigurationProxy")
         val ExtHostDiagnostics = createProxyIdentifier<Any>("ExtHostDiagnostics")
         val ExtHostDebugService = createProxyIdentifier<Any>("ExtHostDebugService")
         val ExtHostDecorations = createProxyIdentifier<Any>("ExtHostDecorations")
-        val ExtHostDocumentsAndEditors = createProxyIdentifier<ExtHostDocumentsAndEditorsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsAndEditorsProxy")
-        val ExtHostDocuments = createProxyIdentifier<ExtHostDocumentsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsProxy")
+        val ExtHostDocumentsAndEditors = createProxyIdentifier<ExtHostDocumentsAndEditorsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsAndEditorsProxy")
+        val ExtHostDocuments = createProxyIdentifier<ExtHostDocumentsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsProxy")
         val ExtHostDocumentContentProviders = createProxyIdentifier<Any>("ExtHostDocumentContentProviders")
         val ExtHostDocumentSaveParticipant = createProxyIdentifier<Any>("ExtHostDocumentSaveParticipant")
-        val ExtHostEditors = createProxyIdentifier<ExtHostEditorsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostEditorsProxy")
+        val ExtHostEditors = createProxyIdentifier<ExtHostEditorsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostEditorsProxy")
         val ExtHostTreeViews = createProxyIdentifier<Any>("ExtHostTreeViews")
         val ExtHostFileSystem = createProxyIdentifier<Any>("ExtHostFileSystem")
         val ExtHostFileSystemInfo = createProxyIdentifier<Any>("ExtHostFileSystemInfo")
-        val ExtHostFileSystemEventService = createProxyIdentifier<ExtHostFileSystemEventServiceProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostFileSystemEventServiceProxy")
+        val ExtHostFileSystemEventService = createProxyIdentifier<ExtHostFileSystemEventServiceProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostFileSystemEventServiceProxy")
         val ExtHostLanguages = createProxyIdentifier<Any>("ExtHostLanguages")
         val ExtHostLanguageFeatures = createProxyIdentifier<Any>("ExtHostLanguageFeatures")
         val ExtHostQuickOpen = createProxyIdentifier<Any>("ExtHostQuickOpen")
         val ExtHostQuickDiff = createProxyIdentifier<Any>("ExtHostQuickDiff")
         val ExtHostStatusBar = createProxyIdentifier<Any>("ExtHostStatusBar")
         val ExtHostShare = createProxyIdentifier<Any>("ExtHostShare")
-        val ExtHostExtensionService = createProxyIdentifier<ExtHostExtensionServiceProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostExtensionServiceProxy")
+        val ExtHostExtensionService = createProxyIdentifier<ExtHostExtensionServiceProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostExtensionServiceProxy")
         val ExtHostLogLevelServiceShape = createProxyIdentifier<Any>("ExtHostLogLevelServiceShape")
-        val ExtHostTerminalService = createProxyIdentifier<ExtHostTerminalServiceProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostTerminalServiceProxy")
-        val ExtHostTerminalShellIntegration = createProxyIdentifier<ExtHostTerminalShellIntegrationProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostTerminalShellIntegrationProxy")
+        val ExtHostTerminalService = createProxyIdentifier<ExtHostTerminalServiceProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostTerminalServiceProxy")
+        val ExtHostTerminalShellIntegration = createProxyIdentifier<ExtHostTerminalShellIntegrationProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostTerminalShellIntegrationProxy")
         val ExtHostSCM = createProxyIdentifier<Any>("ExtHostSCM")
         val ExtHostSearch = createProxyIdentifier<Any>("ExtHostSearch")
         val ExtHostTask = createProxyIdentifier<Any>("ExtHostTask")
-        val ExtHostWorkspace = createProxyIdentifier<ExtHostWorkspaceProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostWorkspaceProxy")
+        val ExtHostWorkspace = createProxyIdentifier<ExtHostWorkspaceProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostWorkspaceProxy")
         val ExtHostWindow = createProxyIdentifier<Any>("ExtHostWindow")
-        val ExtHostWebviews = createProxyIdentifier<ExtHostWebviewsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostWebviewsProxy")
+        val ExtHostWebviews = createProxyIdentifier<ExtHostWebviewsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostWebviewsProxy")
         val ExtHostWebviewPanels = createProxyIdentifier<Any>("ExtHostWebviewPanels")
         val ExtHostCustomEditors = createProxyIdentifier<Any>("ExtHostCustomEditors")
-        val ExtHostWebviewViews = createProxyIdentifier<ExtHostWebviewViewsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostWebviewViewsProxy")
+        val ExtHostWebviewViews = createProxyIdentifier<ExtHostWebviewViewsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostWebviewViewsProxy")
         val ExtHostEditorInsets = createProxyIdentifier<Any>("ExtHostEditorInsets")
-        val ExtHostEditorTabs = createProxyIdentifier<ExtHostEditorTabsProxy>("ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostEditorTabsProxy")
+        val ExtHostEditorTabs = createProxyIdentifier<ExtHostEditorTabsProxy>("ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostEditorTabsProxy")
         val ExtHostProgress = createProxyIdentifier<Any>("ExtHostProgress")
         val ExtHostComments = createProxyIdentifier<Any>("ExtHostComments")
         val ExtHostSecretState = createProxyIdentifier<Any>("ExtHostSecretState")

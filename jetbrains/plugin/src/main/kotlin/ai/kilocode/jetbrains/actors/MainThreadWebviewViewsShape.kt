@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.events.WebviewViewProviderData
-import ai.kilocode.jetbrains.webview.WebViewManager
+import ai.deepflow.jetbrains.events.WebviewViewProviderData
+import ai.deepflow.jetbrains.webview.WebViewManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 

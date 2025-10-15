@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.google.common.collect.Maps
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.testFramework.utils.vfs.createFile
-import ai.kilocode.jetbrains.editor.EditorAndDocManager
-import ai.kilocode.jetbrains.editor.createURI
-import ai.kilocode.jetbrains.service.DocumentSyncService
+import ai.deepflow.jetbrains.editor.EditorAndDocManager
+import ai.deepflow.jetbrains.editor.createURI
+import ai.deepflow.jetbrains.service.DocumentSyncService
 import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.FileDocumentManagerListener
 import com.intellij.openapi.application.ApplicationManager

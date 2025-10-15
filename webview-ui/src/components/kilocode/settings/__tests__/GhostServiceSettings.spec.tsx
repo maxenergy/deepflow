@@ -113,8 +113,8 @@ describe("GhostServiceSettingsView", () => {
 		renderComponent()
 
 		// Check that trigger settings are visible
-		expect(screen.getByText(/kilocode:ghost.settings.triggers/)).toBeInTheDocument()
-		expect(screen.getByText(/kilocode:ghost.settings.enableAutoTrigger.label/)).toBeInTheDocument()
+		expect(screen.getByText(/deepflow:ghost.settings.triggers/)).toBeInTheDocument()
+		expect(screen.getByText(/deepflow:ghost.settings.enableAutoTrigger.label/)).toBeInTheDocument()
 	})
 
 	it("toggles auto trigger checkbox correctly", () => {
@@ -123,7 +123,7 @@ describe("GhostServiceSettingsView", () => {
 
 		// Find and click the auto trigger checkbox
 		const checkbox = screen
-			.getByText(/kilocode:ghost.settings.enableAutoTrigger.label/)
+			.getByText(/deepflow:ghost.settings.enableAutoTrigger.label/)
 			.closest("label")
 			?.querySelector("input[type='checkbox']")
 
@@ -145,7 +145,7 @@ describe("GhostServiceSettingsView", () => {
 
 		// Find and click the quick inline task keybinding checkbox
 		const checkbox = screen
-			.getByText(/kilocode:ghost.settings.enableQuickInlineTaskKeybinding.label/)
+			.getByText(/deepflow:ghost.settings.enableQuickInlineTaskKeybinding.label/)
 			.closest("label")
 			?.querySelector("input[type='checkbox']")
 
@@ -167,7 +167,7 @@ describe("GhostServiceSettingsView", () => {
 
 		// Find and click the smart inline task keybinding checkbox
 		const checkbox = screen
-			.getByText(/kilocode:ghost.settings.enableSmartInlineTaskKeybinding.label/)
+			.getByText(/deepflow:ghost.settings.enableSmartInlineTaskKeybinding.label/)
 			.closest("label")
 			?.querySelector("input[type='checkbox']")
 
@@ -192,7 +192,7 @@ describe("GhostServiceSettingsView", () => {
 		})
 
 		// Check that the delay slider is visible
-		expect(screen.getByText(/kilocode:ghost.settings.autoTriggerDelay.label/)).toBeInTheDocument()
+		expect(screen.getByText(/deepflow:ghost.settings.autoTriggerDelay.label/)).toBeInTheDocument()
 		expect(screen.getByRole("slider")).toBeInTheDocument()
 	})
 
@@ -205,7 +205,7 @@ describe("GhostServiceSettingsView", () => {
 		})
 
 		// Check that the delay slider is not visible
-		expect(screen.queryByText(/kilocode:ghost.settings.autoTriggerDelay.label/)).not.toBeInTheDocument()
+		expect(screen.queryByText(/deepflow:ghost.settings.autoTriggerDelay.label/)).not.toBeInTheDocument()
 		expect(screen.queryByRole("slider")).not.toBeInTheDocument()
 	})
 

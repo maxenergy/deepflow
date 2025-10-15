@@ -20,7 +20,7 @@
 find . -type f -path "*/i18n/locales/*/*.json" \
     -not -path "*/node_modules/*" \
     -not -path "*/.git/*" \
-    -exec sed -i.bak "s/Kilo Code/DeepFlow/g" {} \;
+    -exec sed -i.bak "s/DeepFlow/DeepFlow/g" {} \;
 ```
 
 **验证**: 
@@ -91,7 +91,7 @@ updateSection(content, "Constraints (API)", newContent)  // 应该正常工作
 **实现位置**: `cli/src/commands/migrate.ts`
 
 **功能**:
-- 自动迁移 `.kilocode` → `.deepflow`
+- 自动迁移 `.deepflow` → `.deepflow`
 - 迁移配置文件
 - 检查 VS Code 设置
 - 支持 `--dry-run` 和 `--force` 选项
@@ -279,8 +279,8 @@ const ipcSocketPath =
 **执行步骤**:
 ```bash
 # 1. 创建测试环境
-git clone /home/rogers/source/tools/kilocode /tmp/kilocode-test
-cd /tmp/kilocode-test
+git clone /home/rogers/source/tools/deepflow /tmp/deepflow-test
+cd /tmp/deepflow-test
 
 # 2. 运行 dry-run（需要在脚本中添加 --dry-run 选项）
 bash scripts/rename-to-deepflow.sh --dry-run
@@ -292,7 +292,7 @@ bash scripts/rename-to-deepflow.sh
 bash scripts/verify-rename.sh
 
 # 5. 清理
-rm -rf /tmp/kilocode-test
+rm -rf /tmp/deepflow-test
 ```
 
 **时间估算**: 2-3 小时

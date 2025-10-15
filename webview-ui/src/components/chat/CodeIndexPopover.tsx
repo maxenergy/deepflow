@@ -482,7 +482,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 	// Use the shared ESC key handler hook - respects unsaved changes logic
 	useEscapeKey(open, handlePopoverClose)
 
-	// kilocode_change start
+	// deepflow_change start
 	const handleCancelIndexing = useCallback(() => {
 		// Optimistically update UI while backend cancels
 		setIndexingStatus((prev) => ({
@@ -491,7 +491,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 		}))
 		vscode.postMessage({ type: "cancelIndexing" })
 	}, [t])
-	// kilocode_change end
+	// deepflow_change end
 
 	const handleSaveSettings = () => {
 		// Validate settings before saving
@@ -1305,7 +1305,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 						{/* Action Buttons */}
 						<div className="flex items-center justify-between gap-2 pt-6">
 							<div className="flex gap-2">
-								{/* kilocode_change start */}
+								{/* deepflow_change start */}
 								{currentSettings.codebaseIndexEnabled && indexingStatus.systemStatus === "Indexing" && (
 									<VSCodeButton
 										appearance="secondary"
@@ -1314,7 +1314,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 										{t("settings:codeIndex.cancelIndexingButton")}
 									</VSCodeButton>
 								)}
-								{/* kilocode_change end */}
+								{/* deepflow_change end */}
 								{currentSettings.codebaseIndexEnabled &&
 									(indexingStatus.systemStatus === "Error" ||
 										indexingStatus.systemStatus === "Standby") && (

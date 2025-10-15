@@ -9,7 +9,7 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 	const { apiConfiguration, currentApiConfigName } = useExtensionState()
 	const { t } = useAppTranslation()
 	const [isOpen, setIsOpen] = useState(false)
-	const selectedOrg = organizations.find((o) => o.id === apiConfiguration?.kilocodeOrganizationId)
+	const selectedOrg = organizations.find((o) => o.id === apiConfiguration?.deepflowOrganizationId)
 	const containerRef = useRef<HTMLDivElement>(null)
 
 	const handleMessage = (event: MessageEvent<WebviewMessage>) => {
@@ -53,12 +53,12 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 	}, [])
 
 	useEffect(() => {
-		if (!apiConfiguration?.kilocodeToken) return
+		if (!apiConfiguration?.deepflowToken) return
 
 		vscode.postMessage({
 			type: "fetchProfileDataRequest",
 		})
-	}, [apiConfiguration?.kilocodeToken])
+	}, [apiConfiguration?.deepflowToken])
 
 	const setSelectedOrganization = (organization: UserOrganizationWithApiKey | null) => {
 		if (organization === null) {
@@ -68,13 +68,13 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 				text: currentApiConfigName,
 				apiConfiguration: {
 					...apiConfiguration,
-					kilocodeOrganizationId: undefined,
+					deepflowOrganizationId: undefined,
 				},
 			})
 			vscode.postMessage({
 				type: "fetchBalanceDataRequest",
 				values: {
-					apiKey: apiConfiguration?.kilocodeToken,
+					apiKey: apiConfiguration?.deepflowToken,
 				},
 			})
 		} else {
@@ -83,7 +83,7 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 				text: currentApiConfigName,
 				apiConfiguration: {
 					...apiConfiguration,
-					kilocodeOrganizationId: organization.id,
+					deepflowOrganizationId: organization.id,
 				},
 			})
 			vscode.postMessage({
@@ -98,7 +98,7 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 		<div className={className}>
 			{showLabel && (
 				<div>
-					<label className="block font-medium mb-2">{t("kilocode:profile.organization")}</label>
+					<label className="block font-medium mb-2">{t("deepflow:profile.organization")}</label>
 				</div>
 			)}
 			<div className="relative" ref={containerRef}>
@@ -110,10 +110,10 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 					title={
 						selectedOrg
 							? `${selectedOrg.name} – ${selectedOrg.role.toUpperCase()}`
-							: t("kilocode:profile.personal")
+							: t("deepflow:profile.personal")
 					}
 					className="w-full cursor-pointer border border-[var(--vscode-dropdown-border)] bg-[var(--vscode-dropdown-background)] text-[var(--vscode-dropdown-foreground)] rounded px-3 py-1.5 flex items-center justify-between gap-2 focus:outline-none focus:ring-1 focus:ring-[var(--vscode-focusBorder)] opacity-90 hover:opacity-100 hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.15)] transition-all duration-150">
-					<span className="truncate">{selectedOrg ? selectedOrg.name : t("kilocode:profile.personal")}</span>
+					<span className="truncate">{selectedOrg ? selectedOrg.name : t("deepflow:profile.personal")}</span>
 					<span className="flex items-center gap-2 shrink-0">
 						{selectedOrg && (
 							<span className="ml-2 shrink-0 rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wide bg-[var(--vscode-badge-background)] text-[var(--vscode-badge-foreground)]">
@@ -138,7 +138,7 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 
 				{isOpen && (
 					<div className="absolute z-20 mt-1 right-0 w-max min-w-full max-h-60 overflow-auto rounded border border-[var(--vscode-dropdown-border)] bg-[var(--vscode-dropdown-background)] shadow">
-						<div role="listbox" aria-label={t("kilocode:profile.organization")}>
+						<div role="listbox" aria-label={t("deepflow:profile.organization")}>
 							<button
 								type="button"
 								role="option"
@@ -148,7 +148,7 @@ export const OrganizationSelector = ({ className, showLabel = false }: { classNa
 									setIsOpen(false)
 								}}
 								className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left hover:bg-[var(--vscode-list-hoverBackground)] text-[var(--vscode-foreground)]">
-								<span className="truncate">{t("kilocode:profile.personal")}</span>
+								<span className="truncate">{t("deepflow:profile.personal")}</span>
 							</button>
 
 							{organizations.map((org) => (

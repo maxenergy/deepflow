@@ -1,11 +1,11 @@
 import { openRouterDefaultModelId, type ProviderSettings } from "@roo-code/types"
-import { getKiloBaseUriFromToken } from "../../../shared/kilocode/token"
+import { getKiloBaseUriFromToken } from "../../../shared/deepflow/token"
 import { TelemetryService } from "@roo-code/telemetry"
 import { z } from "zod"
 import { fetchWithTimeout } from "./fetchWithTimeout"
 import { DEFAULT_HEADERS } from "../constants"
 
-type KilocodeToken = string
+type DeepflowToken = string
 
 type OrganizationId = string
 
@@ -17,26 +17,26 @@ const defaultsSchema = z.object({
 
 const fetcher = fetchWithTimeout(5000)
 
-async function fetchKilocodeDefaultModel(
-	kilocodeToken: KilocodeToken,
+async function fetchDeepflowDefaultModel(
+	deepflowToken: DeepflowToken,
 	organizationId?: OrganizationId,
 	providerSettings?: ProviderSettings,
 ): Promise<string> {
 	try {
 		const path = organizationId ? `/organizations/${organizationId}/defaults` : `/defaults`
-		const url = `${getKiloBaseUriFromToken(kilocodeToken)}/api${path}`
+		const url = `${getKiloBaseUriFromToken(deepflowToken)}/api${path}`
 
 		const headers: Record<string, string> = {
 			...DEFAULT_HEADERS,
-			Authorization: `Bearer ${kilocodeToken}`,
+			Authorization: `Bearer ${deepflowToken}`,
 		}
 
-		// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+		// Add X-DEEPFLOW-TESTER: SUPPRESS header if the setting is enabled
 		if (
-			providerSettings?.kilocodeTesterWarningsDisabledUntil &&
-			providerSettings.kilocodeTesterWarningsDisabledUntil > Date.now()
+			providerSettings?.deepflowTesterWarningsDisabledUntil &&
+			providerSettings.deepflowTesterWarningsDisabledUntil > Date.now()
 		) {
-			headers["X-KILOCODE-TESTER"] = "SUPPRESS"
+			headers["X-DEEPFLOW-TESTER"] = "SUPPRESS"
 		}
 
 		const response = await fetcher(url, { headers })
@@ -51,27 +51,27 @@ async function fetchKilocodeDefaultModel(
 		return defaultModel
 	} catch (err) {
 		console.error("Failed to get default model", err)
-		TelemetryService.instance.captureException(err, { context: "getKilocodeDefaultModel" })
+		TelemetryService.instance.captureException(err, { context: "getDeepflowDefaultModel" })
 		return openRouterDefaultModelId
 	}
 }
 
-export async function getKilocodeDefaultModel(
-	kilocodeToken?: KilocodeToken,
+export async function getDeepflowDefaultModel(
+	deepflowToken?: DeepflowToken,
 	organizationId?: OrganizationId,
 	providerSettings?: ProviderSettings,
 ): Promise<string> {
-	if (!kilocodeToken) {
+	if (!deepflowToken) {
 		return openRouterDefaultModelId
 	}
 	const key = JSON.stringify({
-		kilocodeToken,
+		deepflowToken,
 		organizationId,
-		testerSuppressed: providerSettings?.kilocodeTesterWarningsDisabledUntil,
+		testerSuppressed: providerSettings?.deepflowTesterWarningsDisabledUntil,
 	})
 	let defaultModelPromise = cache.get(key)
 	if (!defaultModelPromise) {
-		defaultModelPromise = fetchKilocodeDefaultModel(kilocodeToken, organizationId, providerSettings)
+		defaultModelPromise = fetchDeepflowDefaultModel(deepflowToken, organizationId, providerSettings)
 		cache.set(key, defaultModelPromise)
 	}
 	return await defaultModelPromise

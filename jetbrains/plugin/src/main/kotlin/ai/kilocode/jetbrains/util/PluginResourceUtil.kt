@@ -2,15 +2,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.util
+package ai.deepflow.jetbrains.util
 
 import com.intellij.ide.plugins.IdeaPluginDescriptor
 import com.intellij.ide.plugins.PluginManagerCore
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.extensions.PluginId
-import ai.kilocode.jetbrains.plugin.DEBUG_MODE
-import ai.kilocode.jetbrains.plugin.WecoderPlugin
-import ai.kilocode.jetbrains.plugin.WecoderPluginService
+import ai.deepflow.jetbrains.plugin.DEBUG_MODE
+import ai.deepflow.jetbrains.plugin.WecoderPlugin
+import ai.deepflow.jetbrains.plugin.WecoderPluginService
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -100,7 +100,7 @@ object PluginResourceUtil {
      */
     fun extractResourceToTempFile(resourceUrl: java.net.URL, filename: String): String? {
         return try {
-            val tempFile = File.createTempFile("kilocode-", "-$filename")
+            val tempFile = File.createTempFile("deepflow-", "-$filename")
             tempFile.deleteOnExit()
             
             resourceUrl.openStream().use { input ->

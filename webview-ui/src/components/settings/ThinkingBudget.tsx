@@ -35,7 +35,7 @@ const shouldShowMinimalOption = (
 	supportsEffort: boolean | undefined,
 ): boolean => {
 	const isGpt5Model = provider === "openai-native" && modelId?.startsWith("gpt-5")
-	const isOpenRouterWithEffort = (provider === "openrouter" || provider === "kilocode") && supportsEffort === true
+	const isOpenRouterWithEffort = (provider === "openrouter" || provider === "deepflow") && supportsEffort === true
 	return !!(isGpt5Model || isOpenRouterWithEffort)
 }
 
@@ -99,7 +99,7 @@ export const ThinkingBudget = ({ apiConfiguration, setApiConfigurationField, mod
 		}
 	}, [isReasoningBudgetSupported, customMaxThinkingTokens, modelMaxThinkingTokens, setApiConfigurationField])
 
-	// kilocode_change start
+	// deepflow_change start
 	// If the custom max output tokens are going to exceed it's limit due
 	// to the model info max tokens then we need to shrink it appropriately.
 	useEffect(() => {
@@ -107,7 +107,7 @@ export const ThinkingBudget = ({ apiConfiguration, setApiConfigurationField, mod
 			setApiConfigurationField("modelMaxTokens", modelInfo.maxTokens || DEFAULT_HYBRID_REASONING_MODEL_MAX_TOKENS)
 		}
 	}, [isReasoningBudgetSupported, customMaxOutputTokens, modelInfo?.maxTokens, setApiConfigurationField])
-	// kilocode_change end
+	// deepflow_change end
 
 	if (!modelInfo) {
 		return null

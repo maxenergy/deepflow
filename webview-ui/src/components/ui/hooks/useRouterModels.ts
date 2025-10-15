@@ -35,13 +35,13 @@ const getRouterModels = async () =>
 		vscode.postMessage({ type: "requestRouterModels" })
 	})
 
-// kilocode_change start
+// deepflow_change start
 type RouterModelsQueryKey = {
 	openRouterBaseUrl?: string
 	openRouterApiKey?: string
 	lmStudioBaseUrl?: string
 	ollamaBaseUrl?: string
-	kilocodeOrganizationId?: string
+	deepflowOrganizationId?: string
 	deepInfraApiKey?: string
 	geminiApiKey?: string
 	googleGeminiBaseUrl?: string
@@ -51,4 +51,4 @@ type RouterModelsQueryKey = {
 
 export const useRouterModels = (queryKey: RouterModelsQueryKey) =>
 	useQuery({ queryKey: ["routerModels", queryKey], queryFn: () => getRouterModels() })
-// kilocode_change end
+// deepflow_change end

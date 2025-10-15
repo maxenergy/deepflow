@@ -5,7 +5,7 @@ import { t } from "../../../i18n"
 import { WebviewMessage } from "../../../shared/WebviewMessage"
 import { Task } from "../../task/Task"
 import axios from "axios"
-import { getKiloBaseUriFromToken } from "../../../shared/kilocode/token"
+import { getKiloBaseUriFromToken } from "../../../shared/deepflow/token"
 
 // Helper function to delete messages for resending
 const deleteMessagesForResend = async (cline: Task, originalMessageIndex: number, originalMessageTs: number) => {
@@ -37,7 +37,7 @@ const resendMessageSequence = async (
 	const currentCline = provider.getCurrentTask()
 	if (!currentCline || currentCline.taskId !== taskId) {
 		provider.log(`[Edit Message] Error: Could not get current cline instance before deletion for task ${taskId}.`)
-		vscode.window.showErrorMessage(t("kilocode:userFeedback.message_update_failed"))
+		vscode.window.showErrorMessage(t("deepflow:userFeedback.message_update_failed"))
 		return false
 	}
 
@@ -49,7 +49,7 @@ const resendMessageSequence = async (
 	const { historyItem } = await provider.getTaskWithId(taskId)
 	if (!historyItem) {
 		provider.log(`[Edit Message] Error: Failed to retrieve history item for task ${taskId}.`)
-		vscode.window.showErrorMessage(t("kilocode:userFeedback.message_update_failed"))
+		vscode.window.showErrorMessage(t("deepflow:userFeedback.message_update_failed"))
 		return false
 	}
 
@@ -58,7 +58,7 @@ const resendMessageSequence = async (
 		provider.log(
 			`[Edit Message] Error: Failed to re-initialize Cline with updated history item for task ${taskId}.`,
 		)
-		vscode.window.showErrorMessage(t("kilocode:userFeedback.message_update_failed"))
+		vscode.window.showErrorMessage(t("deepflow:userFeedback.message_update_failed"))
 		return false
 	}
 
@@ -69,45 +69,45 @@ const resendMessageSequence = async (
 	return true
 }
 
-export const fetchKilocodeNotificationsHandler = async (provider: ClineProvider) => {
+export const fetchDeepflowNotificationsHandler = async (provider: ClineProvider) => {
 	try {
 		const { apiConfiguration } = await provider.getState()
-		const kilocodeToken = apiConfiguration?.kilocodeToken
+		const deepflowToken = apiConfiguration?.deepflowToken
 
-		if (!kilocodeToken || apiConfiguration?.apiProvider !== "kilocode") {
+		if (!deepflowToken || apiConfiguration?.apiProvider !== "deepflow") {
 			provider.postMessageToWebview({
-				type: "kilocodeNotificationsResponse",
+				type: "deepflowNotificationsResponse",
 				notifications: [],
 			})
 			return
 		}
 
 		const headers: Record<string, string> = {
-			Authorization: `Bearer ${kilocodeToken}`,
+			Authorization: `Bearer ${deepflowToken}`,
 			"Content-Type": "application/json",
 		}
 
-		// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+		// Add X-DEEPFLOW-TESTER: SUPPRESS header if the setting is enabled
 		if (
-			apiConfiguration.kilocodeTesterWarningsDisabledUntil &&
-			apiConfiguration.kilocodeTesterWarningsDisabledUntil > Date.now()
+			apiConfiguration.deepflowTesterWarningsDisabledUntil &&
+			apiConfiguration.deepflowTesterWarningsDisabledUntil > Date.now()
 		) {
-			headers["X-KILOCODE-TESTER"] = "SUPPRESS"
+			headers["X-DEEPFLOW-TESTER"] = "SUPPRESS"
 		}
 
-		const response = await axios.get(`${getKiloBaseUriFromToken(kilocodeToken)}/api/users/notifications`, {
+		const response = await axios.get(`${getKiloBaseUriFromToken(deepflowToken)}/api/users/notifications`, {
 			headers,
 			timeout: 5000,
 		})
 
 		provider.postMessageToWebview({
-			type: "kilocodeNotificationsResponse",
+			type: "deepflowNotificationsResponse",
 			notifications: response.data?.notifications || [],
 		})
 	} catch (error: any) {
-		provider.log(`Error fetching Kilocode notifications: ${error.message}`)
+		provider.log(`Error fetching Deepflow notifications: ${error.message}`)
 		provider.postMessageToWebview({
-			type: "kilocodeNotificationsResponse",
+			type: "deepflowNotificationsResponse",
 			notifications: [],
 		})
 	}
@@ -169,7 +169,7 @@ export const editMessageHandler = async (provider: ClineProvider, message: Webvi
 			} else {
 				// No checkpoint found before this message
 				provider.log(`[Edit Message] No checkpoint found before message timestamp ${timestamp}.`)
-				vscode.window.showErrorMessage(t("kilocode:userFeedback.no_checkpoint_found"))
+				vscode.window.showErrorMessage(t("deepflow:userFeedback.no_checkpoint_found"))
 			}
 		}
 		// Update the message text in the UI
@@ -192,12 +192,12 @@ export const editMessageHandler = async (provider: ClineProvider, message: Webvi
 		)
 
 		if (success) {
-			vscode.window.showInformationMessage(t("kilocode:userFeedback.message_updated"))
+			vscode.window.showInformationMessage(t("deepflow:userFeedback.message_updated"))
 		}
 	} catch (error) {
 		const errorMessage = error instanceof Error ? error.message : String(error)
 		provider.log(`[Edit Message] Error handling editMessage: ${errorMessage}`)
-		vscode.window.showErrorMessage(t("kilocode:userFeedback.message_update_failed"))
+		vscode.window.showErrorMessage(t("deepflow:userFeedback.message_update_failed"))
 	}
 	return
 }

@@ -1,5 +1,5 @@
 ---
-"@kilocode/cli": patch
+"@deepflow/cli": patch
 ---
 
 Initial pre-release of the CLI.

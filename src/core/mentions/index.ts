@@ -20,7 +20,7 @@ import { RooIgnoreController } from "../ignore/RooIgnoreController"
 import { getCommand, type Command } from "../../services/command/commands"
 
 import { t } from "../../i18n"
-import { isSupportedImageFormat } from "../tools/helpers/imageHelpers" // kilocode_change
+import { isSupportedImageFormat } from "../tools/helpers/imageHelpers" // deepflow_change
 
 function getUrlErrorMessage(error: unknown): string {
 	const errorMessage = error instanceof Error ? error.message : String(error)
@@ -276,13 +276,13 @@ async function getFileOrFolderContent(
 
 		if (stats.isFile()) {
 			if (rooIgnoreController && !rooIgnoreController.validateAccess(absPath)) {
-				return `(File ${mentionPath} is ignored by .kilocodeignore)`
+				return `(File ${mentionPath} is ignored by .deepflowignore)`
 			}
-			// kilocode_change start
+			// deepflow_change start
 			if (isSupportedImageFormat(path.extname(absPath))) {
 				return `(Image of size ${stats.size} bytes, the read_file tool may be able to read it)`
 			}
-			// kilocode_change end
+			// deepflow_change end
 			try {
 				const content = await extractTextFromFile(absPath, maxReadFileLine)
 				return content

@@ -1,8 +1,8 @@
 /* eslint no-misleading-character-class: 0 */
-// kilocode_change: this file was pulled from Cline and adjusted for us
+// deepflow_change: this file was pulled from Cline and adjusted for us
 
 import { getAllModes } from "@roo/modes"
-import { getBasename } from "./kilocode/path-webview"
+import { getBasename } from "./deepflow/path-webview"
 import { ClineRulesToggles } from "@roo/cline-rules"
 
 export interface SlashCommand {
@@ -27,7 +27,7 @@ export function getSupportedSlashCommands(
 			name: "newrule",
 			description: "Create a new Kilo rule with context from your conversation",
 		},
-		{ name: "reportbug", description: "Create a KiloCode GitHub issue" },
+		{ name: "reportbug", description: "Create a DeepFlow GitHub issue" },
 		{ name: "smol", description: "Condenses your current context window" },
 	]
 

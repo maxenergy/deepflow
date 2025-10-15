@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.components.service
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.terminal.TerminalInstanceManager
+import ai.deepflow.jetbrains.terminal.TerminalInstanceManager
 
 interface MainThreadTerminalShellIntegrationShape : Disposable {
     fun executeCommand(terminalId: Int, commandLine: String)

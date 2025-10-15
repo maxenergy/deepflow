@@ -39,7 +39,7 @@
 			"dependsOn": ["@kilo-code/jetbrains-plugin#run"]
 		},
 		"cli:build": {
-			"dependsOn": ["@kilocode/cli#build"]
+			"dependsOn": ["@deepflow/cli#build"]
 		},
 		"chromatic": {
 			"dependsOn": ["storybook:build"],

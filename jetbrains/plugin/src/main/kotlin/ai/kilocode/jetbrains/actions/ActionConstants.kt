@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actions
+package ai.deepflow.jetbrains.actions
 
 /**
  * Constants for action names displayed in the UI.

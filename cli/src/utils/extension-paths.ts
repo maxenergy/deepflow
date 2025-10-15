@@ -8,15 +8,15 @@ export interface ExtensionPaths {
 
 /**
  * Resolves extension paths for production CLI.
- * Assumes the extension is bundled in dist/kilocode/
+ * Assumes the extension is bundled in dist/deepflow/
  *
  * Production structure:
  * cli/dist/
  * ├── index.js
- * ├── cli/KiloCodeCLI.js
+ * ├── cli/DeepFlowCLI.js
  * ├── host/ExtensionHost.js
  * ├── utils/extension-paths.js (this file)
- * └── kilocode/
+ * └── deepflow/
  *     ├── dist/extension.js
  *     ├── assets/
  *     └── webview-ui/
@@ -34,8 +34,8 @@ export function resolveExtensionPaths(): ExtensionPaths {
 	// Navigate to dist directory
 	const distDir = isInUtilsSubdir ? path.resolve(currentDir, "..") : currentDir
 
-	// Extension is in dist/kilocode/
-	const extensionRootPath = path.join(distDir, "kilocode")
+	// Extension is in dist/deepflow/
+	const extensionRootPath = path.join(distDir, "deepflow")
 	const extensionBundlePath = path.join(extensionRootPath, "dist", "extension.js")
 
 	return {

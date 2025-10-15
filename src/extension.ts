@@ -42,9 +42,9 @@ import {
 	CodeActionProvider,
 } from "./activate"
 import { initializeI18n } from "./i18n"
-import { registerGhostProvider } from "./services/ghost" // kilocode_change
-import { registerMainThreadForwardingLogger } from "./utils/fowardingLogger" // kilocode_change
-import { getKiloCodeWrapperProperties } from "./core/kilocode/wrapper" // kilocode_change
+import { registerGhostProvider } from "./services/ghost" // deepflow_change
+import { registerMainThreadForwardingLogger } from "./utils/fowardingLogger" // deepflow_change
+import { getDeepFlowWrapperProperties } from "./core/deepflow/wrapper" // deepflow_change
 
 /**
  * Built using https://github.com/microsoft/vscode-webview-ui-toolkit
@@ -85,7 +85,7 @@ export async function activate(context: vscode.ExtensionContext) {
 	// Create logger for cloud services.
 	const cloudLogger = createDualLogger(createOutputChannelLogger(outputChannel))
 
-	// kilocode_change start: no Roo cloud service
+	// deepflow_change start: no Roo cloud service
 	// Initialize Roo Code Cloud service.
 	// const cloudService = await CloudService.createInstance(context, cloudLogger)
 
@@ -109,7 +109,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	// // Add to subscriptions for proper cleanup on deactivate
 	// context.subscriptions.push(cloudService)
-	// kilocode_change end
+	// deepflow_change end
 
 	// Initialize MDM service
 	const mdmService = await MdmService.createInstance(cloudLogger)
@@ -214,7 +214,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	try {
 		if (cloudService.telemetryClient) {
-			// TelemetryService.instance.register(cloudService.telemetryClient) kilocode_change
+			// TelemetryService.instance.register(cloudService.telemetryClient) deepflow_change
 		}
 	} catch (error) {
 		outputChannel.appendLine(
@@ -243,11 +243,11 @@ export async function activate(context: vscode.ExtensionContext) {
 		}),
 	)
 
-	// kilocode_change start
+	// deepflow_change start
 	if (!context.globalState.get("firstInstallCompleted")) {
 		outputChannel.appendLine("First installation detected, opening Kilo Code sidebar!")
 		try {
-			await vscode.commands.executeCommand("kilo-code.SidebarProvider.focus")
+			await vscode.commands.executeCommand("deep-flow.SidebarProvider.focus")
 
 			outputChannel.appendLine("Opening Kilo Code walkthrough")
 
@@ -255,7 +255,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			// https://discord.com/channels/1349288496988160052/1395865796026040470
 			await vscode.commands.executeCommand(
 				"workbench.action.openWalkthrough",
-				"kilocode.kilo-code#kiloCodeWalkthrough",
+				"deepflow.deep-flow#kiloCodeWalkthrough",
 				false,
 			)
 		} catch (error) {
@@ -264,7 +264,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			await context.globalState.update("firstInstallCompleted", true)
 		}
 	}
-	// kilocode_change end
+	// deepflow_change end
 
 	// Auto-import configuration if specified in settings
 	try {
@@ -316,8 +316,8 @@ export async function activate(context: vscode.ExtensionContext) {
 		}),
 	)
 
-	// kilocode_change start - Kilo Code specific registrations
-	const { kiloCodeWrapped } = getKiloCodeWrapperProperties()
+	// deepflow_change start - Kilo Code specific registrations
+	const { kiloCodeWrapped } = getDeepFlowWrapperProperties()
 	if (!kiloCodeWrapped) {
 		// Only use autocomplete in VS Code
 		registerGhostProvider(context, provider)
@@ -325,8 +325,8 @@ export async function activate(context: vscode.ExtensionContext) {
 		// Only foward logs in Jetbrains
 		registerMainThreadForwardingLogger(context)
 	}
-	registerCommitMessageProvider(context, outputChannel) // kilocode_change
-	// kilocode_change end - Kilo Code specific registrations
+	registerCommitMessageProvider(context, outputChannel) // deepflow_change
+	// deepflow_change end - Kilo Code specific registrations
 
 	registerCodeActions(context)
 	registerTerminalActions(context)
@@ -335,7 +335,7 @@ export async function activate(context: vscode.ExtensionContext) {
 	vscode.commands.executeCommand(`${Package.name}.activationCompleted`)
 
 	// Implements the `RooCodeAPI` interface.
-	const socketPath = process.env.KILO_IPC_SOCKET_PATH ?? process.env.ROO_CODE_IPC_SOCKET_PATH // kilocode_change
+	const socketPath = process.env.KILO_IPC_SOCKET_PATH ?? process.env.ROO_CODE_IPC_SOCKET_PATH // deepflow_change
 	const enableLogging = typeof socketPath === "string"
 
 	// Watch the core files and automatically reload the extension host.
@@ -390,7 +390,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		})
 	}
 
-	await checkAndRunAutoLaunchingTask(context) // kilocode_change
+	await checkAndRunAutoLaunchingTask(context) // deepflow_change
 
 	return new API(outputChannel, provider, socketPath, enableLogging)
 }

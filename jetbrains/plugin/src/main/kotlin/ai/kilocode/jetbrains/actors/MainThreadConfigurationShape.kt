@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.ide.util.PropertiesComponent
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.ProjectManager
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.util.URI
-import ai.kilocode.jetbrains.util.URIComponents
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URIComponents
 
 /**
  * Enum for configuration targets.

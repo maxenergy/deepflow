@@ -7,8 +7,8 @@ import { useAppTranslation } from "../../../i18n/TranslationContext"
 import { ButtonPrimary } from "../common/ButtonPrimary"
 import { ButtonLink } from "../common/ButtonLink"
 import ApiOptions from "../../settings/ApiOptions"
-import KiloCodeAuth from "../common/KiloCodeAuth"
-import { getKiloCodeBackendSignInUrl } from "../helpers"
+import DeepFlowAuth from "../common/DeepFlowAuth"
+import { getDeepFlowBackendSignInUrl } from "../helpers"
 
 const WelcomeView = () => {
 	const {
@@ -35,9 +35,9 @@ const WelcomeView = () => {
 		vscode.postMessage({ type: "upsertApiConfiguration", text: currentApiConfigName, apiConfiguration })
 	}, [apiConfiguration, currentApiConfigName])
 
-	const isSettingUpKiloCode =
+	const isSettingUpDeepFlow =
 		!apiConfiguration?.apiProvider ||
-		(apiConfiguration?.apiProvider === "kilocode" && !apiConfiguration?.kilocodeToken)
+		(apiConfiguration?.apiProvider === "deepflow" && !apiConfiguration?.deepflowToken)
 
 	return (
 		<Tab>
@@ -51,12 +51,12 @@ const WelcomeView = () => {
 							setApiConfigurationField={(field, value) => setApiConfiguration({ [field]: value })}
 							errorMessage={errorMessage}
 							setErrorMessage={setErrorMessage}
-							hideKiloCodeButton
+							hideDeepFlowButton
 						/>
-						{isSettingUpKiloCode ? (
+						{isSettingUpDeepFlow ? (
 							<ButtonLink
-								href={getKiloCodeBackendSignInUrl(uriScheme, uiKind, kiloCodeWrapperProperties)}>
-								{t("kilocode:settings.provider.login")}
+								href={getDeepFlowBackendSignInUrl(uriScheme, uiKind, kiloCodeWrapperProperties)}>
+								{t("deepflow:settings.provider.login")}
 							</ButtonLink>
 						) : (
 							<ButtonPrimary onClick={handleSubmit}>{t("welcome:start")}</ButtonPrimary>
@@ -64,7 +64,7 @@ const WelcomeView = () => {
 					</>
 				) : (
 					<div className="bg-vscode-sideBar-background p-4">
-						<KiloCodeAuth onManualConfigClick={() => setManualConfig(true)} />
+						<DeepFlowAuth onManualConfigClick={() => setManualConfig(true)} />
 					</div>
 				)}
 			</TabContent>

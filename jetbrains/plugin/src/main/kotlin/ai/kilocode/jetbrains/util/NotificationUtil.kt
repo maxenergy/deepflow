@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.util
+package ai.deepflow.jetbrains.util
 
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
@@ -15,7 +15,7 @@ import com.intellij.openapi.project.ProjectManager
  */
 object NotificationUtil {
     
-    private const val NOTIFICATION_GROUP_ID = "kilocode"
+    private const val NOTIFICATION_GROUP_ID = "deepflow"
     
     /**
      * Show error notification

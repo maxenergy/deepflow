@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
-import ai.kilocode.jetbrains.i18n.I18n
+import ai.deepflow.jetbrains.i18n.I18n
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.Disposable
@@ -73,7 +73,7 @@ class MainThreadMessageService : MainThreadMessageServiceShape {
             val selectedIdx = Messages.showDialog(
                 project,
                 dialogMessage,
-                options["source"]?.let { (it as? Map<*, *>)?.get("label")?.toString() } ?: "kilocode",
+                options["source"]?.let { (it as? Map<*, *>)?.get("label")?.toString() } ?: "deepflow",
                 buttonTitles.toTypedArray(),
                 if (cancelIdxFinal >= 0) cancelIdxFinal else 0,
                 // Choose different icons based on severity
@@ -102,7 +102,7 @@ class MainThreadMessageService : MainThreadMessageServiceShape {
             3 -> NotificationType.ERROR
             else -> NotificationType.INFORMATION
         }
-        val notification = NotificationGroupManager.getInstance().getNotificationGroup("kilocode").createNotification(
+        val notification = NotificationGroupManager.getInstance().getNotificationGroup("deepflow").createNotification(
             message,
             notificationType
         )

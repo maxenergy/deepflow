@@ -2,14 +2,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actions
+package ai.deepflow.jetbrains.actions
 
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
 /**
  * Executes a VSCode command with the given command ID.
  * This function uses the RPC protocol to communicate with the extension host.
@@ -157,7 +157,7 @@ class MarketplaceButtonClickAction : AnAction() {
  *
  * @property getWebViewInstance Function that returns the current WebView instance or null if not available
  */
-class OpenDevToolsAction(private val getWebViewInstance: () -> ai.kilocode.jetbrains.webview.WebViewInstance?) : AnAction("Open Developer Tools") {
+class OpenDevToolsAction(private val getWebViewInstance: () -> ai.deepflow.jetbrains.webview.WebViewInstance?) : AnAction("Open Developer Tools") {
     private val logger: Logger = Logger.getInstance(OpenDevToolsAction::class.java)
 
     /**

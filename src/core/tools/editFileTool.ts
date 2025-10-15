@@ -1,4 +1,4 @@
-// kilocode_change: Fast Apply -- file added
+// deepflow_change: Fast Apply -- file added
 
 import path from "path"
 import { promises as fs } from "fs"
@@ -9,12 +9,12 @@ import { formatResponse } from "../prompts/responses"
 import { ToolUse, AskApproval, HandleError, PushToolResult, RemoveClosingTag } from "../../shared/tools"
 import { fileExistsAtPath } from "../../utils/fs"
 import { getReadablePath } from "../../utils/path"
-import { getKiloBaseUriFromToken } from "../../shared/kilocode/token"
+import { getKiloBaseUriFromToken } from "../../shared/deepflow/token"
 import { DEFAULT_HEADERS } from "../../api/providers/constants"
 import { TelemetryService } from "@roo-code/telemetry"
 import { type ClineProviderState } from "../webview/ClineProvider"
 import { ClineSayTool } from "../../shared/ExtensionMessage"
-import { X_KILOCODE_ORGANIZATIONID, X_KILOCODE_TASKID, X_KILOCODE_TESTER } from "../../shared/kilocode/headers"
+import { X_DEEPFLOW_ORGANIZATIONID, X_DEEPFLOW_TASKID, X_DEEPFLOW_TESTER } from "../../shared/deepflow/headers"
 
 const FAST_APPLY_MODEL_PRICING = {
 	"morph-v3-fast": {
@@ -258,9 +258,9 @@ async function applyFastApplyEdit(
 			`Original Content: ${originalContent.length} characters`,
 		].join("\n")
 
-		const kiloTesterSuppressUntil = state.apiConfiguration.kilocodeTesterWarningsDisabledUntil
+		const kiloTesterSuppressUntil = state.apiConfiguration.deepflowTesterWarningsDisabledUntil
 		const kiloTesterSuppress =
-			kiloTesterSuppressUntil && kiloTesterSuppressUntil > Date.now() ? { [X_KILOCODE_TESTER]: "SUPPRESS" } : {}
+			kiloTesterSuppressUntil && kiloTesterSuppressUntil > Date.now() ? { [X_DEEPFLOW_TESTER]: "SUPPRESS" } : {}
 		// Create OpenAI client for Morph API
 		const client = new OpenAI({
 			apiKey: morphConfig.apiKey,
@@ -268,10 +268,10 @@ async function applyFastApplyEdit(
 			defaultHeaders: {
 				...DEFAULT_HEADERS,
 				...(morphConfig.kiloCodeOrganizationId
-					? { [X_KILOCODE_ORGANIZATIONID]: morphConfig.kiloCodeOrganizationId }
+					? { [X_DEEPFLOW_ORGANIZATIONID]: morphConfig.kiloCodeOrganizationId }
 					: {}),
 				...kiloTesterSuppress,
-				[X_KILOCODE_TASKID]: cline.taskId,
+				[X_DEEPFLOW_TASKID]: cline.taskId,
 			},
 		})
 
@@ -354,18 +354,18 @@ function getFastApplyConfiguration(state: ClineProviderState): FastApplyConfigur
 		}
 	}
 
-	// Priority 2: Use KiloCode provider
-	if (state.apiConfiguration?.apiProvider === "kilocode") {
-		const token = state.apiConfiguration.kilocodeToken
+	// Priority 2: Use DeepFlow provider
+	if (state.apiConfiguration?.apiProvider === "deepflow") {
+		const token = state.apiConfiguration.deepflowToken
 		if (!token) {
-			return { available: false, error: "No KiloCode token available to use Fast Apply" }
+			return { available: false, error: "No DeepFlow token available to use Fast Apply" }
 		}
 		return {
 			available: true,
 			apiKey: token,
 			baseUrl: `${getKiloBaseUriFromToken(token)}/api/openrouter/`,
 			model: selectedModel === "auto" ? "morph/morph-v3-large" : selectedModel, // Use selected model
-			kiloCodeOrganizationId: state.apiConfiguration.kilocodeOrganizationId,
+			kiloCodeOrganizationId: state.apiConfiguration.deepflowOrganizationId,
 		}
 	}
 

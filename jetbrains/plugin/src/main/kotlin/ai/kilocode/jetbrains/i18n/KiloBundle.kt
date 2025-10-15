@@ -1,4 +1,4 @@
-package ai.kilocode.jetbrains.i18n
+package ai.deepflow.jetbrains.i18n
 
 import com.intellij.DynamicBundle
 import com.intellij.openapi.diagnostic.Logger

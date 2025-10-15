@@ -28,7 +28,7 @@ vitest.mock("openai", () => {
 	}
 })
 
-// kilocode_change: own timeout
+// deepflow_change: own timeout
 describe.skip("LmStudioHandler timeout configuration", () => {
 	beforeEach(() => {
 		vitest.clearAllMocks()

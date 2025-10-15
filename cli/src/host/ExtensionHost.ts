@@ -656,7 +656,7 @@ export class ExtensionHost extends EventEmitter {
 					logs.debug(`Forwarding webview message to extension: ${message.type}`, "ExtensionHost")
 
 					// Find the registered webview provider
-					const webviewProvider = this.webviewProviders.get("kilo-code.SidebarProvider")
+					const webviewProvider = this.webviewProviders.get("deep-flow.SidebarProvider")
 
 					if (webviewProvider && typeof webviewProvider.handleCLIMessage === "function") {
 						await webviewProvider.handleCLIMessage(message)
@@ -680,10 +680,10 @@ export class ExtensionHost extends EventEmitter {
 		this.currentState = {
 			version: "1.0.0",
 			apiConfiguration: {
-				apiProvider: "kilocode",
-				kilocodeToken: "",
-				kilocodeModel: "",
-				kilocodeOrganizationId: "",
+				apiProvider: "deepflow",
+				deepflowToken: "",
+				deepflowModel: "",
+				deepflowOrganizationId: "",
 			},
 			chatMessages: [],
 			mode: "code",

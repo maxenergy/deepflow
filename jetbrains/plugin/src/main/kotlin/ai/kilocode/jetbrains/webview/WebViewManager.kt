@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.webview
+package ai.deepflow.jetbrains.webview
 
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -15,13 +15,13 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
 import com.intellij.ui.jcef.JBCefBrowser
 import com.intellij.ui.jcef.JBCefJSQuery
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.events.WebviewHtmlUpdateData
-import ai.kilocode.jetbrains.events.WebviewViewProviderData
-import ai.kilocode.jetbrains.ipc.proxy.SerializableObjectWithBuffers
-import ai.kilocode.jetbrains.theme.ThemeChangeListener
-import ai.kilocode.jetbrains.theme.ThemeManager
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.events.WebviewHtmlUpdateData
+import ai.deepflow.jetbrains.events.WebviewViewProviderData
+import ai.deepflow.jetbrains.ipc.proxy.SerializableObjectWithBuffers
+import ai.deepflow.jetbrains.theme.ThemeChangeListener
+import ai.deepflow.jetbrains.theme.ThemeManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -305,7 +305,7 @@ class WebViewManager(var project: Project) : Disposable, ThemeChangeListener {
          * @param data HTML update data
          */
     fun updateWebViewHtml(data: WebviewHtmlUpdateData) {
-        data.htmlContent = data.htmlContent.replace("/jetbrains/resources/kilocode/", "./")
+        data.htmlContent = data.htmlContent.replace("/jetbrains/resources/deepflow/", "./")
         data.htmlContent = data.htmlContent.replace("<html lang=\"en\">", "<html lang=\"en\" style=\"background: var(--vscode-sideBar-background);\">")
         val encodedState = getLatestWebView()?.state.toString().replace("\"", "\\\"")
         val mRst = """<script\s+nonce="([A-Za-z0-9]{32})">""".toRegex().find(data.htmlContent)

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ui
+package ai.deepflow.jetbrains.ui
 
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.AnAction
@@ -17,15 +17,15 @@ import com.intellij.openapi.extensions.PluginId
 import com.intellij.ui.jcef.JBCefApp
 import com.intellij.openapi.application.ApplicationInfo
 import com.intellij.ide.BrowserUtil
-import ai.kilocode.jetbrains.actions.OpenDevToolsAction
-import ai.kilocode.jetbrains.plugin.WecoderPlugin
-import ai.kilocode.jetbrains.plugin.WecoderPluginService
-import ai.kilocode.jetbrains.plugin.DEBUG_MODE
-import ai.kilocode.jetbrains.webview.DragDropHandler
-import ai.kilocode.jetbrains.webview.WebViewCreationCallback
-import ai.kilocode.jetbrains.webview.WebViewInstance
-import ai.kilocode.jetbrains.webview.WebViewManager
-import ai.kilocode.jetbrains.util.PluginConstants
+import ai.deepflow.jetbrains.actions.OpenDevToolsAction
+import ai.deepflow.jetbrains.plugin.WecoderPlugin
+import ai.deepflow.jetbrains.plugin.WecoderPluginService
+import ai.deepflow.jetbrains.plugin.DEBUG_MODE
+import ai.deepflow.jetbrains.webview.DragDropHandler
+import ai.deepflow.jetbrains.webview.WebViewCreationCallback
+import ai.deepflow.jetbrains.webview.WebViewInstance
+import ai.deepflow.jetbrains.webview.WebViewManager
+import ai.deepflow.jetbrains.util.PluginConstants
 import java.awt.BorderLayout
 import java.awt.datatransfer.StringSelection
 import java.awt.Toolkit
@@ -124,7 +124,7 @@ class RooToolWindowFactory : ToolWindowFactory {
                     append("<div style='background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; border-radius: 4px; color: #721c24;'>")
                     append("<b>⚠️ JCEF Not Supported</b><br>")
                     append("Your IDE runtime does not support JCEF. Please use a JCEF-enabled runtime.<br>")
-                    append("<a href='https://kilocode.ai/docs/jetbrains-troubleshooting' target='_blank' style='color: #721c24; text-decoration: underline;'>See JetBrains docs for how to enable JCEF in your IDE</a>")
+                    append("<a href='https://deepflow.ai/docs/jetbrains-troubleshooting' target='_blank' style='color: #721c24; text-decoration: underline;'>See JetBrains docs for how to enable JCEF in your IDE</a>")
                     append("</div>")
                     append("<br>")
                 }
@@ -195,7 +195,7 @@ class RooToolWindowFactory : ToolWindowFactory {
             preferredSize = Dimension(150, 30)
             addActionListener {
                 // TODO: Update to point to actual known issues documentation
-                BrowserUtil.browse("https://kilocode.ai/docs")
+                BrowserUtil.browse("https://deepflow.ai/docs")
             }
         }
         

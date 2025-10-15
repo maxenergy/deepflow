@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.events
+package ai.deepflow.jetbrains.events
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile

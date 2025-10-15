@@ -24,7 +24,7 @@ export const kiloCodeMetaDataSchema = z.object({
 	commitRange: commitRangeSchema.optional(),
 })
 
-export type KiloCodeMetaData = z.infer<typeof kiloCodeMetaDataSchema>
+export type DeepFlowMetaData = z.infer<typeof kiloCodeMetaDataSchema>
 
 export const fastApplyModelSchema = z.enum([
 	"auto",

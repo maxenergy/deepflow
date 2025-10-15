@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.util
+package ai.deepflow.jetbrains.util
 
-import ai.kilocode.jetbrains.ipc.proxy.LazyPromise
+import ai.deepflow.jetbrains.ipc.proxy.LazyPromise
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.concurrent.CompletableFuture
 import kotlin.coroutines.resume

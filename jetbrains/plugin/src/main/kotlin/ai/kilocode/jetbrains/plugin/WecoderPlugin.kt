@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.plugin
+package ai.deepflow.jetbrains.plugin
 
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -13,11 +13,11 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.StartupActivity
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.Disposable
-import ai.kilocode.jetbrains.core.ExtensionProcessManager
-import ai.kilocode.jetbrains.core.ExtensionSocketServer
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.webview.WebViewManager
-import ai.kilocode.jetbrains.workspace.WorkspaceFileChangeManager
+import ai.deepflow.jetbrains.core.ExtensionProcessManager
+import ai.deepflow.jetbrains.core.ExtensionSocketServer
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.webview.WebViewManager
+import ai.deepflow.jetbrains.workspace.WorkspaceFileChangeManager
 import java.util.concurrent.CompletableFuture
 import kotlinx.coroutines.*
 import java.util.Properties
@@ -30,10 +30,10 @@ import com.intellij.openapi.application.ApplicationInfo
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.ProjectManager
 import com.intellij.openapi.project.ProjectManagerListener
-import ai.kilocode.jetbrains.core.*
-import ai.kilocode.jetbrains.util.ExtensionUtils
-import ai.kilocode.jetbrains.util.PluginConstants
-import ai.kilocode.jetbrains.util.PluginResourceUtil
+import ai.deepflow.jetbrains.core.*
+import ai.deepflow.jetbrains.util.ExtensionUtils
+import ai.deepflow.jetbrains.util.PluginConstants
+import ai.deepflow.jetbrains.util.PluginResourceUtil
 import java.io.File
 
 /**
@@ -197,7 +197,7 @@ class WecoderPluginService(private var currentProject: Project) : Disposable {
     companion object {
         // Debug mode switch
         @Volatile
-        private var DEBUG_TYPE: DEBUG_MODE = ai.kilocode.jetbrains.plugin.DEBUG_MODE.NONE
+        private var DEBUG_TYPE: DEBUG_MODE = ai.deepflow.jetbrains.plugin.DEBUG_MODE.NONE
 
         @Volatile
         private var DEBUG_RESOURCE: String? = null
@@ -214,7 +214,7 @@ class WecoderPluginService(private var currentProject: Project) : Disposable {
             try {
                 // Read debug mode setting from config file
                 val properties = Properties()
-                val configStream: InputStream? = WecoderPluginService::class.java.getResourceAsStream("/ai/kilocode/jetbrains/plugin/config/plugin.properties")
+                val configStream: InputStream? = WecoderPluginService::class.java.getResourceAsStream("/ai/deepflow/jetbrains/plugin/config/plugin.properties")
                 
                 if (configStream != null) {
                     properties.load(configStream)
@@ -298,7 +298,7 @@ class WecoderPluginService(private var currentProject: Project) : Disposable {
                 project.getService(ServiceProxyRegistry::class.java).initialize()
 //                ServiceProxyRegistry.getInstance().initialize()
 
-                if (DEBUG_TYPE == ai.kilocode.jetbrains.plugin.DEBUG_MODE.ALL) {
+                if (DEBUG_TYPE == ai.deepflow.jetbrains.plugin.DEBUG_MODE.ALL) {
                     // Debug mode: directly connect to extension process in debug
                     LOG.info("Running in debug mode: ${DEBUG_TYPE}, will directly connect to $DEBUG_HOST:$DEBUG_PORT")
 
@@ -399,7 +399,7 @@ class WecoderPluginService(private var currentProject: Project) : Disposable {
 
         // First, stop the extension process to prevent new connections
         try {
-            if (DEBUG_TYPE == ai.kilocode.jetbrains.plugin.DEBUG_MODE.NONE) {
+            if (DEBUG_TYPE == ai.deepflow.jetbrains.plugin.DEBUG_MODE.NONE) {
                 LOG.info("Stopping extension process")
                 processManager.stop()
             }

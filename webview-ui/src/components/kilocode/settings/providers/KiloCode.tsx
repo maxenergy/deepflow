@@ -1,6 +1,6 @@
 import { useCallback } from "react"
 import { VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
-import { getKiloCodeBackendSignInUrl } from "../../helpers"
+import { getDeepFlowBackendSignInUrl } from "../../helpers"
 import { Button } from "@src/components/ui"
 import { type ProviderSettings, type OrganizationAllowList } from "@roo-code/types"
 import type { RouterModels } from "@roo/api"
@@ -10,34 +10,34 @@ import { inputEventTransform } from "../../../settings/transforms"
 import { ModelPicker } from "../../../settings/ModelPicker"
 import { vscode } from "@src/utils/vscode"
 import { OrganizationSelector } from "../../common/OrganizationSelector"
-import { KiloCodeWrapperProperties } from "../../../../../../src/shared/kilocode/wrapper"
-import { useKiloIdentity } from "@src/utils/kilocode/useKiloIdentity"
+import { DeepFlowWrapperProperties } from "../../../../../../src/shared/deepflow/wrapper"
+import { useKiloIdentity } from "@src/utils/deepflow/useKiloIdentity"
 
-type KiloCodeProps = {
+type DeepFlowProps = {
 	apiConfiguration: ProviderSettings
 	setApiConfigurationField: (field: keyof ProviderSettings, value: ProviderSettings[keyof ProviderSettings]) => void
 	currentApiConfigName?: string
-	hideKiloCodeButton?: boolean
+	hideDeepFlowButton?: boolean
 	routerModels?: RouterModels
 	organizationAllowList: OrganizationAllowList
 	uriScheme: string | undefined
-	kiloCodeWrapperProperties: KiloCodeWrapperProperties | undefined
+	kiloCodeWrapperProperties: DeepFlowWrapperProperties | undefined
 	uiKind: string | undefined
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 }
 
-export const KiloCode = ({
+export const DeepFlow = ({
 	apiConfiguration,
 	setApiConfigurationField,
 	currentApiConfigName,
-	hideKiloCodeButton,
+	hideDeepFlowButton,
 	routerModels,
 	organizationAllowList,
 	uriScheme,
 	uiKind,
 	kiloCodeWrapperProperties,
-	kilocodeDefaultModel,
-}: KiloCodeProps) => {
+	deepflowDefaultModel,
+}: DeepFlowProps) => {
 	const { t } = useAppTranslation()
 	
 	const handleInputChange = useCallback(
@@ -52,60 +52,60 @@ export const KiloCode = ({
 	)
 
 	// Use the existing hook to get user identity
-	const userIdentity = useKiloIdentity(apiConfiguration.kilocodeToken || "", "")
-	const isKiloCodeAiUser = userIdentity.endsWith("@kilocode.ai")
+	const userIdentity = useKiloIdentity(apiConfiguration.deepflowToken || "", "")
+	const isDeepFlowAiUser = userIdentity.endsWith("@deepflow.ai")
 
-	const areKilocodeWarningsDisabled = apiConfiguration.kilocodeTesterWarningsDisabledUntil
-		? apiConfiguration.kilocodeTesterWarningsDisabledUntil > Date.now()
+	const areDeepflowWarningsDisabled = apiConfiguration.deepflowTesterWarningsDisabledUntil
+		? apiConfiguration.deepflowTesterWarningsDisabledUntil > Date.now()
 		: false
 
 	const handleToggleTesterWarnings = useCallback(() => {
-		const newTimestamp = Date.now() + (areKilocodeWarningsDisabled ? 0 : 24 * 60 * 60 * 1000)
-		setApiConfigurationField("kilocodeTesterWarningsDisabledUntil", newTimestamp)
-	}, [areKilocodeWarningsDisabled, setApiConfigurationField])
+		const newTimestamp = Date.now() + (areDeepflowWarningsDisabled ? 0 : 24 * 60 * 60 * 1000)
+		setApiConfigurationField("deepflowTesterWarningsDisabledUntil", newTimestamp)
+	}, [areDeepflowWarningsDisabled, setApiConfigurationField])
 
 	return (
 		<>
 			<div>
-				<label className="block font-medium -mb-2">{t("kilocode:settings.provider.account")}</label>
+				<label className="block font-medium -mb-2">{t("deepflow:settings.provider.account")}</label>
 			</div>
-			{!hideKiloCodeButton &&
-				(apiConfiguration.kilocodeToken ? (
+			{!hideDeepFlowButton &&
+				(apiConfiguration.deepflowToken ? (
 					<div>
 						<Button
 							variant="secondary"
 							onClick={async () => {
-								setApiConfigurationField("kilocodeToken", "")
+								setApiConfigurationField("deepflowToken", "")
 
 								vscode.postMessage({
 									type: "upsertApiConfiguration",
 									text: currentApiConfigName,
 									apiConfiguration: {
 										...apiConfiguration,
-										kilocodeToken: "",
-										kilocodeOrganizationId: undefined,
+										deepflowToken: "",
+										deepflowOrganizationId: undefined,
 									},
 								})
 							}}>
-							{t("kilocode:settings.provider.logout")}
+							{t("deepflow:settings.provider.logout")}
 						</Button>
 					</div>
 				) : (
 					<VSCodeButtonLink
 						variant="secondary"
-						href={getKiloCodeBackendSignInUrl(uriScheme, uiKind, kiloCodeWrapperProperties)}>
-						{t("kilocode:settings.provider.login")}
+						href={getDeepFlowBackendSignInUrl(uriScheme, uiKind, kiloCodeWrapperProperties)}>
+						{t("deepflow:settings.provider.login")}
 					</VSCodeButtonLink>
 				))}
 
 			<VSCodeTextField
-				value={apiConfiguration?.kilocodeToken || ""}
+				value={apiConfiguration?.deepflowToken || ""}
 				type="password"
-				onInput={handleInputChange("kilocodeToken")}
-				placeholder={t("kilocode:settings.provider.apiKey")}
+				onInput={handleInputChange("deepflowToken")}
+				placeholder={t("deepflow:settings.provider.apiKey")}
 				className="w-full">
 				<div className="flex justify-between items-center mb-1">
-					<label className="block font-medium">{t("kilocode:settings.provider.apiKey")}</label>
+					<label className="block font-medium">{t("deepflow:settings.provider.apiKey")}</label>
 				</div>
 			</VSCodeTextField>
 
@@ -114,25 +114,25 @@ export const KiloCode = ({
 			<ModelPicker
 				apiConfiguration={apiConfiguration}
 				setApiConfigurationField={setApiConfigurationField}
-				defaultModelId={kilocodeDefaultModel}
-				models={routerModels?.["kilocode-openrouter"] ?? {}}
-				modelIdKey="kilocodeModel"
+				defaultModelId={deepflowDefaultModel}
+				models={routerModels?.["deepflow-openrouter"] ?? {}}
+				modelIdKey="deepflowModel"
 				serviceName="Kilo Code"
-				serviceUrl="https://kilocode.ai"
+				serviceUrl="https://deepflow.ai"
 				organizationAllowList={organizationAllowList}
 			/>
 
-			{/* KILOCODE-TESTER warnings setting - only visible for @kilocode.ai users */}
-			{isKiloCodeAiUser && (
+			{/* DEEPFLOW-TESTER warnings setting - only visible for @deepflow.ai users */}
+			{isDeepFlowAiUser && (
 				<div className="mb-4">
-					<label className="block font-medium mb-2">Disable KILOCODE-TESTER warnings</label>
+					<label className="block font-medium mb-2">Disable DEEPFLOW-TESTER warnings</label>
 					<div className="text-sm text-vscode-descriptionForeground mb-2">
-						{areKilocodeWarningsDisabled
-							? `Warnings disabled until ${new Date(apiConfiguration.kilocodeTesterWarningsDisabledUntil || 0).toLocaleString()}`
-							: "KILOCODE-TESTER warnings are currently enabled"}
+						{areDeepflowWarningsDisabled
+							? `Warnings disabled until ${new Date(apiConfiguration.deepflowTesterWarningsDisabledUntil || 0).toLocaleString()}`
+							: "DEEPFLOW-TESTER warnings are currently enabled"}
 					</div>
 					<Button variant="secondary" onClick={handleToggleTesterWarnings} className="text-sm">
-						{areKilocodeWarningsDisabled ? "Enable warnings now" : "Disable warnings for 1 day"}
+						{areDeepflowWarningsDisabled ? "Enable warnings now" : "Disable warnings for 1 day"}
 					</Button>
 				</div>
 			)}

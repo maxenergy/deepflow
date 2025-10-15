@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.components.service
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.terminal.TerminalInstance
-import ai.kilocode.jetbrains.terminal.TerminalInstanceManager
-import ai.kilocode.jetbrains.terminal.TerminalConfig
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.terminal.TerminalInstance
+import ai.deepflow.jetbrains.terminal.TerminalInstanceManager
+import ai.deepflow.jetbrains.terminal.TerminalConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -12,11 +12,11 @@ export const getModelIdKey = ({
 	| "requestyModelId"
 	| "openAiModelId"
 	| "litellmModelId"
-	| "kilocodeModel"
+	| "deepflowModel"
 	| "ollamaModelId"
 	| "lmStudioModelId"
 	| "vsCodeLmModelSelector"
-	| "ovhCloudAiEndpointsModelId" // kilocode_change
+	| "ovhCloudAiEndpointsModelId" // deepflow_change
 	| "apiModelId"
 > => {
 	switch (provider) {
@@ -47,14 +47,14 @@ export const getModelIdKey = ({
 		case "vscode-lm": {
 			return "vsCodeLmModelSelector"
 		}
-		case "kilocode": {
-			return "kilocodeModel"
+		case "deepflow": {
+			return "deepflowModel"
 		}
-		// kilocode_change start
+		// deepflow_change start
 		case "ovhcloud": {
 			return "ovhCloudAiEndpointsModelId"
 		}
-		// kilocode_change end
+		// deepflow_change end
 		default: {
 			return "apiModelId"
 		}

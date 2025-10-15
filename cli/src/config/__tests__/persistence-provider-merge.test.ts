@@ -34,8 +34,8 @@ describe("Provider Merging", () => {
 				{
 					id: "default",
 					// Missing 'provider' field
-					kilocodeToken: "test-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4.5",
+					deepflowToken: "test-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4.5",
 				},
 			],
 			theme: "dark",
@@ -48,10 +48,10 @@ describe("Provider Merging", () => {
 
 		// Check that the provider field was added from defaults
 		expect(result.config.providers[0]).toHaveProperty("provider")
-		expect(result.config.providers[0].provider).toBe("kilocode")
+		expect(result.config.providers[0].provider).toBe("deepflow")
 		expect(result.config.providers[0].id).toBe("default")
-		expect(result.config.providers[0].kilocodeToken).toBe("test-token-1234567890")
-		expect(result.config.providers[0].kilocodeModel).toBe("anthropic/claude-sonnet-4.5")
+		expect(result.config.providers[0].deepflowToken).toBe("test-token-1234567890")
+		expect(result.config.providers[0].deepflowModel).toBe("anthropic/claude-sonnet-4.5")
 		expect(result.validation.valid).toBe(true)
 	})
 
@@ -65,9 +65,9 @@ describe("Provider Merging", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "test-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4.5",
+					provider: "deepflow",
+					deepflowToken: "test-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4.5",
 				},
 			],
 			theme: "dark",
@@ -79,9 +79,9 @@ describe("Provider Merging", () => {
 		const result = await loadConfig()
 
 		// Check that the provider field is preserved
-		expect(result.config.providers[0].provider).toBe("kilocode")
+		expect(result.config.providers[0].provider).toBe("deepflow")
 		expect(result.config.providers[0].id).toBe("default")
-		expect(result.config.providers[0].kilocodeToken).toBe("test-token-1234567890")
+		expect(result.config.providers[0].deepflowToken).toBe("test-token-1234567890")
 		expect(result.validation.valid).toBe(true)
 	})
 
@@ -96,8 +96,8 @@ describe("Provider Merging", () => {
 				{
 					id: "custom",
 					// Missing 'provider' field
-					kilocodeToken: "test-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4.5",
+					deepflowToken: "test-token-1234567890",
+					deepflowModel: "anthropic/claude-sonnet-4.5",
 				},
 			],
 			theme: "dark",

@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.logging
+package ai.deepflow.jetbrains.logging
 
-import ai.kilocode.jetbrains.plugin.DEBUG_MODE
-import ai.kilocode.jetbrains.plugin.WecoderPluginService
+import ai.deepflow.jetbrains.plugin.DEBUG_MODE
+import ai.deepflow.jetbrains.plugin.WecoderPluginService
 
 /**
  * Log level enumeration matching console log severity levels

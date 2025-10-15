@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actions
+package ai.deepflow.jetbrains.actions
 
 import com.intellij.openapi.actionSystem.*
 import com.intellij.openapi.project.DumbAware

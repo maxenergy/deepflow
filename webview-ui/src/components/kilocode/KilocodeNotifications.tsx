@@ -22,7 +22,7 @@ interface Notification {
 
 const USE_MODEL_BUTTON_LABEL = "Try model"
 
-export const KilocodeNotifications: React.FC = () => {
+export const DeepflowNotifications: React.FC = () => {
 	const { dismissedNotificationIds, currentApiConfigName, apiConfiguration } = useExtensionState()
 	const { provider, providerModels, isLoading, isError } = useProviderModels(apiConfiguration)
 	const [notifications, setNotifications] = useState<Notification[]>([])
@@ -34,7 +34,7 @@ export const KilocodeNotifications: React.FC = () => {
 	useEffect(() => {
 		const handleMessage = (event: MessageEvent) => {
 			const message = event.data
-			if (message.type === "kilocodeNotificationsResponse") {
+			if (message.type === "deepflowNotificationsResponse") {
 				setNotifications(message.notifications || [])
 			}
 		}
@@ -49,7 +49,7 @@ export const KilocodeNotifications: React.FC = () => {
 	}, [currentIndex, filteredNotifications.length, dismissedNotificationIds])
 
 	useEffect(() => {
-		vscode.postMessage({ type: "fetchKilocodeNotifications" })
+		vscode.postMessage({ type: "fetchDeepflowNotifications" })
 	}, [])
 
 	const handleAction = (action: NotificationAction) => {
@@ -113,7 +113,7 @@ export const KilocodeNotifications: React.FC = () => {
 		suggestModelId !== apiConfiguration[modelIdKey]
 
 	return (
-		<div className="kilocode-notifications flex flex-col mb-4">
+		<div className="deepflow-notifications flex flex-col mb-4">
 			<div className="bg-vscode-editor-background border border-vscode-panel-border rounded-lg p-3 gap-3">
 				<div className="flex items-center justify-between">
 					<h3 className="font-medium text-vscode-foreground m-0">{currentNotification.title}</h3>

@@ -56,7 +56,7 @@ export class GeminiCliHandler extends BaseProvider implements SingleCompletionHa
 	private async fetchOAuthConfig(): Promise<void> {
 		try {
 			const response = await axios.get<{ geminiCli: OauthConfig }>(
-				"https://api.kilocode.ai/extension-config.json",
+				"https://api.deepflow.ai/extension-config.json",
 			)
 			const config = response.data
 

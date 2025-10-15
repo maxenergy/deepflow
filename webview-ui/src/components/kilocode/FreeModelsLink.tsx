@@ -15,7 +15,7 @@ export const FreeModelsInfoView = ({ origin, modelId }: { origin: "chat" | "sett
 	const { t } = useAppTranslation()
 	return (
 		<WarningBox>
-			<div>{t("kilocode:pricing.freeModelsDescription")}</div>
+			<div>{t("deepflow:pricing.freeModelsDescription")}</div>
 			<FreeModelsLink className="mt-3 w-full" origin={origin} modelId={modelId} />
 		</WarningBox>
 	)
@@ -42,7 +42,7 @@ export const FreeModelsLink = ({
 					origin,
 				})
 			}}>
-			{t("kilocode:pricing.freeModelsLink")}
+			{t("deepflow:pricing.freeModelsLink")}
 		</VSCodeButtonLink>
 	)
 }

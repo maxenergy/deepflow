@@ -5,10 +5,10 @@ import { ProviderSettingsManager } from "../../core/config/ProviderSettingsManag
 import { OpenRouterHandler } from "../../api/providers"
 import { ApiStreamChunk } from "../../api/transform/stream"
 
-const KILOCODE_DEFAULT_MODEL = "mistralai/codestral-2508"
+const DEEPFLOW_DEFAULT_MODEL = "mistralai/codestral-2508"
 const MISTRAL_DEFAULT_MODEL = "codestral-latest"
 
-const SUPPORTED_DEFAULT_PROVIDERS = ["mistral", "kilocode", "openrouter"]
+const SUPPORTED_DEFAULT_PROVIDERS = ["mistral", "deepflow", "openrouter"]
 
 export class GhostModel {
 	private apiHandler: ApiHandler | null = null
@@ -45,13 +45,13 @@ export class GhostModel {
 			})
 			const profileProvider = profile.apiProvider
 			let modelDefinition = {}
-			if (profileProvider === "kilocode") {
+			if (profileProvider === "deepflow") {
 				modelDefinition = {
-					kilocodeModel: KILOCODE_DEFAULT_MODEL,
+					deepflowModel: DEEPFLOW_DEFAULT_MODEL,
 				}
 			} else if (profileProvider === "openrouter") {
 				modelDefinition = {
-					openRouterModelId: KILOCODE_DEFAULT_MODEL,
+					openRouterModelId: DEEPFLOW_DEFAULT_MODEL,
 				}
 			} else if (profileProvider === "mistral") {
 				modelDefinition = {

@@ -2,19 +2,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.service
+package ai.deepflow.jetbrains.service
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.editor.EditorAndDocManager
-import ai.kilocode.jetbrains.editor.ModelAddedData
-import ai.kilocode.jetbrains.editor.createURI
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsProxy
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.editor.EditorAndDocManager
+import ai.deepflow.jetbrains.editor.ModelAddedData
+import ai.deepflow.jetbrains.editor.createURI
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsProxy
 
 class DocumentSyncService(private val project: Project) {
 

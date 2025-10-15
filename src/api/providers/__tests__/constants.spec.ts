@@ -11,7 +11,7 @@ describe("DEFAULT_HEADERS", () => {
 	})
 
 	it("should have correct HTTP-Referer value", () => {
-		expect(DEFAULT_HEADERS["HTTP-Referer"]).toBe("https://kilocode.ai")
+		expect(DEFAULT_HEADERS["HTTP-Referer"]).toBe("https://deepflow.ai")
 	})
 
 	it("should have correct X-Title value", () => {
@@ -55,6 +55,6 @@ describe("DEFAULT_HEADERS", () => {
 	it("should have exactly 4 headers", () => {
 		const headerKeys = Object.keys(DEFAULT_HEADERS)
 		expect(headerKeys).toHaveLength(4)
-		expect(headerKeys).toEqual(["HTTP-Referer", "X-Title", "X-KiloCode-Version", "User-Agent"])
+		expect(headerKeys).toEqual(["HTTP-Referer", "X-Title", "X-DeepFlow-Version", "User-Agent"])
 	})
 })

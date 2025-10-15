@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.util
+package ai.deepflow.jetbrains.util
 
 object PluginConstants {
-    const val PLUGIN_ID = "ai.kilocode.jetbrains"
-    const val PLUGIN_CODE_DIR = "kilocode"
+    const val PLUGIN_ID = "ai.deepflow.jetbrains"
+    const val PLUGIN_CODE_DIR = "deepflow"
     const val NODE_MODULES_PATH = "node_modules"
     const val EXTENSION_ENTRY_FILE = "extension.js"
     const val RUNTIME_DIR = "runtime"

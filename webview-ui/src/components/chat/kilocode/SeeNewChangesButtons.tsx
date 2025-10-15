@@ -40,23 +40,23 @@ export const SeeNewChangesButtons = ({ commitRange }: { commitRange: CommitRange
 						className="w-full mt-2 bg-red-500 text-white"
 						disabled={!commitRange.fromTimeStamp}
 						onClick={confirmRevertChangesCallback}>
-						{t("kilocode:chat.confirmRevertChanges")}
+						{t("deepflow:chat.confirmRevertChanges")}
 					</VSCodeButton>
 					<VSCodeButton className="w-full mt-2" appearance="secondary" onClick={cancelRevertChangesCallback}>
-						{t("kilocode:chat.cancelRevertChanges")}
+						{t("deepflow:chat.cancelRevertChanges")}
 					</VSCodeButton>
 				</>
 			) : (
 				<>
 					<VSCodeButton className="w-full mt-2" appearance="secondary" onClick={seeNewChangesCallback}>
-						{t("kilocode:chat.seeNewChanges")}
+						{t("deepflow:chat.seeNewChanges")}
 					</VSCodeButton>
 					<VSCodeButton
 						className="w-full mt-2"
 						appearance="secondary"
 						disabled={!commitRange.fromTimeStamp}
 						onClick={revertAllChangesCallback}>
-						{t("kilocode:chat.revertNewChanges")}
+						{t("deepflow:chat.revertNewChanges")}
 					</VSCodeButton>
 				</>
 			)}

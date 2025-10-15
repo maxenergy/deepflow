@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.editor
+package ai.deepflow.jetbrains.editor
 
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URI
 
 /**
  * Tab operation type, corresponding to VSCode's TabModelOperationKind

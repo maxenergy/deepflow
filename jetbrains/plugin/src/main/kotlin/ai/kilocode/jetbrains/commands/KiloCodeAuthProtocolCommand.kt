@@ -2,15 +2,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.commands
+package ai.deepflow.jetbrains.commands
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.JBProtocolCommand
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.ProjectManager
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -22,15 +22,15 @@ import java.nio.charset.StandardCharsets
 /**
  * JetBrains Protocol Command for handling Kilo Code authentication URLs
  *
- * Handles URLs in the format: jetbrains://idea/ai.kilocode.jetbrains.auth?token=HERE
+ * Handles URLs in the format: jetbrains://idea/ai.deepflow.jetbrains.auth?token=HERE
  * and forwards them to the VSCode extension via RPC protocol
  */
-class KiloCodeAuthProtocolCommand : JBProtocolCommand("ai.kilocode.jetbrains.auth") {
+class KiloCodeAuthProtocolCommand : JBProtocolCommand("ai.deepflow.jetbrains.auth") {
     private val logger = Logger.getInstance(KiloCodeAuthProtocolCommand::class.java)
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     
     companion object {
-        const val COMMAND_ID = "ai.kilocode.jetbrains.auth"
+        const val COMMAND_ID = "ai.deepflow.jetbrains.auth"
         const val TOKEN_PARAM = "token"
     }
     
@@ -106,7 +106,7 @@ class KiloCodeAuthProtocolCommand : JBProtocolCommand("ai.kilocode.jetbrains.aut
                 val extHostCommands = protocol.getProxy(ServiceProxyRegistry.ExtHostContext.ExtHostCommands)
                 
                 // Create the VSCode URI string that would normally be handled by handleUri
-                val vscodeUriString = "vscode://kilocode.kilo-code/kilocode?token=${token}"
+                val vscodeUriString = "vscode://deepflow.kilo-code/deepflow?token=${token}"
                 
                 // Execute a command to handle the URI - this simulates what happens when VSCode receives a URL
                 // We'll use a special command that the VSCode extension can handle

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.editor
+package ai.deepflow.jetbrains.editor
 
 import com.intellij.diff.DiffContentFactory
 import com.intellij.diff.chains.DiffRequestChain
@@ -15,10 +15,10 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
-import ai.kilocode.jetbrains.commands.CommandRegistry
-import ai.kilocode.jetbrains.commands.ICommand
-import ai.kilocode.jetbrains.util.URI
-import ai.kilocode.jetbrains.util.URIComponents
+import ai.deepflow.jetbrains.commands.CommandRegistry
+import ai.deepflow.jetbrains.commands.ICommand
+import ai.deepflow.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URIComponents
 import java.io.File
 
 /**
@@ -85,9 +85,9 @@ class MultiDiffCommands(val project: Project) {
                     continue
                 }
                 
-                val originalFileUri = ai.kilocode.jetbrains.editor.createURI(changeTriplet[0])
-                val beforeContentUri = ai.kilocode.jetbrains.editor.createURI(changeTriplet[1])
-                val afterContentUri = ai.kilocode.jetbrains.editor.createURI(changeTriplet[2])
+                val originalFileUri = ai.deepflow.jetbrains.editor.createURI(changeTriplet[0])
+                val beforeContentUri = ai.deepflow.jetbrains.editor.createURI(changeTriplet[1])
+                val afterContentUri = ai.deepflow.jetbrains.editor.createURI(changeTriplet[2])
                 
                 logger.info("Processing change for file: ${originalFileUri.path}")
                 

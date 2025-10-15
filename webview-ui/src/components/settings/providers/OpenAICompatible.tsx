@@ -393,7 +393,7 @@ export const OpenAICompatible = ({
 					</div>
 				</div>
 
-				{/* kilocode_change: supports computer use => supports browser
+				{/* deepflow_change: supports computer use => supports browser
 				<div>
 					<div className="flex items-center gap-1">
 						<Checkbox

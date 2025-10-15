@@ -111,9 +111,9 @@ describe("OpenAiHandler", () => {
 				baseURL: expect.any(String),
 				apiKey: expect.any(String),
 				defaultHeaders: {
-					"HTTP-Referer": "https://kilocode.ai",
+					"HTTP-Referer": "https://deepflow.ai",
 					"X-Title": "Kilo Code",
-					"X-KiloCode-Version": Package.version,
+					"X-DeepFlow-Version": Package.version,
 					"User-Agent": `Kilo-Code/${Package.version}`,
 				},
 				timeout: expect.any(Number),

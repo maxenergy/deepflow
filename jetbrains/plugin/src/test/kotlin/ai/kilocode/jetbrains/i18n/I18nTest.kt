@@ -1,4 +1,4 @@
-package ai.kilocode.jetbrains.i18n
+package ai.deepflow.jetbrains.i18n
 
 import org.junit.Test
 import org.junit.Assert.*

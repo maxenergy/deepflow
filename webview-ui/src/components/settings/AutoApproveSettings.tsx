@@ -36,7 +36,7 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	allowedCommands?: string[]
 	allowedMaxRequests?: number | undefined
 	allowedMaxCost?: number | undefined
-	showAutoApproveMenu?: boolean // kilocode_change
+	showAutoApproveMenu?: boolean // deepflow_change
 	deniedCommands?: string[]
 	setCachedStateField: SetCachedStateField<
 		| "alwaysAllowReadOnly"
@@ -56,7 +56,7 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "allowedCommands"
 		| "allowedMaxRequests"
 		| "allowedMaxCost"
-		| "showAutoApproveMenu" // kilocode_change
+		| "showAutoApproveMenu" // deepflow_change
 		| "deniedCommands"
 		| "alwaysAllowUpdateTodoList"
 	>
@@ -81,7 +81,7 @@ export const AutoApproveSettings = ({
 	allowedCommands,
 	allowedMaxRequests,
 	allowedMaxCost,
-	showAutoApproveMenu, // kilocode_change
+	showAutoApproveMenu, // deepflow_change
 	deniedCommands,
 	setCachedStateField,
 	...props
@@ -126,7 +126,7 @@ export const AutoApproveSettings = ({
 				</div>
 			</SectionHeader>
 
-			{/* kilocode_change start */}
+			{/* deepflow_change start */}
 			<Section>
 				<div>
 					<VSCodeCheckbox
@@ -140,7 +140,7 @@ export const AutoApproveSettings = ({
 					</div>
 				</div>
 			</Section>
-			{/* kilocode_change end */}
+			{/* deepflow_change end */}
 
 			<Section>
 				<div className="space-y-4">

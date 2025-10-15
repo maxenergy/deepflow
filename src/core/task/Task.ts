@@ -108,18 +108,18 @@ import {
 	checkpointRestore,
 	checkpointDiff,
 } from "../checkpoints"
-import { processKiloUserContentMentions } from "../mentions/processKiloUserContentMentions" // kilocode_change
-import { refreshWorkflowToggles } from "../context/instructions/workflows" // kilocode_change
-import { parseMentions } from "../mentions" // kilocode_change
-import { parseKiloSlashCommands } from "../slash-commands/kilo" // kilocode_change
-import { GlobalFileNames } from "../../shared/globalFileNames" // kilocode_change
-import { ensureLocalKilorulesDirExists } from "../context/instructions/kilo-rules" // kilocode_change
+import { processKiloUserContentMentions } from "../mentions/processKiloUserContentMentions" // deepflow_change
+import { refreshWorkflowToggles } from "../context/instructions/workflows" // deepflow_change
+import { parseMentions } from "../mentions" // deepflow_change
+import { parseKiloSlashCommands } from "../slash-commands/kilo" // deepflow_change
+import { GlobalFileNames } from "../../shared/globalFileNames" // deepflow_change
+import { ensureLocalKilorulesDirExists } from "../context/instructions/kilo-rules" // deepflow_change
 import { getMessagesSinceLastSummary, summarizeConversation } from "../condense"
 import { Gpt5Metadata, ClineMessageWithMetadata } from "./types"
 import { MessageQueueService } from "../message-queue/MessageQueueService"
 
 import { AutoApprovalHandler } from "./AutoApprovalHandler"
-import { isAnyRecognizedKiloCodeError, isPaymentRequiredError } from "../../shared/kilocode/errorUtils"
+import { isAnyRecognizedDeepFlowError, isPaymentRequiredError } from "../../shared/deepflow/errorUtils"
 
 const MAX_EXPONENTIAL_BACKOFF_SECONDS = 600 // 10 minutes
 const DEFAULT_USAGE_COLLECTION_TIMEOUT_MS = 5000 // 5 seconds
@@ -127,7 +127,7 @@ const FORCED_CONTEXT_REDUCTION_PERCENT = 75 // Keep 75% of context (remove 25%) 
 const MAX_CONTEXT_WINDOW_RETRIES = 3 // Maximum retries for context window errors
 
 export interface TaskOptions extends CreateTaskOptions {
-	context: vscode.ExtensionContext // kilocode_change
+	context: vscode.ExtensionContext // deepflow_change
 	provider: ClineProvider
 	apiConfiguration: ProviderSettings
 	enableDiff?: boolean
@@ -148,13 +148,13 @@ export interface TaskOptions extends CreateTaskOptions {
 	workspacePath?: string
 }
 
-type UserContent = Array<Anthropic.ContentBlockParam> // kilocode_change
+type UserContent = Array<Anthropic.ContentBlockParam> // deepflow_change
 
 export class Task extends EventEmitter<TaskEvents> implements TaskLike {
-	private context: vscode.ExtensionContext // kilocode_change
+	private context: vscode.ExtensionContext // deepflow_change
 
 	readonly taskId: string
-	private taskIsFavorited?: boolean // kilocode_change
+	private taskIsFavorited?: boolean // deepflow_change
 	readonly rootTaskId?: string
 	readonly parentTaskId?: string
 	childTaskId?: string
@@ -311,7 +311,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	private tokenUsageSnapshotAt?: number
 
 	constructor({
-		context, // kilocode_change
+		context, // deepflow_change
 		provider,
 		apiConfiguration,
 		enableDiff = false,
@@ -331,14 +331,14 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		workspacePath,
 	}: TaskOptions) {
 		super()
-		this.context = context // kilocode_change
+		this.context = context // deepflow_change
 
 		if (startTask && !task && !images && !historyItem) {
 			throw new Error("Either historyItem or task/images must be provided")
 		}
 
 		this.taskId = historyItem ? historyItem.id : crypto.randomUUID()
-		this.taskIsFavorited = historyItem?.isFavorited // kilocode_change
+		this.taskIsFavorited = historyItem?.isFavorited // deepflow_change
 		this.rootTaskId = historyItem ? historyItem.rootTaskId : rootTask?.taskId
 		this.parentTaskId = historyItem ? historyItem.parentTaskId : parentTask?.taskId
 		this.childTaskId = undefined
@@ -351,7 +351,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// Normal use-case is usually retry similar history task with new workspace.
 		this.workspacePath = parentTask
 			? parentTask.workspacePath
-			: (workspacePath ?? getWorkspacePath(path.join(os.homedir(), "Documents"))) // kilocode_change: use Documents instead of Desktop as default
+			: (workspacePath ?? getWorkspacePath(path.join(os.homedir(), "Documents"))) // deepflow_change: use Documents instead of Desktop as default
 
 		this.instanceId = crypto.randomUUID().slice(0, 8)
 		this.taskNumber = -1
@@ -446,7 +446,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		}
 	}
 
-	// kilocode_change start
+	// deepflow_change start
 	private getContext(): vscode.ExtensionContext {
 		const context = this.context
 		if (!context) {
@@ -454,7 +454,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		}
 		return context
 	}
-	// kilocode_change end
+	// deepflow_change end
 	/**
 	 * Initialize the task mode from the provider state.
 	 * This method handles async initialization with proper error handling.
@@ -638,7 +638,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		this.emit(RooCodeEventName.Message, { action: "created", message })
 		await this.saveClineMessages()
 
-		// kilocode_change start: no cloud service
+		// deepflow_change start: no cloud service
 		// const shouldCaptureMessage = message.partial !== true && CloudService.isEnabled()
 
 		// if (shouldCaptureMessage) {
@@ -647,7 +647,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// 		properties: { taskId: this.taskId, message },
 		// 	})
 		// }
-		// kilocode_change end
+		// deepflow_change end
 	}
 
 	public async overwriteClineMessages(newMessages: ClineMessage[]) {
@@ -675,14 +675,14 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 
 		const shouldCaptureMessage = message.partial !== true && CloudService.isEnabled()
 
-		// kilocode_change start: no cloud service
+		// deepflow_change start: no cloud service
 		// if (shouldCaptureMessage) {
 		// 	CloudService.instance.captureEvent({
 		// 		event: TelemetryEventName.TASK_MESSAGE,
 		// 		properties: { taskId: this.taskId, message },
 		// 	})
 		// }
-		// kilocode_change end
+		// deepflow_change end
 	}
 
 	private async saveClineMessages() {
@@ -745,7 +745,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// simply removes the reference to this instance, but the instance is
 		// still alive until this promise resolves or rejects.)
 		if (this.abort) {
-			throw new Error(`[KiloCode#ask] task ${this.taskId}.${this.instanceId} aborted`)
+			throw new Error(`[DeepFlow#ask] task ${this.taskId}.${this.instanceId} aborted`)
 		}
 
 		let askTs: number
@@ -925,15 +925,15 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	}
 
 	handleWebviewAskResponse(askResponse: ClineAskResponse, text?: string, images?: string[]) {
-		// this.askResponse = askResponse kilocode_change
+		// this.askResponse = askResponse deepflow_change
 		this.askResponseText = text
 		this.askResponseImages = images
 
-		// kilocode_change start
+		// deepflow_change start
 		// the askResponse assignment needs to happen last to avoid the async
 		// callbacks triggering before we assign the data above
 		this.askResponse = askResponse // this triggers async callbacks
-		// kilocode_change end
+		// deepflow_change end
 
 		// Create a checkpoint whenever the user sends a message.
 		// Use allowEmpty=true to ensure a checkpoint is recorded even if there are no file changes.
@@ -1209,12 +1209,12 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	}
 
 	async sayAndCreateMissingParamError(toolName: ToolName, paramName: string, relPath?: string) {
-		const kilocodeExtraText = (() => {
+		const deepflowExtraText = (() => {
 			switch (toolName) {
 				case "apply_diff":
-					return t("kilocode:task.disableApplyDiff") + " "
+					return t("deepflow:task.disableApplyDiff") + " "
 				case "edit_file":
-					return t("kilocode:task.disableEditFile") + " "
+					return t("deepflow:task.disableEditFile") + " "
 				default:
 					return ""
 			}
@@ -1223,7 +1223,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			"error",
 			`Kilo Code tried to use ${toolName}${
 				relPath ? ` for '${relPath.toPosix()}'` : ""
-			} without value for required parameter '${paramName}'. ${kilocodeExtraText}Retrying...`,
+			} without value for required parameter '${paramName}'. ${deepflowExtraText}Retrying...`,
 		)
 		return formatResponse.toolError(formatResponse.missingToolParameterError(paramName))
 	}
@@ -1777,7 +1777,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 
 			if (this.abort) {
 				throw new Error(
-					`[KiloCode#recursivelyMakeClineRequests] task ${this.taskId}.${this.instanceId} aborted`,
+					`[DeepFlow#recursivelyMakeClineRequests] task ${this.taskId}.${this.instanceId} aborted`,
 				)
 			}
 
@@ -1853,7 +1853,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				maxReadFileLine = -1,
 			} = (await this.providerRef.deref()?.getState()) ?? {}
 
-			// kilocode_change start
+			// deepflow_change start
 			const [parsedUserContent, needsRulesFileCheck] = await processKiloUserContentMentions({
 				context: this.getContext(),
 				userContent: currentUserContent,
@@ -1870,10 +1870,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			if (needsRulesFileCheck) {
 				await this.say(
 					"error",
-					"Issue with processing the /newrule command. Double check that, if '.kilocode/rules' already exists, it's a directory and not a file. Otherwise there was an issue referencing this file/directory",
+					"Issue with processing the /newrule command. Double check that, if '.deepflow/rules' already exists, it's a directory and not a file. Otherwise there was an issue referencing this file/directory",
 				)
 			}
-			// kilocode_change end
+			// deepflow_change end
 
 			const environmentDetails = await getEnvironmentDetails(this, currentIncludeFileDetails)
 
@@ -1905,11 +1905,11 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				let outputTokens = 0
 				let totalCost: number | undefined
 
-				// kilocode_change start
+				// deepflow_change start
 				let inferenceProvider: string | undefined
 				let usageMissing = false
 				const apiRequestStartTime = performance.now()
-				// kilocode_change end
+				// deepflow_change end
 
 				// We can't use `api_req_finished` anymore since it's a unique case
 				// where it could come after a streaming message (i.e. in the middle
@@ -1939,10 +1939,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 								cacheWriteTokens,
 								cacheReadTokens,
 							),
-						// kilocode_change start
+						// deepflow_change start
 						usageMissing,
 						inferenceProvider,
-						// kilocode_change end
+						// deepflow_change end
 						cancelReason,
 						streamingFailedMessage,
 					} satisfies ClineApiReqInfo)
@@ -2032,7 +2032,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 								cacheWriteTokens += chunk.cacheWriteTokens ?? 0
 								cacheReadTokens += chunk.cacheReadTokens ?? 0
 								totalCost = chunk.totalCost
-								inferenceProvider = chunk.inferenceProvider // kilocode_change
+								inferenceProvider = chunk.inferenceProvider // deepflow_change
 								break
 							case "grounding":
 								// Handle grounding sources separately from regular content
@@ -2113,7 +2113,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 						let bgCacheReadTokens = currentTokens.cacheRead
 						let bgTotalCost = currentTokens.total
 
-						// kilocode_change start
+						// deepflow_change start
 						const refreshApiReqMsg = async (messageIndex: number) => {
 							// Update the API request message with the latest usage data
 							updateApiReqMsg()
@@ -2125,7 +2125,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 								await this.updateClineMessage(apiReqMessage)
 							}
 						}
-						// kilocode_change end
+						// deepflow_change end
 
 						// Helper function to capture telemetry and update messages
 						const captureUsageData = async (
@@ -2176,10 +2176,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 											tokens.cacheWrite,
 											tokens.cacheRead,
 										),
-									// kilocode_change start
+									// deepflow_change start
 									completionTime: performance.now() - apiRequestStartTime,
 									inferenceProvider,
-									// kilocode_change end
+									// deepflow_change end
 								})
 							}
 						}
@@ -2214,7 +2214,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 									bgCacheWriteTokens += chunk.cacheWriteTokens ?? 0
 									bgCacheReadTokens += chunk.cacheReadTokens ?? 0
 									bgTotalCost = chunk.totalCost
-									inferenceProvider = chunk.inferenceProvider // kilocode_change
+									inferenceProvider = chunk.inferenceProvider // deepflow_change
 								}
 							}
 
@@ -2240,10 +2240,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 								console.warn(
 									`[Background Usage Collection] Suspicious: request ${apiReqIndex} is complete, but no usage info was found. Model: ${modelId}`,
 								)
-								// kilocode_change start
+								// deepflow_change start
 								usageMissing = true
 								await refreshApiReqMsg(apiReqIndex)
-								// kilocode_change end
+								// deepflow_change end
 							}
 						} catch (error) {
 							console.error("Error draining stream for usage data:", error)
@@ -2264,11 +2264,11 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 									},
 									lastApiReqIndex,
 								)
-								// kilocode_change start
+								// deepflow_change start
 							} else {
 								usageMissing = true
 								await refreshApiReqMsg(apiReqIndex)
-								// kilocode_change end
+								// deepflow_change end
 							}
 						}
 					}
@@ -2312,7 +2312,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				// Need to call here in case the stream was aborted.
 				if (this.abort || this.abandoned) {
 					throw new Error(
-						`[KiloCode#recursivelyMakeClineRequests] task ${this.taskId}.${this.instanceId} aborted`,
+						`[DeepFlow#recursivelyMakeClineRequests] task ${this.taskId}.${this.instanceId} aborted`,
 					)
 				}
 
@@ -2438,12 +2438,12 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					// an error.
 					await this.say(
 						"error",
-						t("kilocode:task.noAssistantMessages"), // kilocode_change
+						t("deepflow:task.noAssistantMessages"), // deepflow_change
 					)
 
-					// kilocode_change start
+					// deepflow_change start
 					TelemetryService.instance.captureEvent(TelemetryEventName.NO_ASSISTANT_MESSAGES)
-					// kilocode_change end
+					// deepflow_change end
 
 					await this.addToApiConversationHistory({
 						role: "assistant",
@@ -2468,7 +2468,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		return false
 	}
 
-	// kilocode_change start
+	// deepflow_change start
 	async loadContext(
 		userContent: UserContent,
 		includeFileDetails: boolean = false,
@@ -2544,9 +2544,9 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// Return all results
 		return [processedUserContent, environmentDetails, clinerulesError]
 	}
-	// kilocode_change end
+	// deepflow_change end
 
-	/*private kilocode_change*/ async getSystemPrompt(): Promise<string> {
+	/*private deepflow_change*/ async getSystemPrompt(): Promise<string> {
 		const { mcpEnabled } = (await this.providerRef.deref()?.getState()) ?? {}
 		let mcpHub: McpHub | undefined
 		if (mcpEnabled ?? true) {
@@ -2598,7 +2598,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			return SYSTEM_PROMPT(
 				provider.context,
 				this.cwd,
-				// kilocode_change: supports images => supports browser
+				// deepflow_change: supports images => supports browser
 				(this.api.getModel().info.supportsImages ?? false) && (browserToolEnabled ?? true),
 				mcpHub,
 				this.diffStrategy,
@@ -2616,14 +2616,14 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				{
 					maxConcurrentFileReads: maxConcurrentFileReads ?? 5,
 					todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
-					useAgentRules: vscode.workspace.getConfiguration("kilo-code").get<boolean>("useAgentRules") ?? true,
+					useAgentRules: vscode.workspace.getConfiguration("deep-flow").get<boolean>("useAgentRules") ?? true,
 					newTaskRequireTodos: vscode.workspace
-						.getConfiguration("kilo-code")
+						.getConfiguration("deep-flow")
 						.get<boolean>("newTaskRequireTodos", false),
 				},
 				undefined, // todoList
 				this.api.getModel().id,
-				await provider.getState(), // kilocode_change
+				await provider.getState(), // deepflow_change
 			)
 		})()
 	}
@@ -2738,19 +2738,19 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// Use the shared timestamp so that subtasks respect the same rate-limit
 		// window as their parent tasks.
 		if (Task.lastGlobalApiRequestTime) {
-			const now = performance.now() // kilocode_change
+			const now = performance.now() // deepflow_change
 			const timeSinceLastRequest = now - Task.lastGlobalApiRequestTime
 			const rateLimit = apiConfiguration?.rateLimitSeconds || 0
 			rateLimitDelay = Math.ceil(Math.max(0, rateLimit * 1000 - timeSinceLastRequest) / 1000)
 
-			// kilocode_change start
+			// deepflow_change start
 			if (rateLimitDelay > rateLimit) {
 				console.warn(
 					`rateLimitDelay ${rateLimitDelay}s is larger than the configured rateLimit ${rateLimit}s; this makes no sense`,
 				)
 				rateLimitDelay = rateLimit
 			}
-			// kilocode_change end
+			// deepflow_change end
 		}
 
 		// Only show rate limiting message if we're not retrying. If retrying, we'll include the delay there.
@@ -2765,7 +2765,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 
 		// Update last request time before making the request so that subsequent
 		// requests — even from new subtasks — will honour the provider's rate-limit.
-		Task.lastGlobalApiRequestTime = performance.now() // kilocode_change
+		Task.lastGlobalApiRequestTime = performance.now() // deepflow_change
 
 		const systemPrompt = await this.getSystemPrompt()
 		this.lastUsedInstructions = systemPrompt
@@ -2894,22 +2894,22 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			this.isWaitingForFirstChunk = false
 		} catch (error) {
 			this.isWaitingForFirstChunk = false
-			// kilocode_change start
-			if (apiConfiguration?.apiProvider === "kilocode" && isAnyRecognizedKiloCodeError(error)) {
+			// deepflow_change start
+			if (apiConfiguration?.apiProvider === "deepflow" && isAnyRecognizedDeepFlowError(error)) {
 				const { response } = await (isPaymentRequiredError(error)
 					? this.ask(
 							"payment_required_prompt",
 							JSON.stringify({
-								title: error.error?.title ?? t("kilocode:lowCreditWarning.title"),
-								message: error.error?.message ?? t("kilocode:lowCreditWarning.message"),
+								title: error.error?.title ?? t("deepflow:lowCreditWarning.title"),
+								message: error.error?.message ?? t("deepflow:lowCreditWarning.message"),
 								balance: error.error?.balance ?? "0.00",
-								buyCreditsUrl: error.error?.buyCreditsUrl ?? "https://kilocode.ai/profile",
+								buyCreditsUrl: error.error?.buyCreditsUrl ?? "https://deepflow.ai/profile",
 							}),
 						)
 					: this.ask(
 							"invalid_model",
 							JSON.stringify({
-								modelId: apiConfiguration.kilocodeModel,
+								modelId: apiConfiguration.deepflowModel,
 								error: {
 									status: error.status,
 									message: error.message,
@@ -2926,7 +2926,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				}
 				return
 			}
-			// kilocode_change end
+			// deepflow_change end
 			// note that this api_req_failed ask is unique in that we only present this option if the api hasn't streamed any content yet (ie it fails on the first chunk due), as it would allow them to hit a retry button. However if the api failed mid-stream, it could be in any arbitrary state where some tools may have executed, so that error is handled differently and requires cancelling the task entirely.
 			if (autoApprovalEnabled && alwaysApproveResubmit) {
 				let errorMsg
@@ -3057,7 +3057,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		if (error) {
 			this.emit(RooCodeEventName.TaskToolFailed, this.taskId, toolName, error)
 		}
-		TelemetryService.instance.captureEvent(TelemetryEventName.TOOL_ERROR, { toolName, error }) // kilocode_change
+		TelemetryService.instance.captureEvent(TelemetryEventName.TOOL_ERROR, { toolName, error }) // deepflow_change
 	}
 
 	/**

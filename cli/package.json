@@ -1,11 +1,11 @@
 {
-	"name": "@kilocode/cli",
+	"name": "@deepflow/cli",
 	"version": "0.0.3-alpha.2",
-	"description": "Terminal User Interface for Kilo Code",
+	"description": "Terminal User Interface for DeepFlow",
 	"type": "module",
 	"main": "dist/index.js",
 	"bin": {
-		"kilocode": "dist/index.js",
+		"deepflow": "dist/index.js",
 		"kilo": "dist/index.js"
 	},
 	"scripts": {
@@ -18,10 +18,10 @@
 		"test:watch": "vitest",
 		"check-types": "tsc --noEmit",
 		"format": "prettier --write src",
-		"logs": "clear && tail -f ~/.kilocode/cli/logs/cli.txt",
-		"logs:clear": "rimraf ~/.kilocode/cli/logs/* && touch ~/.kilocode/cli/logs/cli.txt",
-		"clean:kilocode": "npx del-cli ./dist/kilocode --force && npx mkdirp ./dist/kilocode",
-		"copy:kilocode": "npx cpy '../bin-unpacked/extension/**' './dist/kilocode' --parents",
+		"logs": "clear && tail -f ~/.deepflow/cli/logs/cli.txt",
+		"logs:clear": "rimraf ~/.deepflow/cli/logs/* && touch ~/.deepflow/cli/logs/cli.txt",
+		"clean:deepflow": "npx del-cli ./dist/deepflow --force && npx mkdirp ./dist/deepflow",
+		"copy:deepflow": "npx cpy '../bin-unpacked/extension/**' './dist/deepflow' --parents",
 		"lint": "eslint .",
 		"changeset:version": "jq --arg version \"$(jq -r '.version' package.json)\" '.version = $version' package.dist.json > tmp.json && mv tmp.json package.dist.json && prettier --write package.dist.json"
 	},
@@ -156,7 +156,7 @@
 		"terminal",
 		"ai",
 		"assistant",
-		"kilo-code",
+		"deep-flow",
 		"ink",
 		"react"
 	]

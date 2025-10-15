@@ -91,7 +91,7 @@ export type ProviderName =
 	| "groq"
 	| "chutes"
 	| "litellm"
-	| "kilocode"
+	| "deepflow"
 	| "gemini-cli"
 	| "virtual-quota-fallback"
 	| "huggingface"
@@ -279,11 +279,11 @@ export interface ProviderSettings {
 	// SambaNova
 	sambaNovaApiKey?: string
 
-	// Kilocode
-	kilocodeToken?: string
-	kilocodeOrganizationId?: string
-	kilocodeModel?: string
-	kilocodeTesterWarningsDisabledUntil?: number
+	// Deepflow
+	deepflowToken?: string
+	deepflowOrganizationId?: string
+	deepflowModel?: string
+	deepflowTesterWarningsDisabledUntil?: number
 
 	// Virtual Quota Fallback
 	profiles?: Array<{

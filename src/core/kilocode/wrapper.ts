@@ -1,7 +1,7 @@
 import * as vscode from "vscode"
-import { JETBRAIN_PRODUCTS, KiloCodeWrapperProperties } from "../../shared/kilocode/wrapper"
+import { JETBRAIN_PRODUCTS, DeepFlowWrapperProperties } from "../../shared/deepflow/wrapper"
 
-export const getKiloCodeWrapperProperties = (): KiloCodeWrapperProperties => {
+export const getDeepFlowWrapperProperties = (): DeepFlowWrapperProperties => {
 	const appName = vscode.env.appName
 	const kiloCodeWrapped = appName.includes("wrapper")
 	let kiloCodeWrapper = null

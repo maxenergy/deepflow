@@ -26,7 +26,7 @@ async function ensureRouterModels(context: any): Promise<boolean> {
 	// Check if provider needs router models
 	const routerName = currentProvider.provider
 	const needsRouterModels = [
-		"kilocode",
+		"deepflow",
 		"openrouter",
 		"ollama",
 		"lmstudio",
@@ -75,7 +75,7 @@ async function ensureRouterModels(context: any): Promise<boolean> {
  * Show current model information
  */
 async function showCurrentModel(context: any): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage } = context
+	const { currentProvider, routerModels, deepflowDefaultModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -93,13 +93,13 @@ async function showCurrentModel(context: any): Promise<void> {
 	const currentModelId = getCurrentModelId({
 		providerConfig: currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	const modelInfo = models[currentModelId]
@@ -150,7 +150,7 @@ async function showCurrentModel(context: any): Promise<void> {
  * Show detailed model information
  */
 async function showModelInfo(context: any, modelId: string): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage } = context
+	const { currentProvider, routerModels, deepflowDefaultModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -171,7 +171,7 @@ async function showModelInfo(context: any, modelId: string): Promise<void> {
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	const model = models[modelId]
@@ -249,7 +249,7 @@ async function showModelInfo(context: any, modelId: string): Promise<void> {
  * Select a different model
  */
 async function selectModel(context: any, modelId: string): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, updateProviderModel, addMessage } = context
+	const { currentProvider, routerModels, deepflowDefaultModel, updateProviderModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -270,7 +270,7 @@ async function selectModel(context: any, modelId: string): Promise<void> {
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	const model = models[modelId]
@@ -317,7 +317,7 @@ async function selectModel(context: any, modelId: string): Promise<void> {
  * List all available models
  */
 async function listModels(context: any, filter?: string): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage } = context
+	const { currentProvider, routerModels, deepflowDefaultModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -338,13 +338,13 @@ async function listModels(context: any, filter?: string): Promise<void> {
 	const currentModelId = getCurrentModelId({
 		providerConfig: currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	let modelIds = filter ? fuzzyFilterModels(models, filter) : Object.keys(models)
@@ -423,7 +423,7 @@ async function modelAutocompleteProvider(context: ArgumentProviderContext) {
 		return []
 	}
 
-	const { currentProvider, routerModels, kilocodeDefaultModel } = context.commandContext
+	const { currentProvider, routerModels, deepflowDefaultModel } = context.commandContext
 
 	if (!currentProvider || !routerModels) {
 		return []
@@ -432,7 +432,7 @@ async function modelAutocompleteProvider(context: ArgumentProviderContext) {
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels: routerModels,
-		kilocodeDefaultModel: kilocodeDefaultModel || "",
+		deepflowDefaultModel: deepflowDefaultModel || "",
 	})
 
 	const sortedModelIds = sortModelsByPreference(models)

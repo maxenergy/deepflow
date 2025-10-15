@@ -1,4 +1,4 @@
-// kilocode_change: Fast Apply - global settings version
+// deepflow_change: Fast Apply - global settings version
 import { VSCodeDropdown, VSCodeOption, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { SetCachedStateField } from "./types"

@@ -7,22 +7,22 @@ import {
 	claudeCodeModels,
 	deepSeekModels,
 	moonshotModels,
-	// kilocode_change start
+	// deepflow_change start
 	// geminiModels,
 	geminiCliModels,
-	// kilocode_change end
+	// deepflow_change end
 	mistralModels,
 	openAiNativeModels,
 	qwenCodeModels,
 	vertexModels,
 	xaiModels,
 	groqModels,
-	// chutesModels, // kilocode_change
+	// chutesModels, // deepflow_change
 	sambaNovaModels,
 	doubaoModels,
 	internationalZAiModels,
 	fireworksModels,
-	syntheticModels, // kilocode_change
+	syntheticModels, // deepflow_change
 	rooModels,
 	featherlessModels,
 } from "@roo-code/types"
@@ -35,21 +35,21 @@ export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, Mod
 	deepseek: deepSeekModels,
 	doubao: doubaoModels,
 	moonshot: moonshotModels,
-	// kilocode_change start
+	// deepflow_change start
 	// gemini: geminiModels,
 	"gemini-cli": geminiCliModels,
-	// kilocode_change end
+	// deepflow_change end
 	mistral: mistralModels,
 	"openai-native": openAiNativeModels,
 	"qwen-code": qwenCodeModels,
 	vertex: vertexModels,
 	xai: xaiModels,
 	groq: groqModels,
-	// chutes: chutesModels, // kilocode_change
+	// chutes: chutesModels, // deepflow_change
 	sambanova: sambaNovaModels,
 	zai: internationalZAiModels,
 	fireworks: fireworksModels,
-	synthetic: syntheticModels, // kilocode_change
+	synthetic: syntheticModels, // deepflow_change
 	roo: rooModels,
 	featherless: featherlessModels,
 }
@@ -62,10 +62,10 @@ export const PROVIDERS = [
 	{ value: "cerebras", label: "Cerebras" },
 	{ value: "gemini", label: "Google Gemini" },
 	{ value: "doubao", label: "Doubao" },
-	// kilocode_change start
+	// deepflow_change start
 	{ value: "gemini-cli", label: "Gemini CLI" },
 	{ value: "virtual-quota-fallback", label: "Virtual Quota Fallback" },
-	// kilocode_change end
+	// deepflow_change end
 	{ value: "deepseek", label: "DeepSeek" },
 	{ value: "moonshot", label: "Moonshot" },
 	{ value: "openai-native", label: "OpenAI" },
@@ -78,7 +78,7 @@ export const PROVIDERS = [
 	{ value: "mistral", label: "Mistral" },
 	{ value: "lmstudio", label: "LM Studio" },
 	{ value: "ollama", label: "Ollama" },
-	{ value: "ovhcloud", label: "OVHcloud AI Endpoints" }, // kilocode_change
+	{ value: "ovhcloud", label: "OVHcloud AI Endpoints" }, // deepflow_change
 	{ value: "unbound", label: "Unbound" },
 	{ value: "requesty", label: "Requesty" },
 	{ value: "human-relay", label: "Human Relay" },
@@ -90,13 +90,13 @@ export const PROVIDERS = [
 	{ value: "sambanova", label: "SambaNova" },
 	{ value: "zai", label: "Z AI" },
 	{ value: "fireworks", label: "Fireworks AI" },
-	{ value: "synthetic", label: "Synthetic" }, // kilocode_change
+	{ value: "synthetic", label: "Synthetic" }, // deepflow_change
 	{ value: "featherless", label: "Featherless AI" },
 	{ value: "io-intelligence", label: "IO Intelligence" },
-	// kilocode_change start
+	// deepflow_change start
 	// { value: "roo", label: "Roo Code Cloud" },
-	// kilocode_change end
+	// deepflow_change end
 	{ value: "vercel-ai-gateway", label: "Vercel AI Gateway" },
 ].sort((a, b) => a.label.localeCompare(b.label))
 
-PROVIDERS.unshift({ value: "kilocode", label: "Kilo Code" }) // kilocode_change
+PROVIDERS.unshift({ value: "deepflow", label: "Kilo Code" }) // deepflow_change

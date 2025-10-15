@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.actors
+package ai.deepflow.jetbrains.actors
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
-import ai.kilocode.jetbrains.editor.EditorAndDocManager
-import ai.kilocode.jetbrains.editor.Range
-import ai.kilocode.jetbrains.editor.createURI
+import ai.deepflow.jetbrains.editor.EditorAndDocManager
+import ai.deepflow.jetbrains.editor.Range
+import ai.deepflow.jetbrains.editor.createURI
 import kotlinx.coroutines.delay
 import java.io.File
 

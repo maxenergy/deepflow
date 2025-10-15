@@ -14,7 +14,7 @@ import { telemetrySettingsSchema } from "./telemetry.js"
 import { modeConfigSchema } from "./mode.js"
 import { customModePromptsSchema, customSupportPromptsSchema } from "./mode.js"
 import { languagesSchema } from "./vscode.js"
-import { fastApplyModelSchema, ghostServiceSettingsSchema } from "./kilocode.js" // kilocode_change
+import { fastApplyModelSchema, ghostServiceSettingsSchema } from "./deepflow.js" // deepflow_change
 
 /**
  * Default delay in milliseconds after writes to allow diagnostics to detect potential problems.
@@ -79,7 +79,7 @@ export const globalSettingsSchema = z.object({
 	autoCondenseContext: z.boolean().optional(),
 	autoCondenseContextPercent: z.number().optional(),
 	maxConcurrentFileReads: z.number().optional(),
-	allowVeryLargeReads: z.boolean().optional(), // kilocode_change
+	allowVeryLargeReads: z.boolean().optional(), // deepflow_change
 
 	/**
 	 * Whether to include diagnostic messages (errors, warnings) in tool outputs
@@ -94,14 +94,14 @@ export const globalSettingsSchema = z.object({
 
 	browserToolEnabled: z.boolean().optional(),
 	browserViewportSize: z.string().optional(),
-	showAutoApproveMenu: z.boolean().optional(), // kilocode_change
-	showTaskTimeline: z.boolean().optional(), // kilocode_change
-	showTimestamps: z.boolean().optional(), // kilocode_change
-	hideCostBelowThreshold: z.number().min(0).optional(), // kilocode_change
-	localWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
-	globalWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
-	localRulesToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
-	globalRulesToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
+	showAutoApproveMenu: z.boolean().optional(), // deepflow_change
+	showTaskTimeline: z.boolean().optional(), // deepflow_change
+	showTimestamps: z.boolean().optional(), // deepflow_change
+	hideCostBelowThreshold: z.number().min(0).optional(), // deepflow_change
+	localWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // deepflow_change
+	globalWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // deepflow_change
+	localRulesToggles: z.record(z.string(), z.boolean()).optional(), // deepflow_change
+	globalRulesToggles: z.record(z.string(), z.boolean()).optional(), // deepflow_change
 	screenshotQuality: z.number().optional(),
 	remoteBrowserEnabled: z.boolean().optional(),
 	remoteBrowserHost: z.string().optional(),
@@ -113,7 +113,7 @@ export const globalSettingsSchema = z.object({
 	ttsSpeed: z.number().optional(),
 	soundEnabled: z.boolean().optional(),
 	soundVolume: z.number().optional(),
-	systemNotificationsEnabled: z.boolean().optional(), // kilocode_change
+	systemNotificationsEnabled: z.boolean().optional(), // deepflow_change
 
 	maxOpenTabsContext: z.number().optional(),
 	maxWorkspaceFiles: z.number().optional(),
@@ -141,10 +141,10 @@ export const globalSettingsSchema = z.object({
 	fuzzyMatchThreshold: z.number().optional(),
 	experiments: experimentsSchema.optional(),
 
-	// kilocode_change start: Morph fast apply
+	// deepflow_change start: Morph fast apply
 	morphApiKey: z.string().optional(),
 	fastApplyModel: fastApplyModelSchema.optional(),
-	// kilocode_change end
+	// deepflow_change end
 
 	codebaseIndexModels: codebaseIndexModelsSchema.optional(),
 	codebaseIndexConfig: codebaseIndexConfigSchema.optional(),
@@ -155,7 +155,7 @@ export const globalSettingsSchema = z.object({
 
 	mcpEnabled: z.boolean().optional(),
 	enableMcpServerCreation: z.boolean().optional(),
-	mcpMarketplaceCatalog: z.any().optional(), // kilocode_change: MCP marketplace catalog
+	mcpMarketplaceCatalog: z.any().optional(), // deepflow_change: MCP marketplace catalog
 
 	mode: z.string().optional(),
 	modeApiConfigs: z.record(z.string(), z.string()).optional(),
@@ -163,11 +163,11 @@ export const globalSettingsSchema = z.object({
 	customModePrompts: customModePromptsSchema.optional(),
 	customSupportPrompts: customSupportPromptsSchema.optional(),
 	enhancementApiConfigId: z.string().optional(),
-	dismissedNotificationIds: z.string().array().optional(), // kilocode_change
-	commitMessageApiConfigId: z.string().optional(), // kilocode_change
-	terminalCommandApiConfigId: z.string().optional(), // kilocode_change
-	ghostServiceSettings: ghostServiceSettingsSchema, // kilocode_change
-	hasPerformedOrganizationAutoSwitch: z.boolean().optional(), // kilocode_change
+	dismissedNotificationIds: z.string().array().optional(), // deepflow_change
+	commitMessageApiConfigId: z.string().optional(), // deepflow_change
+	terminalCommandApiConfigId: z.string().optional(), // deepflow_change
+	ghostServiceSettings: ghostServiceSettingsSchema, // deepflow_change
+	hasPerformedOrganizationAutoSwitch: z.boolean().optional(), // deepflow_change
 	includeTaskHistoryInEnhance: z.boolean().optional(),
 	historyPreviewCollapsed: z.boolean().optional(),
 	reasoningBlockCollapsed: z.boolean().optional(),
@@ -218,10 +218,10 @@ export const SECRET_STATE_KEYS = [
 	"deepInfraApiKey",
 	"codeIndexOpenAiKey",
 	"codeIndexQdrantApiKey",
-	// kilocode_change start
-	"kilocodeToken",
+	// deepflow_change start
+	"deepflowToken",
 	"syntheticApiKey",
-	// kilocode_change end
+	// deepflow_change end
 	"codebaseIndexOpenAiCompatibleApiKey",
 	"codebaseIndexGeminiApiKey",
 	"codebaseIndexMistralApiKey",
@@ -233,7 +233,7 @@ export const SECRET_STATE_KEYS = [
 	"featherlessApiKey",
 	"ioIntelligenceApiKey",
 	"vercelAiGatewayApiKey",
-	"ovhCloudAiEndpointsApiKey", // kilocode_change
+	"ovhCloudAiEndpointsApiKey", // deepflow_change
 ] as const
 
 // Global secrets that are part of GlobalSettings (not ProviderSettings)
@@ -311,9 +311,9 @@ export const EVALS_SETTINGS: RooCodeSettings = {
 	ttsSpeed: 1,
 	soundEnabled: false,
 	soundVolume: 0.5,
-	dismissedNotificationIds: [], // kilocode_change
-	systemNotificationsEnabled: true, // kilocode_change
-	ghostServiceSettings: {}, // kilocode_change
+	dismissedNotificationIds: [], // deepflow_change
+	systemNotificationsEnabled: true, // deepflow_change
+	ghostServiceSettings: {}, // deepflow_change
 
 	terminalOutputLineLimit: 500,
 	terminalOutputCharacterLimit: DEFAULT_TERMINAL_OUTPUT_CHARACTER_LIMIT,

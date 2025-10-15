@@ -4,7 +4,7 @@ import { TelemetryEventName } from "@roo-code/types"
 import { useTranslation, Trans } from "react-i18next"
 
 export const IdeaSuggestionsBox = () => {
-	const { t } = useTranslation("kilocode")
+	const { t } = useTranslation("deepflow")
 	const ideas = Object.values(t("ideaSuggestionsBox.ideas", { returnObjects: true }))
 
 	const handleClick = () => {
@@ -26,7 +26,7 @@ export const IdeaSuggestionsBox = () => {
 			<p className="text-sm text-vscode-descriptionForeground font-bold">{t("ideaSuggestionsBox.newHere")}</p>
 			<p className="text-sm text-vscode-descriptionForeground">
 				<Trans
-					i18nKey="kilocode:ideaSuggestionsBox.suggestionText"
+					i18nKey="deepflow:ideaSuggestionsBox.suggestionText"
 					components={{
 						suggestionButton: (
 							<button

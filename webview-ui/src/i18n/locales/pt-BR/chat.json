@@ -1,5 +1,5 @@
 {
-	"greeting": "O que o Kilo Code pode fazer por você?",
+	"greeting": "O que o DeepFlow pode fazer por você?",
 	"task": {
 		"title": "Tarefa",
 		"expand": "Expandir tarefa",
@@ -21,7 +21,7 @@
 		"sharePublicly": "Compartilhar publicamente",
 		"sharePubliclyDescription": "Qualquer pessoa com o link pode acessar",
 		"connectToCloud": "Conectar ao Cloud",
-		"connectToCloudDescription": "Entre no Kilo Code Cloud para compartilhar tarefas",
+		"connectToCloudDescription": "Entre no DeepFlow Cloud para compartilhar tarefas",
 		"sharingDisabledByOrganization": "Compartilhamento desabilitado pela organização",
 		"shareSuccessOrganization": "Link da organização copiado para a área de transferência",
 		"shareSuccessPublic": "Link público copiado para a área de transferência",
@@ -92,7 +92,7 @@
 	},
 	"scrollToBottom": "Rolar para o final do chat",
 	"about": "Gere, refatore e depure código com assistência de IA. Confira nossa <DocsLink>documentação</DocsLink> para saber mais.",
-	"onboarding": "<strong>Sua lista de tarefas neste espaço de trabalho está vazia.</strong> Comece digitando uma tarefa abaixo. Não sabe como começar? Leia mais sobre o que o Kilo Code pode fazer por você nos <DocsLink>documentos</DocsLink>.",
+	"onboarding": "<strong>Sua lista de tarefas neste espaço de trabalho está vazia.</strong> Comece digitando uma tarefa abaixo. Não sabe como começar? Leia mais sobre o que o DeepFlow pode fazer por você nos <DocsLink>documentos</DocsLink>.",
 	"rooTips": {
 		"boomerangTasks": {
 			"title": "Orquestração de Tarefas",
@@ -143,7 +143,7 @@
 	"diffError": {
 		"title": "Edição mal-sucedida"
 	},
-	"troubleMessage": "Kilo Code está tendo problemas...",
+	"troubleMessage": "DeepFlow está tendo problemas...",
 	"apiRequest": {
 		"title": "Requisição API",
 		"failed": "Requisição API falhou",
@@ -168,46 +168,46 @@
 		"current": "Atual"
 	},
 	"instructions": {
-		"wantsToFetch": "Kilo Code quer buscar instruções detalhadas para ajudar com a tarefa atual"
+		"wantsToFetch": "DeepFlow quer buscar instruções detalhadas para ajudar com a tarefa atual"
 	},
 	"fileOperations": {
-		"wantsToRead": "Kilo Code quer ler este arquivo",
-		"wantsToReadOutsideWorkspace": "Kilo Code quer ler este arquivo fora do espaço de trabalho",
-		"didRead": "Kilo Code leu este arquivo",
-		"wantsToEdit": "Kilo Code quer editar este arquivo",
-		"wantsToEditOutsideWorkspace": "Kilo Code quer editar este arquivo fora do espaço de trabalho",
-		"wantsToEditProtected": "Kilo Code quer editar um arquivo de configuração protegido",
-		"wantsToCreate": "Kilo Code quer criar um novo arquivo",
-		"wantsToSearchReplace": "Kilo Code quer realizar busca e substituição neste arquivo",
-		"didSearchReplace": "Kilo Code realizou busca e substituição neste arquivo",
-		"wantsToInsert": "Kilo Code quer inserir conteúdo neste arquivo",
-		"wantsToInsertWithLineNumber": "Kilo Code quer inserir conteúdo neste arquivo na linha {{lineNumber}}",
-		"wantsToInsertAtEnd": "Kilo Code quer adicionar conteúdo ao final deste arquivo",
-		"wantsToReadAndXMore": "Kilo Code quer ler este arquivo e mais {{count}}",
-		"wantsToReadMultiple": "Kilo Code deseja ler múltiplos arquivos",
-		"wantsToApplyBatchChanges": "Kilo Code quer aplicar alterações a múltiplos arquivos",
-		"wantsToGenerateImage": "Kilo Code quer gerar uma imagem",
-		"wantsToGenerateImageOutsideWorkspace": "Kilo Code quer gerar uma imagem fora do espaço de trabalho",
-		"wantsToGenerateImageProtected": "Kilo Code quer gerar uma imagem em um local protegido",
-		"didGenerateImage": "Kilo Code gerou uma imagem"
+		"wantsToRead": "DeepFlow quer ler este arquivo",
+		"wantsToReadOutsideWorkspace": "DeepFlow quer ler este arquivo fora do espaço de trabalho",
+		"didRead": "DeepFlow leu este arquivo",
+		"wantsToEdit": "DeepFlow quer editar este arquivo",
+		"wantsToEditOutsideWorkspace": "DeepFlow quer editar este arquivo fora do espaço de trabalho",
+		"wantsToEditProtected": "DeepFlow quer editar um arquivo de configuração protegido",
+		"wantsToCreate": "DeepFlow quer criar um novo arquivo",
+		"wantsToSearchReplace": "DeepFlow quer realizar busca e substituição neste arquivo",
+		"didSearchReplace": "DeepFlow realizou busca e substituição neste arquivo",
+		"wantsToInsert": "DeepFlow quer inserir conteúdo neste arquivo",
+		"wantsToInsertWithLineNumber": "DeepFlow quer inserir conteúdo neste arquivo na linha {{lineNumber}}",
+		"wantsToInsertAtEnd": "DeepFlow quer adicionar conteúdo ao final deste arquivo",
+		"wantsToReadAndXMore": "DeepFlow quer ler este arquivo e mais {{count}}",
+		"wantsToReadMultiple": "DeepFlow deseja ler múltiplos arquivos",
+		"wantsToApplyBatchChanges": "DeepFlow quer aplicar alterações a múltiplos arquivos",
+		"wantsToGenerateImage": "DeepFlow quer gerar uma imagem",
+		"wantsToGenerateImageOutsideWorkspace": "DeepFlow quer gerar uma imagem fora do espaço de trabalho",
+		"wantsToGenerateImageProtected": "DeepFlow quer gerar uma imagem em um local protegido",
+		"didGenerateImage": "DeepFlow gerou uma imagem"
 	},
 	"directoryOperations": {
-		"wantsToViewTopLevel": "Kilo Code quer visualizar os arquivos de nível superior neste diretório",
-		"didViewTopLevel": "Kilo Code visualizou os arquivos de nível superior neste diretório",
-		"wantsToViewRecursive": "Kilo Code quer visualizar recursivamente todos os arquivos neste diretório",
-		"didViewRecursive": "Kilo Code visualizou recursivamente todos os arquivos neste diretório",
-		"wantsToViewDefinitions": "Kilo Code quer visualizar nomes de definição de código-fonte usados neste diretório",
-		"didViewDefinitions": "Kilo Code visualizou nomes de definição de código-fonte usados neste diretório",
-		"wantsToSearch": "Kilo Code quer pesquisar neste diretório por <code>{{regex}}</code>",
-		"didSearch": "Kilo Code pesquisou neste diretório por <code>{{regex}}</code>",
-		"wantsToSearchOutsideWorkspace": "Kilo Code quer pesquisar neste diretório (fora do espaço de trabalho) por <code>{{regex}}</code>",
-		"didSearchOutsideWorkspace": "Kilo Code pesquisou neste diretório (fora do espaço de trabalho) por <code>{{regex}}</code>",
-		"wantsToViewTopLevelOutsideWorkspace": "Kilo Code quer visualizar os arquivos de nível superior neste diretório (fora do espaço de trabalho)",
-		"didViewTopLevelOutsideWorkspace": "Kilo Code visualizou os arquivos de nível superior neste diretório (fora do espaço de trabalho)",
-		"wantsToViewRecursiveOutsideWorkspace": "Kilo Code quer visualizar recursivamente todos os arquivos neste diretório (fora do espaço de trabalho)",
-		"didViewRecursiveOutsideWorkspace": "Kilo Code visualizou recursivamente todos os arquivos neste diretório (fora do espaço de trabalho)",
-		"wantsToViewDefinitionsOutsideWorkspace": "Kilo Code quer visualizar nomes de definição de código-fonte usados neste diretório (fora do espaço de trabalho)",
-		"didViewDefinitionsOutsideWorkspace": "Kilo Code visualizou nomes de definição de código-fonte usados neste diretório (fora do espaço de trabalho)"
+		"wantsToViewTopLevel": "DeepFlow quer visualizar os arquivos de nível superior neste diretório",
+		"didViewTopLevel": "DeepFlow visualizou os arquivos de nível superior neste diretório",
+		"wantsToViewRecursive": "DeepFlow quer visualizar recursivamente todos os arquivos neste diretório",
+		"didViewRecursive": "DeepFlow visualizou recursivamente todos os arquivos neste diretório",
+		"wantsToViewDefinitions": "DeepFlow quer visualizar nomes de definição de código-fonte usados neste diretório",
+		"didViewDefinitions": "DeepFlow visualizou nomes de definição de código-fonte usados neste diretório",
+		"wantsToSearch": "DeepFlow quer pesquisar neste diretório por <code>{{regex}}</code>",
+		"didSearch": "DeepFlow pesquisou neste diretório por <code>{{regex}}</code>",
+		"wantsToSearchOutsideWorkspace": "DeepFlow quer pesquisar neste diretório (fora do espaço de trabalho) por <code>{{regex}}</code>",
+		"didSearchOutsideWorkspace": "DeepFlow pesquisou neste diretório (fora do espaço de trabalho) por <code>{{regex}}</code>",
+		"wantsToViewTopLevelOutsideWorkspace": "DeepFlow quer visualizar os arquivos de nível superior neste diretório (fora do espaço de trabalho)",
+		"didViewTopLevelOutsideWorkspace": "DeepFlow visualizou os arquivos de nível superior neste diretório (fora do espaço de trabalho)",
+		"wantsToViewRecursiveOutsideWorkspace": "DeepFlow quer visualizar recursivamente todos os arquivos neste diretório (fora do espaço de trabalho)",
+		"didViewRecursiveOutsideWorkspace": "DeepFlow visualizou recursivamente todos os arquivos neste diretório (fora do espaço de trabalho)",
+		"wantsToViewDefinitionsOutsideWorkspace": "DeepFlow quer visualizar nomes de definição de código-fonte usados neste diretório (fora do espaço de trabalho)",
+		"didViewDefinitionsOutsideWorkspace": "DeepFlow visualizou nomes de definição de código-fonte usados neste diretório (fora do espaço de trabalho)"
 	},
 	"commandOutput": "Saída do comando",
 	"commandExecution": {
@@ -235,18 +235,18 @@
 		"youSaid": "Você disse"
 	},
 	"mcp": {
-		"wantsToUseTool": "Kilo Code quer usar uma ferramenta no servidor MCP {{serverName}}",
-		"wantsToAccessResource": "Kilo Code quer acessar um recurso no servidor MCP {{serverName}}"
+		"wantsToUseTool": "DeepFlow quer usar uma ferramenta no servidor MCP {{serverName}}",
+		"wantsToAccessResource": "DeepFlow quer acessar um recurso no servidor MCP {{serverName}}"
 	},
 	"modes": {
-		"wantsToSwitch": "Kilo Code quer mudar para o modo <code>{{mode}}</code>",
-		"wantsToSwitchWithReason": "Kilo Code quer mudar para o modo <code>{{mode}}</code> porque: {{reason}}",
-		"didSwitch": "Kilo Code mudou para o modo <code>{{mode}}</code>",
-		"didSwitchWithReason": "Kilo Code mudou para o modo <code>{{mode}}</code> porque: {{reason}}"
+		"wantsToSwitch": "DeepFlow quer mudar para o modo <code>{{mode}}</code>",
+		"wantsToSwitchWithReason": "DeepFlow quer mudar para o modo <code>{{mode}}</code> porque: {{reason}}",
+		"didSwitch": "DeepFlow mudou para o modo <code>{{mode}}</code>",
+		"didSwitchWithReason": "DeepFlow mudou para o modo <code>{{mode}}</code> porque: {{reason}}"
 	},
 	"subtasks": {
-		"wantsToCreate": "Kilo Code quer criar uma nova subtarefa no modo <code>{{mode}}</code>",
-		"wantsToFinish": "Kilo Code quer finalizar esta subtarefa",
+		"wantsToCreate": "DeepFlow quer criar uma nova subtarefa no modo <code>{{mode}}</code>",
+		"wantsToFinish": "DeepFlow quer finalizar esta subtarefa",
 		"newTaskContent": "Instruções da subtarefa",
 		"completionContent": "Subtarefa concluída",
 		"resultContent": "Resultados da subtarefa",
@@ -254,7 +254,7 @@
 		"completionInstructions": "Subtarefa concluída! Você pode revisar os resultados e sugerir correções ou próximos passos. Se tudo parecer bom, confirme para retornar o resultado à tarefa principal."
 	},
 	"questions": {
-		"hasQuestion": "Kilo Code tem uma pergunta"
+		"hasQuestion": "DeepFlow tem uma pergunta"
 	},
 	"taskCompleted": "Tarefa concluída",
 	"powershell": {
@@ -304,7 +304,7 @@
 		"socialLinks": "Junte-se a nós no <xLink>X</xLink>, <discordLink>Discord</discordLink>, ou <redditLink>r/RooCode</redditLink> 🚀"
 	},
 	"browser": {
-		"rooWantsToUse": "Kilo Code quer usar o navegador",
+		"rooWantsToUse": "DeepFlow quer usar o navegador",
 		"consoleLogs": "Logs do console",
 		"noNewLogs": "(Sem novos logs)",
 		"screenshot": "Captura de tela do navegador",
@@ -336,24 +336,24 @@
 	"profileViolationWarning": "O perfil atual não é compatível com as configurações da sua organização",
 	"shellIntegration": {
 		"title": "Aviso de execução de comando",
-		"description": "Seu comando está sendo executado sem a integração de shell do terminal VSCode. Para suprimir este aviso, você pode desativar a integração de shell na seção <strong>Terminal</strong> das <settingsLink>configurações do Kilo Code</settingsLink> ou solucionar problemas de integração do terminal VSCode usando o link abaixo.",
+		"description": "Seu comando está sendo executado sem a integração de shell do terminal VSCode. Para suprimir este aviso, você pode desativar a integração de shell na seção <strong>Terminal</strong> das <settingsLink>configurações do DeepFlow</settingsLink> ou solucionar problemas de integração do terminal VSCode usando o link abaixo.",
 		"troubleshooting": "Clique aqui para a documentação de integração de shell."
 	},
 	"ask": {
 		"autoApprovedRequestLimitReached": {
 			"title": "Limite de Solicitações Auto-aprovadas Atingido",
-			"description": "Kilo Code atingiu o limite auto-aprovado de {{count}} solicitação(ões) de API. Deseja redefinir a contagem e prosseguir com a tarefa?",
+			"description": "DeepFlow atingiu o limite auto-aprovado de {{count}} solicitação(ões) de API. Deseja redefinir a contagem e prosseguir com a tarefa?",
 			"button": "Redefinir e Continuar"
 		},
 		"autoApprovedCostLimitReached": {
 			"title": "Limite de Custo com Aprovação Automática Atingido",
-			"description": "Kilo Code atingiu o limite de custo com aprovação automática de US${{count}}. Você gostaria de redefinir o custo e prosseguir com a tarefa?",
+			"description": "DeepFlow atingiu o limite de custo com aprovação automática de US${{count}}. Você gostaria de redefinir o custo e prosseguir com a tarefa?",
 			"button": "Redefinir e Continuar"
 		}
 	},
 	"codebaseSearch": {
-		"wantsToSearch": "Kilo Code quer pesquisar na base de código por <code>{{query}}</code>",
-		"wantsToSearchWithPath": "Kilo Code quer pesquisar na base de código por <code>{{query}}</code> em <code>{{path}}</code>",
+		"wantsToSearch": "DeepFlow quer pesquisar na base de código por <code>{{query}}</code>",
+		"wantsToSearchWithPath": "DeepFlow quer pesquisar na base de código por <code>{{query}}</code> em <code>{{path}}</code>",
 		"didSearch_one": "Encontrado 1 resultado",
 		"didSearch_other": "Encontrados {{count}} resultados",
 		"resultTooltip": "Pontuação de similaridade: {{score}} (clique para abrir o arquivo)"
@@ -418,7 +418,7 @@
 		"clickToEdit": "Clique para editar a mensagem"
 	},
 	"slashCommand": {
-		"wantsToRun": "Kilo Code quer executar um comando slash",
-		"didRun": "Kilo Code executou um comando slash"
+		"wantsToRun": "DeepFlow quer executar um comando slash",
+		"didRun": "DeepFlow executou um comando slash"
 	}
 }

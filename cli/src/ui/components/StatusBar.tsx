@@ -41,14 +41,14 @@ function getModelDisplayName(apiConfig: ProviderSettings | null, routerModels: R
 				...apiConfig,
 			} as any,
 			routerModels,
-			kilocodeDefaultModel: apiConfig.kilocodeModel || "",
+			deepflowDefaultModel: apiConfig.deepflowModel || "",
 		})
 
 		// Get models for the provider
 		const { models } = getModelsByProvider({
 			provider: apiConfig.apiProvider,
 			routerModels,
-			kilocodeDefaultModel: apiConfig.kilocodeModel || "",
+			deepflowDefaultModel: apiConfig.deepflowModel || "",
 		})
 
 		// Get model info
@@ -67,7 +67,7 @@ function getModelDisplayName(apiConfig: ProviderSettings | null, routerModels: R
 			apiConfig.apiModelId ||
 			apiConfig.openAiModelId ||
 			apiConfig.ollamaModelId ||
-			apiConfig.kilocodeModel ||
+			apiConfig.deepflowModel ||
 			"Unknown"
 
 		return modelId.length > MAX_MODEL_NAME_LENGTH

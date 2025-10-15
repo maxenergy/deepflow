@@ -19,9 +19,9 @@ const RulesWorkflowsSection: React.FC<RulesWorkflowsSectionProps> = ({
 	const { t } = useTranslation()
 
 	const globalSectionKey =
-		type === "rule" ? "kilocode:rules.sections.globalRules" : "kilocode:rules.sections.globalWorkflows"
+		type === "rule" ? "deepflow:rules.sections.globalRules" : "deepflow:rules.sections.globalWorkflows"
 	const workspaceSectionKey =
-		type === "rule" ? "kilocode:rules.sections.workspaceRules" : "kilocode:rules.sections.workspaceWorkflows"
+		type === "rule" ? "deepflow:rules.sections.workspaceRules" : "deepflow:rules.sections.workspaceWorkflows"
 
 	return (
 		<>

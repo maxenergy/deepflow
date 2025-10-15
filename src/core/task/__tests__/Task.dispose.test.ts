@@ -43,7 +43,7 @@ describe("Task dispose method", () => {
 		// Reset all mocks
 		vi.clearAllMocks()
 
-		// kilocode_change start: mock context
+		// deepflow_change start: mock context
 		const mockContext = {
 			globalStorageUri: { fsPath: "/test/path" },
 			subscriptions: [],
@@ -62,11 +62,11 @@ describe("Task dispose method", () => {
 			globalStoragePath: "/test/global-storage",
 			logPath: "/test/logs",
 		} as any
-		// kilocode_change_end
+		// deepflow_change_end
 
 		// Mock provider
 		mockProvider = {
-			context: mockContext, // kilocode_change
+			context: mockContext, // deepflow_change
 			getState: vi.fn().mockResolvedValue({ mode: "code" }),
 			log: vi.fn(),
 		}
@@ -79,7 +79,7 @@ describe("Task dispose method", () => {
 
 		// Create task instance without starting it
 		task = new Task({
-			context: mockContext, // kilocode_change
+			context: mockContext, // deepflow_change
 			provider: mockProvider as ClineProvider,
 			apiConfiguration: mockApiConfiguration,
 			startTask: false,

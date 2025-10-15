@@ -8,4 +8,4 @@ Update VS Code Language Model API provider metadata to reflect current model lim
 - Fixes an issue where a default 128k context was assumed for all models.
 - Notable: GPT-5 family now uses 264k context; o3-mini/o4-mini, Gemini, Claude, and 4o families have updated output and image support flags. GPT-5-mini max output explicitly set to 127,805.
 
-This ensures Kilo Code correctly enforces model token budgets with the VS Code LM integration.
+This ensures DeepFlow correctly enforces model token budgets with the VS Code LM integration.

@@ -20,18 +20,18 @@ describe("getModelsByProvider", () => {
 			glama: { "test-model": testModel },
 			unbound: { "test-model": testModel },
 			litellm: { "test-model": testModel },
-			"kilocode-openrouter": { "test-model": testModel },
+			"deepflow-openrouter": { "test-model": testModel },
 			ollama: { "test-model": testModel },
 			lmstudio: { "test-model": testModel },
 			"io-intelligence": { "test-model": testModel },
 			deepinfra: { "test-model": testModel },
 			"vercel-ai-gateway": { "test-model": testModel },
 			huggingface: { "test-model": testModel },
-			// kilocode_change start
+			// deepflow_change start
 			gemini: { "test-model": testModel },
 			ovhcloud: { "test-model": testModel },
 			chutes: { "test-model": testModel },
-			// kilocode_change end
+			// deepflow_change end
 		}
 
 		const exceptions = [
@@ -53,7 +53,7 @@ describe("getModelsByProvider", () => {
 						getModelsByProvider({
 							provider,
 							routerModels,
-							kilocodeDefaultModel: "test-default-model",
+							deepflowDefaultModel: "test-default-model",
 						}),
 					] satisfies [ProviderName, ReturnType<typeof getModelsByProvider>],
 			)

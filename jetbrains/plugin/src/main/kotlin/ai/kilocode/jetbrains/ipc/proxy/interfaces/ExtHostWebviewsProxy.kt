@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.interfaces
+package ai.deepflow.jetbrains.ipc.proxy.interfaces
 
-import ai.kilocode.jetbrains.actors.WebviewHandle
-import ai.kilocode.jetbrains.ipc.proxy.SerializableObjectWithBuffers
+import ai.deepflow.jetbrains.actors.WebviewHandle
+import ai.deepflow.jetbrains.ipc.proxy.SerializableObjectWithBuffers
 
 /**
  * Extension host Webviews shape interface

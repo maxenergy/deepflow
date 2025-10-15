@@ -16,17 +16,17 @@ vi.mock("vscode", () => ({
 			get: vi.fn(),
 		})),
 	},
-	// kilocode_change start
+	// deepflow_change start
 	window: {
 		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })),
 	},
-	// kilocode_change end
+	// deepflow_change end
 }))
 
 // Mock Package module
 vi.mock("../../../shared/package", () => ({
 	Package: {
-		name: "kilo-code",
+		name: "deep-flow",
 	},
 }))
 

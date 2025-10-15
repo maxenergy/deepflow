@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.Service
@@ -13,10 +13,10 @@ import com.intellij.openapi.project.ProjectManager
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.util.io.FileUtil
-import ai.kilocode.jetbrains.model.StaticWorkspaceData
-import ai.kilocode.jetbrains.model.WorkspaceData
-import ai.kilocode.jetbrains.model.WorkspaceFolder
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.model.StaticWorkspaceData
+import ai.deepflow.jetbrains.model.WorkspaceData
+import ai.deepflow.jetbrains.model.WorkspaceFolder
+import ai.deepflow.jetbrains.util.URI
 import java.io.File
 import java.util.*
 

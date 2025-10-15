@@ -24,7 +24,7 @@ describe("Model Validation Functions", () => {
 				outputPrice: 5.0,
 			},
 		},
-		"kilocode-openrouter": {
+		"deepflow-openrouter": {
 			"valid-model": {
 				maxTokens: 8192,
 				contextWindow: 200000,
@@ -61,11 +61,11 @@ describe("Model Validation Functions", () => {
 		"io-intelligence": {},
 		"vercel-ai-gateway": {},
 		huggingface: {},
-		// kilocode_change start
+		// deepflow_change start
 		ovhcloud: {},
 		chutes: {},
 		gemini: {},
-		// kilocode_change end
+		// deepflow_change end
 	}
 
 	const allowAllOrganization: OrganizationAllowList = {

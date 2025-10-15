@@ -1,17 +1,17 @@
 # DeepFlow 迁移指南
 
-从 Kilo Code 升级到 DeepFlow 的完整指南
+从 DeepFlow 升级到 DeepFlow 的完整指南
 
 ---
 
 ## 📋 概述
 
-DeepFlow 5.0 是 Kilo Code 的重大更新版本，包含以下变更：
+DeepFlow 5.0 是 DeepFlow 的重大更新版本，包含以下变更：
 
-1. **项目重命名**: Kilo Code → DeepFlow
+1. **项目重命名**: DeepFlow → DeepFlow
 2. **新工作流系统**: 四阶段开发流程
-3. **配置文件变更**: `.kilocode` → `.deepflow`
-4. **扩展 ID 变更**: `kilocode.Kilo-Code` → `deepflow.Deep-Flow`
+3. **配置文件变更**: `.deepflow` → `.deepflow`
+4. **扩展 ID 变更**: `deepflow.Kilo-Code` → `deepflow.Deep-Flow`
 
 **重要**: 虽然项目名称改变，但我们保留了向后兼容性，您的现有配置和数据将自动迁移。
 
@@ -25,7 +25,7 @@ DeepFlow 5.0 是 Kilo Code 的重大更新版本，包含以下变更：
 
 1. 打开 VS Code
 2. 转到扩展面板
-3. 找到 "Kilo Code" 扩展
+3. 找到 "DeepFlow" 扩展
 4. 点击 "更新" 按钮
 5. 重启 VS Code
 
@@ -33,7 +33,7 @@ DeepFlow 5.0 是 Kilo Code 的重大更新版本，包含以下变更：
 
 #### 方式 2: 手动安装
 
-1. 卸载 Kilo Code 扩展
+1. 卸载 DeepFlow 扩展
 2. 从 Marketplace 安装 DeepFlow 扩展
 3. 重启 VS Code
 4. 首次启动时会提示迁移配置
@@ -44,14 +44,14 @@ DeepFlow 5.0 是 Kilo Code 的重大更新版本，包含以下变更：
 2. 转到 Settings → Plugins
 3. 搜索 "DeepFlow"
 4. 安装新插件
-5. 卸载旧的 "Kilo Code" 插件
+5. 卸载旧的 "DeepFlow" 插件
 6. 重启 IDE
 
 ### 对于 CLI 用户
 
 ```bash
 # 卸载旧版本
-npm uninstall -g @kilocode/cli
+npm uninstall -g @deepflow/cli
 
 # 安装新版本
 npm install -g @deepflow/cli
@@ -75,10 +75,10 @@ DeepFlow 会在首次启动时自动执行以下迁移：
 
 2. **配置文件**
    ```
-   .kilocode/       → .deepflow/
-   .kilocodemodes   → .deepflowmodes
-   .kilocoderules   → .deepflowrules
-   .kilocodeignore  → .deepflowignore
+   .deepflow/       → .deepflow/
+   .deepflowmodes   → .deepflowmodes
+   .deepflowrules   → .deepflowrules
+   .deepflowignore  → .deepflowignore
    ```
 
 3. **任务历史**
@@ -94,12 +94,12 @@ DeepFlow 会在首次启动时自动执行以下迁移：
 cd /path/to/your/project
 
 # 重命名配置目录
-mv .kilocode .deepflow
+mv .deepflow .deepflow
 
 # 重命名配置文件
-mv .kilocodemodes .deepflowmodes
-mv .kilocoderules .deepflowrules
-mv .kilocodeignore .deepflowignore
+mv .deepflowmodes .deepflowmodes
+mv .deepflowrules .deepflowrules
+mv .deepflowignore .deepflowignore
 ```
 
 #### 2. 迁移 VS Code 设置
@@ -126,7 +126,7 @@ mv .kilocodeignore .deepflowignore
 
 ```bash
 # 编辑 .deepflow/custom_modes.yaml
-# 将所有 "kilocode" 引用改为 "deepflow"
+# 将所有 "deepflow" 引用改为 "deepflow"
 ```
 
 ---
@@ -212,9 +212,9 @@ DeepFlow 5.0 引入了新的工作流系统：
 ```typescript
 // 旧配置
 {
-  apiProvider: "kilocode",
-  kilocodeToken: "your-token",
-  kilocodeOrganizationId: "org-id"
+  apiProvider: "deepflow",
+  deepflowToken: "your-token",
+  deepflowOrganizationId: "org-id"
 }
 
 // 新配置
@@ -236,10 +236,10 @@ DeepFlow 5.0 引入了新的工作流系统：
 2. 清除 VS Code 缓存
    ```bash
    # macOS/Linux
-   rm -rf ~/.vscode/extensions/kilocode.*
+   rm -rf ~/.vscode/extensions/deepflow.*
    
    # Windows
-   rmdir /s %USERPROFILE%\.vscode\extensions\kilocode.*
+   rmdir /s %USERPROFILE%\.vscode\extensions\deepflow.*
    ```
 3. 重新安装 DeepFlow
 4. 重启 VS Code
@@ -263,7 +263,7 @@ ls -la .deepflow/tasks/
 
 如果不存在，从备份恢复：
 ```bash
-cp -r .kilocode/tasks/ .deepflow/tasks/
+cp -r .deepflow/tasks/ .deepflow/tasks/
 ```
 
 ### Q4: 自定义模式不工作
@@ -309,23 +309,23 @@ DeepFlow 使用相同的 API 密钥系统，无需重新配置。如果遇到问
 
 ## 🔙 回滚方案
 
-如果升级后遇到严重问题，可以回滚到 Kilo Code：
+如果升级后遇到严重问题，可以回滚到 DeepFlow：
 
 ### VS Code
 
 1. 卸载 DeepFlow 扩展
-2. 从 Marketplace 安装 Kilo Code 4.x 版本
+2. 从 Marketplace 安装 DeepFlow 4.x 版本
 3. 恢复配置文件：
    ```bash
-   mv .deepflow .kilocode
-   mv .deepflowmodes .kilocodemodes
+   mv .deepflow .deepflow
+   mv .deepflowmodes .deepflowmodes
    ```
 
 ### CLI
 
 ```bash
 npm uninstall -g @deepflow/cli
-npm install -g @kilocode/cli@4
+npm install -g @deepflow/cli@4
 ```
 
 ---
@@ -369,7 +369,7 @@ npm install -g @kilocode/cli@4
 完成升级后，请检查以下项目：
 
 - [ ] DeepFlow 扩展已安装并激活
-- [ ] 旧的 Kilo Code 扩展已卸载
+- [ ] 旧的 DeepFlow 扩展已卸载
 - [ ] 配置文件已迁移（.deepflow 目录存在）
 - [ ] VS Code 设置已更新
 - [ ] 任务历史可以访问

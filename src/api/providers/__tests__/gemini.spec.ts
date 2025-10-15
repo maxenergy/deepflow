@@ -9,19 +9,19 @@ import { GeminiHandler } from "../gemini"
 
 const GEMINI_20_FLASH_THINKING_NAME = "gemini-2.0-flash-thinking-exp-1219"
 
-// kilocode_change start
+// deepflow_change start
 const getGeminiModelsMock = vi.hoisted(() => vi.fn())
 
 vi.mock("../fetchers/gemini", () => ({
 	getGeminiModels: getGeminiModelsMock,
 }))
-// kilocode_change end
+// deepflow_change end
 
 describe("GeminiHandler", () => {
 	let handler: GeminiHandler
 
 	beforeEach(() => {
-		// kilocode_change start
+		// deepflow_change start
 		getGeminiModelsMock.mockReset()
 		getGeminiModelsMock.mockResolvedValue({
 			[geminiDefaultModelId]: {
@@ -35,7 +35,7 @@ describe("GeminiHandler", () => {
 				supportsPromptCache: false,
 			},
 		})
-		// kilocode_change end
+		// deepflow_change end
 
 		// Create mock functions
 		const mockGenerateContentStream = vitest.fn()

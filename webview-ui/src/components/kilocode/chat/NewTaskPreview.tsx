@@ -11,7 +11,7 @@ export const NewTaskPreview: React.FC<NewTaskPreviewProps> = ({ context }) => {
 
 	return (
 		<div className="bg-[var(--vscode-badge-background)] text-[var(--vscode-badge-foreground)] rounded-[3px] p-[14px] pb-[6px]">
-			<span style={{ fontWeight: "bold" }}>{t("kilocode:newTaskPreview.task")}</span>
+			<span style={{ fontWeight: "bold" }}>{t("deepflow:newTaskPreview.task")}</span>
 			<MarkdownBlock markdown={context} />
 		</div>
 	)

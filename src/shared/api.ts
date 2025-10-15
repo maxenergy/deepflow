@@ -106,7 +106,7 @@ export const getModelMaxOutputTokens = ({
 		(format === "openrouter" && modelId.startsWith("anthropic/"))
 
 	// For "Hybrid" reasoning models, discard the model's actual maxTokens for Anthropic contexts
-	/* kilocode_change: don't limit Anthropic model output, no idea why this was done before
+	/* deepflow_change: don't limit Anthropic model output, no idea why this was done before
 	if (model.supportsReasoningBudget && isAnthropicContext) {
 		return ANTHROPIC_DEFAULT_MAX_TOKENS
 	}*/
@@ -153,21 +153,21 @@ type CommonFetchParams = {
 // If a new dynamic provider is added in packages/types, this will fail to compile
 // until a corresponding entry is added here.
 const dynamicProviderExtras = {
-	gemini: {} as { apiKey?: string; baseUrl?: string }, // kilocode_change
+	gemini: {} as { apiKey?: string; baseUrl?: string }, // deepflow_change
 	openrouter: {} as {}, // eslint-disable-line @typescript-eslint/no-empty-object-type
 	"vercel-ai-gateway": {} as {}, // eslint-disable-line @typescript-eslint/no-empty-object-type
 	huggingface: {} as {}, // eslint-disable-line @typescript-eslint/no-empty-object-type
 	litellm: {} as { apiKey: string; baseUrl: string },
-	"kilocode-openrouter": {} as { kilocodeToken?: string; kilocodeOrganizationId?: string }, // kilocode_change
+	"deepflow-openrouter": {} as { deepflowToken?: string; deepflowOrganizationId?: string }, // deepflow_change
 	deepinfra: {} as { apiKey?: string; baseUrl?: string },
 	"io-intelligence": {} as { apiKey: string },
 	requesty: {} as { apiKey?: string; baseUrl?: string },
 	unbound: {} as { apiKey?: string },
 	glama: {} as {}, // eslint-disable-line @typescript-eslint/no-empty-object-type
-	ollama: {} as { numCtx?: number }, // kilocode_change
+	ollama: {} as { numCtx?: number }, // deepflow_change
 	lmstudio: {} as {}, // eslint-disable-line @typescript-eslint/no-empty-object-type
-	ovhcloud: {} as { apiKey?: string }, // kilocode_change
-	chutes: {} as { apiKey?: string }, // kilocode_change
+	ovhcloud: {} as { apiKey?: string }, // deepflow_change
+	chutes: {} as { apiKey?: string }, // deepflow_change
 } as const satisfies Record<RouterName, object>
 
 // Build the dynamic options union from the map, intersected with CommonFetchParams

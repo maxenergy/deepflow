@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.plugin
+package ai.deepflow.jetbrains.plugin
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.Service

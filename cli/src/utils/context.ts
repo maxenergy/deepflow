@@ -43,14 +43,14 @@ function getContextWindowFromModel(apiConfig: ProviderSettings | null, routerMod
 				...apiConfig,
 			} as any,
 			routerModels,
-			kilocodeDefaultModel: apiConfig.kilocodeModel || "",
+			deepflowDefaultModel: apiConfig.deepflowModel || "",
 		})
 
 		// Get models for the provider
 		const { models } = getModelsByProvider({
 			provider: apiConfig.apiProvider,
 			routerModels,
-			kilocodeDefaultModel: apiConfig.kilocodeModel || "",
+			deepflowDefaultModel: apiConfig.deepflowModel || "",
 		})
 
 		// Get model info

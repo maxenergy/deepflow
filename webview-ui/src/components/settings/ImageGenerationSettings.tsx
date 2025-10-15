@@ -9,16 +9,16 @@ interface ImageGenerationSettingsProps {
 	openRouterImageGenerationSelectedModel?: string
 	setOpenRouterImageApiKey: (apiKey: string) => void
 	setImageGenerationSelectedModel: (model: string) => void
-	// kilocode_change start
+	// deepflow_change start
 	kiloCodeImageApiKey?: string
-	setKiloCodeImageApiKey: (apiKey: string) => void
-	currentProfileKilocodeToken?: string
-	// kilocode_change end
+	setDeepFlowImageApiKey: (apiKey: string) => void
+	currentProfileDeepflowToken?: string
+	// deepflow_change end
 }
 
 // Hardcoded list of image generation models
 const IMAGE_GENERATION_MODELS = [
-	{ value: "google/gemini-2.5-flash-image", label: "Gemini 2.5 Flash Image" }, // kilocode_change
+	{ value: "google/gemini-2.5-flash-image", label: "Gemini 2.5 Flash Image" }, // deepflow_change
 	// Add more models as they become available
 ]
 
@@ -29,15 +29,15 @@ export const ImageGenerationSettings = ({
 	openRouterImageGenerationSelectedModel,
 	setOpenRouterImageApiKey,
 	setImageGenerationSelectedModel,
-	// kilocode_change start
+	// deepflow_change start
 	kiloCodeImageApiKey,
-	setKiloCodeImageApiKey,
-	currentProfileKilocodeToken,
-	// kilocode_change end
+	setDeepFlowImageApiKey,
+	currentProfileDeepflowToken,
+	// deepflow_change end
 }: ImageGenerationSettingsProps) => {
 	const { t } = useAppTranslation()
 
-	// kilocode_change start
+	// deepflow_change start
 	const [isUsingOpenRouter, setIsUsingOpenRouter] = useState(!!openRouterImageApiKey)
 	useEffect(() => {
 		if (!enabled) {
@@ -62,26 +62,26 @@ export const ImageGenerationSettings = ({
 		openRouterImageApiKey,
 		setOpenRouterImageApiKey,
 		kiloCodeImageApiKey,
-		setKiloCodeImageApiKey,
+		setDeepFlowImageApiKey,
 		openRouterImageGenerationSelectedModel,
 		setImageGenerationSelectedModel,
-		currentProfileKilocodeToken,
+		currentProfileDeepflowToken,
 	])
-	// kilocode_change end
+	// deepflow_change end
 
 	// Handle API key changes
 	const handleApiKeyChange = (value: string) => {
-		// setApiKey(value) // kilocode_change
+		// setApiKey(value) // deepflow_change
 		setOpenRouterImageApiKey(value)
 	}
 
 	const handleKiloApiKeyChange = (value: string) => {
-		setKiloCodeImageApiKey(value)
+		setDeepFlowImageApiKey(value)
 	}
 
 	// Handle model selection changes
 	const handleModelChange = (value: string) => {
-		// setSelectedModel(value) // kilocode_change
+		// setSelectedModel(value) // deepflow_change
 		setImageGenerationSelectedModel(value)
 	}
 
@@ -103,19 +103,19 @@ export const ImageGenerationSettings = ({
 					{/* API Key Configuration */}
 
 					{
-						// kilocode_change start
+						// deepflow_change start
 						<div>
 							<label className="block font-medium mb-1">
 								{t("settings:experimental.IMAGE_GENERATION.apiProvider")}
 							</label>
 							<VSCodeDropdown
-								value={isUsingOpenRouter ? "openrouter" : "kilocode"}
+								value={isUsingOpenRouter ? "openrouter" : "deepflow"}
 								onChange={(e: any) => {
 									console.log("onChange", Boolean(e.target.value))
 									setIsUsingOpenRouter(e.target.value === "openrouter")
 								}}
 								className="w-full">
-								<VSCodeOption className="py-2 px-3" value="kilocode">
+								<VSCodeOption className="py-2 px-3" value="deepflow">
 									Kilo Code
 								</VSCodeOption>
 								<VSCodeOption className="py-2 px-3" value="openrouter">
@@ -123,11 +123,11 @@ export const ImageGenerationSettings = ({
 								</VSCodeOption>
 							</VSCodeDropdown>
 						</div>
-						// kilocode_change end
+						// deepflow_change end
 					}
 
 					{
-						// kilocode_change start
+						// deepflow_change start
 						<div style={{ display: isUsingOpenRouter ? "none" : undefined }}>
 							<label className="block font-medium mb-1">
 								{t("settings:experimental.IMAGE_GENERATION.kiloCodeApiKeyLabel")}
@@ -140,10 +140,10 @@ export const ImageGenerationSettings = ({
 								type="password"
 							/>
 							<p className="text-vscode-descriptionForeground text-xs mt-1">
-								{currentProfileKilocodeToken ? (
+								{currentProfileDeepflowToken ? (
 									<a
 										href="#"
-										onClick={() => handleKiloApiKeyChange(currentProfileKilocodeToken)}
+										onClick={() => handleKiloApiKeyChange(currentProfileDeepflowToken)}
 										className="text-vscode-textLink-foreground hover:text-vscode-textLink-activeForeground">
 										{t("settings:experimental.IMAGE_GENERATION.kiloCodeApiKeyPaste")}
 									</a>
@@ -151,25 +151,25 @@ export const ImageGenerationSettings = ({
 									<>
 										{t("settings:experimental.IMAGE_GENERATION.getApiKeyText")}{" "}
 										<a
-											href="https://app.kilocode.ai/profile?personal=true"
+											href="https://app.deepflow.ai/profile?personal=true"
 											target="_blank"
 											rel="noopener noreferrer"
 											className="text-vscode-textLink-foreground hover:text-vscode-textLink-activeForeground">
-											app.kilocode.ai/profile
+											app.deepflow.ai/profile
 										</a>
 									</>
 								)}
 							</p>
 						</div>
-						// kilocode_change end
+						// deepflow_change end
 					}
 
-					<div style={{ display: isUsingOpenRouter ? undefined : "none" } /*kilocode_change*/}>
+					<div style={{ display: isUsingOpenRouter ? undefined : "none" } /*deepflow_change*/}>
 						<label className="block font-medium mb-1">
 							{t("settings:experimental.IMAGE_GENERATION.openRouterApiKeyLabel")}
 						</label>
 						<VSCodeTextField
-							value={openRouterImageApiKey /*kilocode_change*/}
+							value={openRouterImageApiKey /*deepflow_change*/}
 							onInput={(e: any) => handleApiKeyChange(e.target.value)}
 							placeholder={t("settings:experimental.IMAGE_GENERATION.openRouterApiKeyPlaceholder")}
 							className="w-full"
@@ -188,12 +188,12 @@ export const ImageGenerationSettings = ({
 					</div>
 
 					{/* Model Selection */}
-					<div style={{ display: isUsingOpenRouter ? undefined : "none" } /*kilocode_change*/}>
+					<div style={{ display: isUsingOpenRouter ? undefined : "none" } /*deepflow_change*/}>
 						<label className="block font-medium mb-1">
 							{t("settings:experimental.IMAGE_GENERATION.modelSelectionLabel")}
 						</label>
 						<VSCodeDropdown
-							value={openRouterImageGenerationSelectedModel /*kilocode_change*/}
+							value={openRouterImageGenerationSelectedModel /*deepflow_change*/}
 							onChange={(e: any) => handleModelChange(e.target.value)}
 							className="w-full">
 							{IMAGE_GENERATION_MODELS.map((model) => (

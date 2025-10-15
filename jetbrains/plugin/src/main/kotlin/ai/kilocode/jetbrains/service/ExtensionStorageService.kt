@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.service
+package ai.deepflow.jetbrains.service
 
 import com.intellij.openapi.components.PersistentStateComponent
 import com.intellij.openapi.components.Service
@@ -13,8 +13,8 @@ import com.google.gson.Gson
 
 @Service
 @State(
-    name = "ai.kilocode.jetbrains.service.ExtensionStorageService",
-    storages = [Storage("kilocode-extension-storage.xml")]
+    name = "ai.deepflow.jetbrains.service.ExtensionStorageService",
+    storages = [Storage("deepflow-extension-storage.xml")]
 )
 class ExtensionStorageService() : PersistentStateComponent<ExtensionStorageService> {
     private val gson = Gson()

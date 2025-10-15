@@ -240,8 +240,8 @@ export class GhostProvider {
 		})
 
 		const userInput = await vscode.window.showInputBox({
-			prompt: t("kilocode:ghost.input.title"),
-			placeHolder: t("kilocode:ghost.input.placeholder"),
+			prompt: t("deepflow:ghost.input.title"),
+			placeHolder: t("deepflow:ghost.input.placeholder"),
 		})
 		if (!userInput) {
 			return
@@ -478,16 +478,16 @@ export class GhostProvider {
 
 	private async updateGlobalContext() {
 		const hasSuggestions = this.suggestions.hasSuggestions()
-		await vscode.commands.executeCommand("setContext", "kilocode.ghost.hasSuggestions", hasSuggestions)
-		await vscode.commands.executeCommand("setContext", "kilocode.ghost.isProcessing", this.isProcessing)
+		await vscode.commands.executeCommand("setContext", "deepflow.ghost.hasSuggestions", hasSuggestions)
+		await vscode.commands.executeCommand("setContext", "deepflow.ghost.isProcessing", this.isProcessing)
 		await vscode.commands.executeCommand(
 			"setContext",
-			"kilocode.ghost.enableQuickInlineTaskKeybinding",
+			"deepflow.ghost.enableQuickInlineTaskKeybinding",
 			this.settings?.enableQuickInlineTaskKeybinding || false,
 		)
 		await vscode.commands.executeCommand(
 			"setContext",
-			"kilocode.ghost.enableSmartInlineTaskKeybinding",
+			"deepflow.ghost.enableSmartInlineTaskKeybinding",
 			this.settings?.enableSmartInlineTaskKeybinding || false,
 		)
 	}
@@ -652,15 +652,15 @@ export class GhostProvider {
 	}
 
 	public async showIncompatibilityExtensionPopup() {
-		const message = t("kilocode:ghost.incompatibilityExtensionPopup.message")
-		const disableCopilot = t("kilocode:ghost.incompatibilityExtensionPopup.disableCopilot")
-		const disableInlineAssist = t("kilocode:ghost.incompatibilityExtensionPopup.disableInlineAssist")
+		const message = t("deepflow:ghost.incompatibilityExtensionPopup.message")
+		const disableCopilot = t("deepflow:ghost.incompatibilityExtensionPopup.disableCopilot")
+		const disableInlineAssist = t("deepflow:ghost.incompatibilityExtensionPopup.disableInlineAssist")
 		const response = await vscode.window.showErrorMessage(message, disableCopilot, disableInlineAssist)
 
 		if (response === disableCopilot) {
 			await vscode.commands.executeCommand<any>("github.copilot.completions.disable")
 		} else if (response === disableInlineAssist) {
-			await vscode.commands.executeCommand<any>("kilo-code.ghost.disable")
+			await vscode.commands.executeCommand<any>("deep-flow.ghost.disable")
 		}
 	}
 

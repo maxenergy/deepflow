@@ -29,10 +29,10 @@ describe("ExtensionService", () => {
 							apiConfigs: {
 								default: {
 									id: "test-id",
-									apiProvider: "kilocode",
-									kilocodeToken: "test-token",
-									kilocodeModel: "test-model",
-									kilocodeOrganizationId: "",
+									apiProvider: "deepflow",
+									deepflowToken: "test-token",
+									deepflowModel: "test-model",
+									deepflowOrganizationId: "",
 								},
 							},
 							modeApiConfigs: {},
@@ -101,10 +101,10 @@ describe("ExtensionService", () => {
 					getState: vi.fn(() => ({
 						version: "1.0.0",
 						apiConfiguration: {
-							apiProvider: "kilocode",
-							kilocodeToken: "test-token",
-							kilocodeModel: "test-model",
-							kilocodeOrganizationId: "",
+							apiProvider: "deepflow",
+							deepflowToken: "test-token",
+							deepflowModel: "test-model",
+							deepflowOrganizationId: "",
 						},
 						chatMessages: [],
 						mode: "code",

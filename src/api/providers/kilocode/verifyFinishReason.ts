@@ -5,7 +5,7 @@ import { TelemetryEventName } from "@roo-code/types"
 
 export function throwMaxCompletionTokensReachedError() {
 	TelemetryService.instance.captureEvent(TelemetryEventName.MAX_COMPLETION_TOKENS_REACHED_ERROR)
-	throw Error(t("kilocode:task.maxCompletionTokens"))
+	throw Error(t("deepflow:task.maxCompletionTokens"))
 }
 
 export function verifyFinishReason(choice: ChatCompletionChunk.Choice | undefined) {

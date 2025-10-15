@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.terminal
+package ai.deepflow.jetbrains.terminal
 
 import com.intellij.openapi.components.service
 import com.intellij.openapi.diagnostic.Logger
@@ -10,9 +10,9 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.ToolWindow
 import com.intellij.openapi.wm.ToolWindowManager
 import com.intellij.ui.content.Content
-import ai.kilocode.jetbrains.actors.MainThreadClipboard
-import ai.kilocode.jetbrains.commands.CommandRegistry
-import ai.kilocode.jetbrains.commands.ICommand
+import ai.deepflow.jetbrains.actors.MainThreadClipboard
+import ai.deepflow.jetbrains.commands.CommandRegistry
+import ai.deepflow.jetbrains.commands.ICommand
 import org.jetbrains.plugins.terminal.TerminalToolWindowManager
 
 

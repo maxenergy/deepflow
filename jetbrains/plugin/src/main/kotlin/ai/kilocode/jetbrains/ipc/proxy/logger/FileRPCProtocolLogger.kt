@@ -2,12 +2,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.logger
+package ai.deepflow.jetbrains.ipc.proxy.logger
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
-import ai.kilocode.jetbrains.ipc.proxy.IRPCProtocolLogger
-import ai.kilocode.jetbrains.ipc.proxy.RequestInitiator
+import ai.deepflow.jetbrains.ipc.proxy.IRPCProtocolLogger
+import ai.deepflow.jetbrains.ipc.proxy.RequestInitiator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

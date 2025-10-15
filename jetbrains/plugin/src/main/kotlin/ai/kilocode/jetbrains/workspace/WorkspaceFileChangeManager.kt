@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.workspace
+package ai.deepflow.jetbrains.workspace
 
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
@@ -16,11 +16,11 @@ import com.intellij.openapi.vfs.*
 import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.*
 import com.intellij.util.messages.MessageBusConnection
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.core.WorkspaceManager
-import ai.kilocode.jetbrains.events.*
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.FileSystemEvents
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.core.WorkspaceManager
+import ai.deepflow.jetbrains.events.*
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.FileSystemEvents
 import java.util.concurrent.ConcurrentHashMap
 
 

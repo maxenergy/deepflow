@@ -2,24 +2,24 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.core
+package ai.deepflow.jetbrains.core
 
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.util.SystemInfo
-import ai.kilocode.jetbrains.plugin.DEBUG_MODE
-import ai.kilocode.jetbrains.plugin.WecoderPluginService
-import ai.kilocode.jetbrains.util.PluginResourceUtil
-import ai.kilocode.jetbrains.util.ProxyConfigUtil
+import ai.deepflow.jetbrains.plugin.DEBUG_MODE
+import ai.deepflow.jetbrains.plugin.WecoderPluginService
+import ai.deepflow.jetbrains.util.PluginResourceUtil
+import ai.deepflow.jetbrains.util.ProxyConfigUtil
 import java.io.File
 import java.util.concurrent.TimeUnit
-import ai.kilocode.jetbrains.util.ExtensionUtils
-import ai.kilocode.jetbrains.util.PluginConstants
-import ai.kilocode.jetbrains.util.NotificationUtil
-import ai.kilocode.jetbrains.util.NodeVersionUtil
-import ai.kilocode.jetbrains.util.NodeVersion
-import ai.kilocode.jetbrains.i18n.I18n
+import ai.deepflow.jetbrains.util.ExtensionUtils
+import ai.deepflow.jetbrains.util.PluginConstants
+import ai.deepflow.jetbrains.util.NotificationUtil
+import ai.deepflow.jetbrains.util.NodeVersionUtil
+import ai.deepflow.jetbrains.util.NodeVersion
+import ai.deepflow.jetbrains.i18n.I18n
 
 /**
  * Extension process manager
@@ -341,7 +341,7 @@ class ExtensionProcessManager : Disposable {
             }
         }
         // Normal mode
-        val resourcesPath = ai.kilocode.jetbrains.util.PluginResourceUtil.getResourcePath(PLUGIN_ID, "$RUNTIME_DIR/$EXTENSION_ENTRY_FILE")
+        val resourcesPath = ai.deepflow.jetbrains.util.PluginResourceUtil.getResourcePath(PLUGIN_ID, "$RUNTIME_DIR/$EXTENSION_ENTRY_FILE")
         if (resourcesPath != null) {
             val resource = java.io.File(resourcesPath)
             if (resource.exists() && resource.isFile) {

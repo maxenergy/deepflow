@@ -8,11 +8,11 @@ export * from "./doubao.js"
 export * from "./featherless.js"
 export * from "./fireworks.js"
 export * from "./gemini.js"
-// kilocode_change start
+// deepflow_change start
 export * from "./gemini-cli.js"
 export * from "./ovhcloud.js"
 export * from "./synthetic.js"
-// kilocode_change end
+// deepflow_change end
 export * from "./glama.js"
 export * from "./groq.js"
 export * from "./huggingface.js"
@@ -30,7 +30,7 @@ export * from "./roo.js"
 export * from "./sambanova.js"
 export * from "./unbound.js"
 export * from "./vertex.js"
-export * from "./kilocode-vscode-llm.js"
+export * from "./deepflow-vscode-llm.js"
 export * from "./xai.js"
 export * from "./vercel-ai-gateway.js"
 export * from "./zai.js"

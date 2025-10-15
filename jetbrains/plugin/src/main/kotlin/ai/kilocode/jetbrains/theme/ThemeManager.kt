@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.theme
+package ai.deepflow.jetbrains.theme
 
 import com.google.gson.Gson
 import com.google.gson.JsonElement

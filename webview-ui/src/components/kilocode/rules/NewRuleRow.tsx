@@ -3,8 +3,8 @@ import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
 import { useClickAway } from "react-use"
 import { useTranslation } from "react-i18next"
 import { vscode } from "@/utils/vscode"
-import { getExtension } from "@/utils/kilocode/path-webview"
-import { allowedExtensions } from "@roo/kilocode/rules"
+import { getExtension } from "@/utils/deepflow/path-webview"
+import { allowedExtensions } from "@roo/deepflow/rules"
 
 interface NewRuleRowProps {
 	isGlobal: boolean
@@ -42,7 +42,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType }) => {
 			const extension = getExtension(trimmedFilename)
 
 			if (extension !== "" && !allowedExtensions.includes(extension)) {
-				setError(t("kilocode:rules.validation.invalidFileExtension"))
+				setError(t("deepflow:rules.validation.invalidFileExtension"))
 				return
 			}
 
@@ -89,8 +89,8 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType }) => {
 							type="text"
 							placeholder={
 								ruleType === "workflow"
-									? t("kilocode:rules.placeholders.workflowName")
-									: t("kilocode:rules.placeholders.ruleName")
+									? t("deepflow:rules.placeholders.workflowName")
+									: t("deepflow:rules.placeholders.ruleName")
 							}
 							value={filename}
 							onChange={(e) => setFilename(e.target.value)}
@@ -116,8 +116,8 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType }) => {
 					<>
 						<span className="flex-1 text-[var(--vscode-descriptionForeground)] bg-[var(--vscode-input-background)] italic text-xs">
 							{ruleType === "workflow"
-								? t("kilocode:rules.newFile.newWorkflowFile")
-								: t("kilocode:rules.newFile.newRuleFile")}
+								? t("deepflow:rules.newFile.newWorkflowFile")
+								: t("deepflow:rules.newFile.newRuleFile")}
 						</span>
 						<div className="flex items-center ml-2 space-x-2">
 							<VSCodeButton

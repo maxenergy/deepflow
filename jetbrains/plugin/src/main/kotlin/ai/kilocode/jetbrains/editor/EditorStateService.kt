@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.editor
+package ai.deepflow.jetbrains.editor
 
 import com.intellij.openapi.project.Project
-import ai.kilocode.jetbrains.core.PluginContext
-import ai.kilocode.jetbrains.core.ServiceProxyRegistry
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsAndEditorsProxy
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsProxy
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostEditorTabsProxy
-import ai.kilocode.jetbrains.ipc.proxy.interfaces.ExtHostEditorsProxy
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.core.PluginContext
+import ai.deepflow.jetbrains.core.ServiceProxyRegistry
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsAndEditorsProxy
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostDocumentsProxy
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostEditorTabsProxy
+import ai.deepflow.jetbrains.ipc.proxy.interfaces.ExtHostEditorsProxy
+import ai.deepflow.jetbrains.util.URI
 
 class EditorStateService(val project: Project) {
     var extHostDocumentsAndEditorsProxy : ExtHostDocumentsAndEditorsProxy? = null

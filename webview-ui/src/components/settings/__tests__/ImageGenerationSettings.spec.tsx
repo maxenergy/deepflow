@@ -11,7 +11,7 @@ vi.mock("@/i18n/TranslationContext", () => ({
 
 describe("ImageGenerationSettings", () => {
 	const mockSetOpenRouterImageApiKey = vi.fn()
-	const mockSetKiloCodeImageApiKey = vi.fn()
+	const mockSetDeepFlowImageApiKey = vi.fn()
 	const mockSetImageGenerationSelectedModel = vi.fn()
 	const mockOnChange = vi.fn()
 
@@ -22,7 +22,7 @@ describe("ImageGenerationSettings", () => {
 		kiloCodeImageApiKey: undefined,
 		openRouterImageGenerationSelectedModel: undefined,
 		setOpenRouterImageApiKey: mockSetOpenRouterImageApiKey,
-		setKiloCodeImageApiKey: mockSetKiloCodeImageApiKey,
+		setDeepFlowImageApiKey: mockSetDeepFlowImageApiKey,
 		setImageGenerationSelectedModel: mockSetImageGenerationSelectedModel,
 	}
 

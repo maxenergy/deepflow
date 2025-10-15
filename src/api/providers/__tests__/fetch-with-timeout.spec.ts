@@ -1,4 +1,4 @@
-// kilocode_change - file added
+// deepflow_change - file added
 // npx vitest run api/providers/__tests__/fetch-with-timeout.spec.ts
 
 import { vi, describe, it, expect, beforeEach } from "vitest"
@@ -37,7 +37,7 @@ vi.mock("undici", () => {
 })
 
 // Import after mocking so the implementation picks up our mocks
-import { fetchWithTimeout } from "../kilocode/fetchWithTimeout"
+import { fetchWithTimeout } from "../deepflow/fetchWithTimeout"
 
 describe("fetchWithTimeout - header precedence and timeout wiring", () => {
 	beforeEach(() => {

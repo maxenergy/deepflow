@@ -14,12 +14,12 @@ vi.mock("@/utils/highlight", () => ({
 
 import { useExtensionState } from "@/context/ExtensionStateContext"
 
-// kilocode_change start
-import { useTaskHistory } from "@/kilocode/hooks/useTaskHistory"
-import { getTaskHistory } from "@roo/kilocode/getTaskHistory"
+// deepflow_change start
+import { useTaskHistory } from "@/deepflow/hooks/useTaskHistory"
+import { getTaskHistory } from "@roo/deepflow/getTaskHistory"
 import { TaskHistoryRequestPayload } from "@roo/WebviewMessage"
 
-vi.mock("@/kilocode/hooks/useTaskHistory")
+vi.mock("@/deepflow/hooks/useTaskHistory")
 
 function kiloCodeSetUpUseTaskHistoryMock(taskHistory: Partial<HistoryItem>[], cwd: string) {
 	;(useTaskHistory as ReturnType<typeof vi.fn>).mockImplementation(
@@ -31,7 +31,7 @@ function kiloCodeSetUpUseTaskHistoryMock(taskHistory: Partial<HistoryItem>[], cw
 		}),
 	)
 }
-// kilocode_change end
+// deepflow_change end
 
 const mockUseExtensionState = useExtensionState as ReturnType<typeof vi.fn>
 
@@ -75,7 +75,7 @@ describe("useTaskSearch", () => {
 		vi.clearAllMocks()
 		mockUseExtensionState.mockReturnValue({
 			taskHistory: mockTaskHistory,
-			taskHistoryVersion: 0, // kilocode_change
+			taskHistoryVersion: 0, // deepflow_change
 			cwd: "/workspace/project1",
 		} as any)
 		kiloCodeSetUpUseTaskHistoryMock(mockTaskHistory, "/workspace/project1")

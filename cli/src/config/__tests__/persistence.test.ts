@@ -44,7 +44,7 @@ vi.mock("fs/promises", async () => {
 })
 
 // Define test paths
-const TEST_CONFIG_DIR = path.join(homedir(), ".kilocode", "cli-test")
+const TEST_CONFIG_DIR = path.join(homedir(), ".deepflow", "cli-test")
 const TEST_CONFIG_FILE = path.join(TEST_CONFIG_DIR, "config.json")
 
 describe("Config Persistence", () => {
@@ -153,9 +153,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "test",
-						provider: "kilocode",
-						kilocodeToken: "test-token-1234567890",
-						kilocodeModel: "test-model",
+						provider: "deepflow",
+						deepflowToken: "test-token-1234567890",
+						deepflowModel: "test-model",
 					},
 				],
 			}
@@ -172,9 +172,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeToken: "valid-token-1234567890",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "deepflow",
+						deepflowToken: "valid-token-1234567890",
+						deepflowModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 			}
@@ -197,9 +197,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeToken: "valid-token-1234567890",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "deepflow",
+						deepflowToken: "valid-token-1234567890",
+						deepflowModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 			}

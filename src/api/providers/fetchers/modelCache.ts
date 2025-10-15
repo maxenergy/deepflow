@@ -19,28 +19,28 @@ import { getGlamaModels } from "./glama"
 import { getUnboundModels } from "./unbound"
 import { getLiteLLMModels } from "./litellm"
 import { GetModelsOptions } from "../../../shared/api"
-import { getKiloBaseUriFromToken } from "../../../shared/kilocode/token"
+import { getKiloBaseUriFromToken } from "../../../shared/deepflow/token"
 import { getOllamaModels } from "./ollama"
 import { getLMStudioModels } from "./lmstudio"
 import { getIOIntelligenceModels } from "./io-intelligence"
-// kilocode_change start
+// deepflow_change start
 import { getOvhCloudAiEndpointsModels } from "./ovhcloud"
 import { getChutesModels } from "./chutes"
 import { getGeminiModels } from "./gemini"
-// kilocode_change end
+// deepflow_change end
 
 import { getDeepInfraModels } from "./deepinfra"
 import { getHuggingFaceModels } from "./huggingface"
 
 const memoryCache = new NodeCache({ stdTTL: 5 * 60, checkperiod: 5 * 60 })
 
-export /*kilocode_change*/ async function writeModels(router: RouterName, data: ModelRecord) {
+export /*deepflow_change*/ async function writeModels(router: RouterName, data: ModelRecord) {
 	const filename = `${router}_models.json`
 	const cacheDir = await getCacheDirectoryPath(ContextProxy.instance.globalStorageUri.fsPath)
 	await safeWriteJson(path.join(cacheDir, filename), data)
 }
 
-export /*kilocode_change*/ async function readModels(router: RouterName): Promise<ModelRecord | undefined> {
+export /*deepflow_change*/ async function readModels(router: RouterName): Promise<ModelRecord | undefined> {
 	const filename = `${router}_models.json`
 	const cacheDir = await getCacheDirectoryPath(ContextProxy.instance.globalStorageUri.fsPath)
 	const filePath = path.join(cacheDir, filename)
@@ -71,12 +71,12 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 	try {
 		switch (provider) {
 			case "openrouter":
-				// kilocode_change start: base url and bearer token
+				// deepflow_change start: base url and bearer token
 				models = await getOpenRouterModels({
 					openRouterBaseUrl: options.baseUrl,
 					headers: options.apiKey ? { Authorization: `Bearer ${options.apiKey}` } : undefined,
 				})
-				// kilocode_change end
+				// deepflow_change end
 				break
 			case "requesty":
 				// Requesty models endpoint requires an API key for per-user custom policies.
@@ -93,15 +93,15 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 				// Type safety ensures apiKey and baseUrl are always provided for LiteLLM.
 				models = await getLiteLLMModels(options.apiKey, options.baseUrl)
 				break
-			// kilocode_change start
-			case "kilocode-openrouter":
+			// deepflow_change start
+			case "deepflow-openrouter":
 				models = await getOpenRouterModels({
 					openRouterBaseUrl:
-						getKiloBaseUriFromToken(options.kilocodeToken ?? "") +
-						(options.kilocodeOrganizationId
-							? `/api/organizations/${options.kilocodeOrganizationId}`
+						getKiloBaseUriFromToken(options.deepflowToken ?? "") +
+						(options.deepflowOrganizationId
+							? `/api/organizations/${options.deepflowOrganizationId}`
 							: "/api/openrouter"),
-					headers: options.kilocodeToken ? { Authorization: `Bearer ${options.kilocodeToken}` } : undefined,
+					headers: options.deepflowToken ? { Authorization: `Bearer ${options.deepflowToken}` } : undefined,
 				})
 				break
 			case "chutes":
@@ -113,9 +113,9 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 					baseUrl: options.baseUrl,
 				})
 				break
-			// kilocode_change end
+			// deepflow_change end
 			case "ollama":
-				models = await getOllamaModels(options.baseUrl, options.apiKey, options.numCtx /*kilocode_change*/)
+				models = await getOllamaModels(options.baseUrl, options.apiKey, options.numCtx /*deepflow_change*/)
 				break
 			case "lmstudio":
 				models = await getLMStudioModels(options.baseUrl)
@@ -132,11 +132,11 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 			case "huggingface":
 				models = await getHuggingFaceModels()
 				break
-			// kilocode_change start
+			// deepflow_change start
 			case "ovhcloud":
 				models = await getOvhCloudAiEndpointsModels()
 				break
-			// kilocode_change end
+			// deepflow_change end
 			default: {
 				// Ensures router is exhaustively checked if RouterName is a strict union.
 				const exhaustiveCheck: never = provider
@@ -147,7 +147,7 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 		// Cache the fetched models (even if empty, to signify a successful fetch with no models).
 		memoryCache.set(provider, models)
 
-		/* kilocode_change: skip useless file IO
+		/* deepflow_change: skip useless file IO
 		await writeModels(provider, models).catch((err) =>
 			console.error(`[getModels] Error writing ${provider} models to file cache:`, err),
 		)

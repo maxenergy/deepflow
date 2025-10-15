@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.editor
+package ai.deepflow.jetbrains.editor
 
 import com.intellij.diff.DiffContentFactory
 import java.util.concurrent.ConcurrentHashMap
@@ -29,7 +29,7 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.readText
-import ai.kilocode.jetbrains.util.URI
+import ai.deepflow.jetbrains.util.URI
 import kotlinx.coroutines.*
 import java.io.File
 import java.io.FileInputStream

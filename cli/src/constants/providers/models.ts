@@ -10,7 +10,7 @@ export type RouterName =
 	| "glama"
 	| "unbound"
 	| "litellm"
-	| "kilocode-openrouter"
+	| "deepflow-openrouter"
 	| "ollama"
 	| "lmstudio"
 	| "io-intelligence"
@@ -48,7 +48,7 @@ export type RouterModels = Record<RouterName, ModelRecord>
  * Mapping from ProviderName to RouterName for model fetching
  */
 export const PROVIDER_TO_ROUTER_NAME: Record<ProviderName, RouterName | null> = {
-	kilocode: "kilocode-openrouter",
+	deepflow: "deepflow-openrouter",
 	openrouter: "openrouter",
 	ollama: "ollama",
 	lmstudio: "lmstudio",
@@ -93,7 +93,7 @@ export const PROVIDER_TO_ROUTER_NAME: Record<ProviderName, RouterName | null> = 
  * Mapping from ProviderName to the field name that stores the model ID
  */
 export const PROVIDER_MODEL_FIELD: Record<ProviderName, string | null> = {
-	kilocode: "kilocodeModel",
+	deepflow: "deepflowModel",
 	openrouter: "openRouterModelId",
 	ollama: "ollamaModelId",
 	lmstudio: "lmStudioModelId",
@@ -197,7 +197,7 @@ export const DEFAULT_MODEL_IDS: Partial<Record<ProviderName, string>> = {
 
 /**
  * Get models for a specific provider
- * Mirrors the logic from webview-ui/src/components/kilocode/hooks/useProviderModels.ts
+ * Mirrors the logic from webview-ui/src/components/deepflow/hooks/useProviderModels.ts
  *
  * Note: For CLI, we only support router-based providers. Static providers (anthropic, gemini, etc.)
  * would require importing from @roo-code/types which causes runtime issues. Users should configure
@@ -206,9 +206,9 @@ export const DEFAULT_MODEL_IDS: Partial<Record<ProviderName, string>> = {
 export function getModelsByProvider(params: {
 	provider: ProviderName
 	routerModels: RouterModels | null
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 }): { models: ModelRecord; defaultModel: string } {
-	const { provider, routerModels, kilocodeDefaultModel } = params
+	const { provider, routerModels, deepflowDefaultModel } = params
 
 	// Handle router-based providers
 	const routerName = PROVIDER_TO_ROUTER_NAME[provider]
@@ -216,7 +216,7 @@ export function getModelsByProvider(params: {
 		const defaultModelId = DEFAULT_MODEL_IDS[provider] || ""
 		return {
 			models: routerModels[routerName],
-			defaultModel: provider === "kilocode" ? kilocodeDefaultModel : defaultModelId,
+			defaultModel: provider === "deepflow" ? deepflowDefaultModel : defaultModelId,
 		}
 	}
 
@@ -230,7 +230,7 @@ export function getModelsByProvider(params: {
 
 /**
  * Get the model ID key for a provider
- * Mirrors the logic from webview-ui/src/components/kilocode/hooks/useSelectedModel.ts
+ * Mirrors the logic from webview-ui/src/components/deepflow/hooks/useSelectedModel.ts
  */
 export function getModelIdKey(provider: ProviderName): string {
 	switch (provider) {
@@ -252,8 +252,8 @@ export function getModelIdKey(provider: ProviderName): string {
 			return "lmStudioModelId"
 		case "vscode-lm":
 			return "vsCodeLmModelSelector"
-		case "kilocode":
-			return "kilocodeModel"
+		case "deepflow":
+			return "deepflowModel"
 		case "deepinfra":
 			return "deepInfraModelId"
 		case "io-intelligence":
@@ -271,9 +271,9 @@ export function getModelIdKey(provider: ProviderName): string {
 export function getCurrentModelId(params: {
 	providerConfig: ProviderConfig
 	routerModels: RouterModels | null
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 }): string {
-	const { providerConfig, routerModels, kilocodeDefaultModel } = params
+	const { providerConfig, routerModels, deepflowDefaultModel } = params
 	const provider = providerConfig.provider
 	const modelIdKey = getModelIdKey(provider)
 
@@ -295,7 +295,7 @@ export function getCurrentModelId(params: {
 	const { defaultModel } = getModelsByProvider({
 		provider,
 		routerModels,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 	})
 
 	return defaultModel
@@ -303,7 +303,7 @@ export function getCurrentModelId(params: {
 
 /**
  * Sort models by preferred index
- * Mirrors the logic from webview-ui/src/components/ui/hooks/kilocode/usePreferredModels.ts
+ * Mirrors the logic from webview-ui/src/components/ui/hooks/deepflow/usePreferredModels.ts
  */
 export function sortModelsByPreference(models: ModelRecord): string[] {
 	const preferredModelIds: string[] = []

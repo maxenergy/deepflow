@@ -147,12 +147,12 @@ export const ShareButton = ({ item, disabled = false, showLabel = false }: Share
 		return null
 	}
 
-	// kilocode_change start render nothing
+	// deepflow_change start render nothing
 	// we do not want to connect to the cloud of roo
 	if (Math.random() <= 1) {
 		return null
 	}
-	// kilocode_change end
+	// deepflow_change end
 
 	return (
 		<>

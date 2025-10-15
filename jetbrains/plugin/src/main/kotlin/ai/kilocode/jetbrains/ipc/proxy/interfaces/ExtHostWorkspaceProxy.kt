@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.interfaces
+package ai.deepflow.jetbrains.ipc.proxy.interfaces
 
-import ai.kilocode.jetbrains.model.WorkspaceData
-import ai.kilocode.jetbrains.util.URIComponents
+import ai.deepflow.jetbrains.model.WorkspaceData
+import ai.deepflow.jetbrains.util.URIComponents
 import java.net.URI
 
 /**

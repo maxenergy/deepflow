@@ -143,7 +143,7 @@ export function useCommandInput(): UseCommandInputReturn {
 	const routerModels = useAtomValue(routerModelsAtom)
 	const currentProvider = useAtomValue(providerAtom)
 	const extensionState = useAtomValue(extensionStateAtom)
-	const kilocodeDefaultModel = extensionState?.kilocodeDefaultModel || ""
+	const deepflowDefaultModel = extensionState?.deepflowDefaultModel || ""
 
 	// Write atoms
 	const setInputAction = useSetAtom(setInputValueAtom)
@@ -204,7 +204,7 @@ export function useCommandInput(): UseCommandInputReturn {
 			const commandContext = {
 				routerModels,
 				currentProvider: currentProvider || null,
-				kilocodeDefaultModel,
+				deepflowDefaultModel,
 				updateProviderModel: async (modelId: string) => {
 					if (!currentProvider) {
 						throw new Error("No provider configured")
@@ -233,7 +233,7 @@ export function useCommandInput(): UseCommandInputReturn {
 		setArgumentSuggestionsAction,
 		routerModels,
 		currentProvider,
-		kilocodeDefaultModel,
+		deepflowDefaultModel,
 		updateProvider,
 		refreshRouterModels,
 	])

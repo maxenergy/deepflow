@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.uri
+package ai.deepflow.jetbrains.ipc.proxy.uri
 
 /**
  * Create raw URI transformer

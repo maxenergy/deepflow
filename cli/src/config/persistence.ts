@@ -14,7 +14,7 @@ export interface ConfigLoadResult {
 	validation: ValidationResult
 }
 
-export const CONFIG_DIR = path.join(homedir(), ".kilocode", "cli")
+export const CONFIG_DIR = path.join(homedir(), ".deepflow", "cli")
 export const CONFIG_FILE = path.join(CONFIG_DIR, "config.json")
 
 // Allow overriding paths for testing

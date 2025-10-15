@@ -5,7 +5,7 @@ import { ModelInfoSupportsItem } from "@/components/settings/ModelInfoView"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, StandardTooltip } from "@/components/ui"
 import { FreeModelsInfoView } from "../FreeModelsLink"
 import { useQuery } from "@tanstack/react-query"
-import { getKiloBaseUriFromToken } from "@roo/kilocode/token"
+import { getKiloBaseUriFromToken } from "@roo/deepflow/token"
 import { telemetryClient } from "@/utils/TelemetryClient"
 import { useModelProviders } from "@/components/ui/hooks/useSelectedModel"
 
@@ -33,20 +33,20 @@ const PricingTable = ({ providers }: { providers: (ModelInfo & { label: string }
 			<table className="w-full text-sm">
 				<thead>
 					<tr className="border-b border-vscode-widget-border bg-vscode-editor-background">
-						<th className={thClass}>{t("kilocode:settings.modelInfo.table.provider")}</th>
-						<StandardTooltip content={t("kilocode:settings.modelInfo.table.context")}>
+						<th className={thClass}>{t("deepflow:settings.modelInfo.table.provider")}</th>
+						<StandardTooltip content={t("deepflow:settings.modelInfo.table.context")}>
 							<th className={thClass}>Context</th>
 						</StandardTooltip>
-						<StandardTooltip content={t("kilocode:settings.modelInfo.table.inputPrice")}>
+						<StandardTooltip content={t("deepflow:settings.modelInfo.table.inputPrice")}>
 							<th className={thClass}>Input</th>
 						</StandardTooltip>
-						<StandardTooltip content={t("kilocode:settings.modelInfo.table.outputPrice")}>
+						<StandardTooltip content={t("deepflow:settings.modelInfo.table.outputPrice")}>
 							<th className={thClass}>Output</th>
 						</StandardTooltip>
-						<StandardTooltip content={t("kilocode:settings.modelInfo.table.cacheReadPrice")}>
+						<StandardTooltip content={t("deepflow:settings.modelInfo.table.cacheReadPrice")}>
 							<th className={thClass}>C Read</th>
 						</StandardTooltip>
-						<StandardTooltip content={t("kilocode:settings.modelInfo.table.cacheWritePrice")}>
+						<StandardTooltip content={t("deepflow:settings.modelInfo.table.cacheWritePrice")}>
 							<th className={thClass}>C Write</th>
 						</StandardTooltip>
 					</tr>
@@ -94,7 +94,7 @@ export const KiloModelInfoView = ({
 		queryFn: async () => {
 			try {
 				return (
-					await fetch(`${getKiloBaseUriFromToken(apiConfiguration.kilocodeToken ?? "")}/api/modelstats`)
+					await fetch(`${getKiloBaseUriFromToken(apiConfiguration.deepflowToken ?? "")}/api/modelstats`)
 				).json()
 			} catch (err) {
 				if (err instanceof Error) {
@@ -116,7 +116,7 @@ export const KiloModelInfoView = ({
 					setIsExpanded={setIsDescriptionExpanded}
 				/>
 			)}
-			{apiConfiguration.apiProvider === "kilocode" && modelId.endsWith(":free") && (
+			{apiConfiguration.apiProvider === "deepflow" && modelId.endsWith(":free") && (
 				<FreeModelsInfoView modelId={modelId} origin="settings" />
 			)}
 			<div className="text-sm text-vscode-descriptionForeground">
@@ -131,7 +131,7 @@ export const KiloModelInfoView = ({
 					doesNotSupportLabel={t("settings:modelInfo.noPromptCache")}
 				/>
 				<div>
-					<span className="font-medium">{t("kilocode:settings.modelInfo.contextWindow")}:</span>{" "}
+					<span className="font-medium">{t("deepflow:settings.modelInfo.contextWindow")}:</span>{" "}
 					{model.contextWindow.toLocaleString()}
 				</div>
 				<div>
@@ -140,7 +140,7 @@ export const KiloModelInfoView = ({
 				</div>
 			</div>
 			{stats && stats.cost && stats.costPerRequest && model.inputPrice && model.outputPrice ? (
-				<StandardTooltip content={t("kilocode:settings.modelInfo.averageKiloCodeCost")}>
+				<StandardTooltip content={t("deepflow:settings.modelInfo.averageDeepFlowCost")}>
 					<div className="text-sm text-vscode-descriptionForeground font-medium flex flex-wrap gap-2">
 						<div className="rounded-full border px-2.5 py-1">{formatPrice(stats.cost)} / M tokens</div>
 						<div className="rounded-full border px-2.5 py-1">
@@ -154,7 +154,7 @@ export const KiloModelInfoView = ({
 			<Collapsible open={isPricingExpanded} onOpenChange={setIsPricingExpanded}>
 				<CollapsibleTrigger className="flex items-center gap-1 w-full cursor-pointer hover:opacity-80 mb-2">
 					<span className={`codicon codicon-chevron-${isPricingExpanded ? "down" : "right"}`}></span>
-					<span className="font-medium">{t("kilocode:settings.modelInfo.providerBreakdown")}</span>
+					<span className="font-medium">{t("deepflow:settings.modelInfo.providerBreakdown")}</span>
 				</CollapsibleTrigger>
 				<CollapsibleContent className="space-y-3">
 					<PricingTable providers={providers} />

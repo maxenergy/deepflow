@@ -8,7 +8,7 @@ import { getIdentityManager } from "./identity.js"
 import { TelemetryEvent } from "./events.js"
 import { logs } from "../logs.js"
 import type { CLIConfig } from "../../config/types.js"
-import { KILOCODE_POSTHOG_API_KEY } from "../../constants/telemetry.js"
+import { DEEPFLOW_POSTHOG_API_KEY } from "../../constants/telemetry.js"
 
 /**
  * Telemetry Service
@@ -64,9 +64,9 @@ export class TelemetryService {
 			}
 
 			// Get API key from environment
-			const apiKey = KILOCODE_POSTHOG_API_KEY
+			const apiKey = DEEPFLOW_POSTHOG_API_KEY
 			if (!apiKey) {
-				logs.warn("KILOCODE_POSTHOG_API_KEY not set, telemetry disabled", "TelemetryService")
+				logs.warn("DEEPFLOW_POSTHOG_API_KEY not set, telemetry disabled", "TelemetryService")
 				this.isInitialized = true
 				return
 			}
@@ -75,10 +75,10 @@ export class TelemetryService {
 			const identityManager = getIdentityManager()
 			const identity = await identityManager.initialize()
 
-			// Update Kilocode user ID if token is available
+			// Update Deepflow user ID if token is available
 			const provider = config.providers.find((p) => p.id === config.provider)
-			if (provider && provider.kilocodeToken) {
-				await identityManager.updateKilocodeUserId(provider.kilocodeToken)
+			if (provider && provider.deepflowToken) {
+				await identityManager.updateDeepflowUserId(provider.deepflowToken)
 			}
 
 			// Create telemetry client
@@ -143,20 +143,20 @@ export class TelemetryService {
 	}
 
 	/**
-	 * Update Kilocode user ID
+	 * Update Deepflow user ID
 	 */
-	public async updateKilocodeUserId(kilocodeToken: string): Promise<void> {
+	public async updateDeepflowUserId(deepflowToken: string): Promise<void> {
 		if (this.client) {
-			await this.client.updateKilocodeUserId(kilocodeToken)
+			await this.client.updateDeepflowUserId(deepflowToken)
 		}
 	}
 
 	/**
-	 * Clear Kilocode user ID
+	 * Clear Deepflow user ID
 	 */
-	public clearKilocodeUserId(): void {
+	public clearDeepflowUserId(): void {
 		if (this.client) {
-			this.client.clearKilocodeUserId()
+			this.client.clearDeepflowUserId()
 		}
 	}
 
@@ -613,7 +613,7 @@ export class TelemetryService {
 		this.client.capture(TelemetryEvent.AUTH_TOKEN_UPDATED, {
 			mode: this.currentMode,
 			ciMode: this.currentCIMode,
-			authMethod: "kilocode_token",
+			authMethod: "deepflow_token",
 			success,
 		})
 	}
@@ -624,7 +624,7 @@ export class TelemetryService {
 		this.client.capture(TelemetryEvent.AUTH_FAILED, {
 			mode: this.currentMode,
 			ciMode: this.currentCIMode,
-			authMethod: "kilocode_token",
+			authMethod: "deepflow_token",
 			success: false,
 			errorMessage,
 		})

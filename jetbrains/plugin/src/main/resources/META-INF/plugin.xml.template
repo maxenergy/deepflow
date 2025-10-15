@@ -7,18 +7,18 @@ SPDX-License-Identifier: Apache-2.0
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
-    <id>ai.kilocode.jetbrains</id>
+    <id>ai.deepflow.jetbrains</id>
 
     <!-- Public plugin name should be written in Title Case.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
-    <name>Kilo Code</name>
+    <name>DeepFlow</name>
 
     <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://kilocode.ai">Kilo Code</vendor>
+    <vendor url="https://deepflow.ai">DeepFlow</vendor>
 
     <!-- Resource bundles for internationalization -->
     <resource-bundle>messages.JetbrainsBundle</resource-bundle>
-    <resource-bundle>messages.KilocodeBundle</resource-bundle>
+    <resource-bundle>messages.DeepflowBundle</resource-bundle>
 
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Simple HTML elements (text formatting, paragraphs, and lists) can be added inside of <![CDATA[ ]]> tag.
@@ -41,77 +41,77 @@ SPDX-License-Identifier: Apache-2.0
     <!-- Extension points defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
     <extensions defaultExtensionNs="com.intellij">
-        <projectService serviceImplementation="ai.kilocode.jetbrains.plugin.WecoderPluginService"/>
-        <jbProtocolCommand implementation="ai.kilocode.jetbrains.commands.KiloCodeAuthProtocolCommand" />
-        <postStartupActivity implementation="ai.kilocode.jetbrains.plugin.WecoderPlugin"/>
-        <editorFactoryListener implementation="ai.kilocode.jetbrains.editor.EditorListener"/>
-        <toolWindow factoryClass="ai.kilocode.jetbrains.ui.RooToolWindowFactory"
-                    id="Kilo Code"
+        <projectService serviceImplementation="ai.deepflow.jetbrains.plugin.WecoderPluginService"/>
+        <jbProtocolCommand implementation="ai.deepflow.jetbrains.commands.DeepFlowAuthProtocolCommand" />
+        <postStartupActivity implementation="ai.deepflow.jetbrains.plugin.WecoderPlugin"/>
+        <editorFactoryListener implementation="ai.deepflow.jetbrains.editor.EditorListener"/>
+        <toolWindow factoryClass="ai.deepflow.jetbrains.ui.RooToolWindowFactory"
+                    id="DeepFlow"
                     secondary="true"
-                    icon="/icons/kilo-dark.svg"
+                    icon="/icons/deep-dark.svg"
                     anchor="right" />
         <notificationGroup
-                    id="kilocode"
+                    id="deepflow"
                     displayType="BALLOON"
         />
     </extensions>
 
     <extensions defaultExtensionNs="org.jetbrains.plugins.terminal">
-        <localTerminalCustomizer implementation="ai.kilocode.jetbrains.terminal.WeCoderTerminalCustomizer"/>
+        <localTerminalCustomizer implementation="ai.deepflow.jetbrains.terminal.WeCoderTerminalCustomizer"/>
     </extensions>
 
     <actions>
-        <action id="kilocode.plusButtonClicked"
+        <action id="deepflow.plusButtonClicked"
                 icon="AllIcons.General.Add"
-                class="ai.kilocode.jetbrains.actions.PlusButtonClickAction"
+                class="ai.deepflow.jetbrains.actions.PlusButtonClickAction"
                 text="New Task"
                 description="New task">
             <override-text place="GoToAction" text="New Task" />
         </action>
 
-        <action id="kilocode.mcpButtonClicked"
+        <action id="deepflow.mcpButtonClicked"
                 icon="AllIcons.Webreferences.Server"
-                class="ai.kilocode.jetbrains.actions.MCPButtonClickAction"
+                class="ai.deepflow.jetbrains.actions.MCPButtonClickAction"
                 text="MCP Server"
                 description="MCP server">
             <override-text place="GoToAction" text="MCP Server" />
         </action>
 
-        <action id="kilocode.historyButtonClicked"
+        <action id="deepflow.historyButtonClicked"
                 icon="AllIcons.Vcs.History"
-                class="ai.kilocode.jetbrains.actions.HistoryButtonClickAction"
+                class="ai.deepflow.jetbrains.actions.HistoryButtonClickAction"
                 text="History"
                 description="History">
             <override-text place="GoToAction" text="History" />
         </action>
 
-        <action id="kilocode.profileButtonClicked"
+        <action id="deepflow.profileButtonClicked"
                 icon="AllIcons.General.User"
-                class="ai.kilocode.jetbrains.actions.ProfileButtonClickAction"
+                class="ai.deepflow.jetbrains.actions.ProfileButtonClickAction"
                 text="Profile"
                 description="Profile">
             <override-text place="GoToAction" text="Profile" />
         </action>
 
-        <action id="kilocode.settingsButtonClicked"
+        <action id="deepflow.settingsButtonClicked"
                 icon="AllIcons.General.Settings"
-                class="ai.kilocode.jetbrains.actions.SettingsButtonClickAction"
+                class="ai.deepflow.jetbrains.actions.SettingsButtonClickAction"
                 text="Settings"
                 description="Setting">
             <override-text place="GoToAction" text="Setting" />
         </action>
 
         <group id="WecoderToolbarGroup">
-            <reference ref="kilocode.plusButtonClicked" />
-            <reference ref="kilocode.mcpButtonClicked" />
-            <reference ref="kilocode.historyButtonClicked" />
-            <reference ref="kilocode.profileButtonClicked" />
-            <reference ref="kilocode.settingsButtonClicked" />
+            <reference ref="deepflow.plusButtonClicked" />
+            <reference ref="deepflow.mcpButtonClicked" />
+            <reference ref="deepflow.historyButtonClicked" />
+            <reference ref="deepflow.profileButtonClicked" />
+            <reference ref="deepflow.settingsButtonClicked" />
         </group>
 
-        <group id="kilocode.RightClickMenu" text="Kilo Code" description="kilocode main menu"  icon="/icons/kilo-dark-small.svg" popup="true">
-            <group id="kilocode.RightClick.Chat" class="ai.kilocode.jetbrains.actions.RightClickChatActionGroup"
-                   text="Chat" description="kilocode chat tool"/>
+        <group id="deepflow.RightClickMenu" text="DeepFlow" description="deepflow main menu"  icon="/icons/deep-dark-small.svg" popup="true">
+            <group id="deepflow.RightClick.Chat" class="ai.deepflow.jetbrains.actions.RightClickChatActionGroup"
+                   text="Chat" description="deepflow chat tool"/>
             <add-to-group group-id="EditorPopupMenu" anchor="first"/>
         </group>
     </actions>

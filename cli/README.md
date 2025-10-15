@@ -1,30 +1,30 @@
-# Kilo Code CLI
+# DeepFlow CLI
 
-Terminal User Interface for Kilo Code
+Terminal User Interface for DeepFlow
 
 ## Installation
 
 ```bash
-npm install -g @kilocode/cli@alpha
+npm install -g @deepflow/cli@alpha
 ```
 
-Then, make sure you place your Kilo Code API token in the CLI config:
+Then, make sure you place your DeepFlow API token in the CLI config:
 
 ```bash
-kilocode config # this opens up your editor
+deepflow config # this opens up your editor
 ```
 
-You can find your Kilo Code API token on your profile page at [app.kilocode.ai](https://app.kilocode.ai), and place it in the `kilocodeToken` field in the CLI config.
+You can find your DeepFlow API token on your profile page at [app.deepflow.ai](https://app.deepflow.ai), and place it in the `deepflowToken` field in the CLI config.
 
 ## Known Issues
 
 ### Theme Detection
 
-We don't detect the theme of your terminal, and are aware the the current theme doesn't work well on light mode terminals. Switch to the light theme using using `kilocode config`.
+We don't detect the theme of your terminal, and are aware the the current theme doesn't work well on light mode terminals. Switch to the light theme using using `deepflow config`.
 
 ### Outdated dependency warnings
 
-When installing Kilo Code CLI you'll be greeted by some scary looking dependency deprecation warnings. We're aware of the issue and will resolve it shortly.
+When installing DeepFlow CLI you'll be greeted by some scary looking dependency deprecation warnings. We're aware of the issue and will resolve it shortly.
 
 ### Windows Support
 
@@ -36,28 +36,28 @@ We've only tested the CLI on Mac and Linux, and are aware that there are some is
 
 ```bash
 # Start interactive chat session
-kilocode
+deepflow
 
 # Start with a specific mode
-kilocode --mode architect
+deepflow --mode architect
 
 # Start with a specific workspace
-kilocode --workspace /path/to/project
+deepflow --workspace /path/to/project
 ```
 
 ### CI Mode (Non-Interactive)
 
-CI mode allows Kilo Code to run in automated environments like CI/CD pipelines without requiring user interaction.
+CI mode allows DeepFlow to run in automated environments like CI/CD pipelines without requiring user interaction.
 
 ```bash
 # Run in CI mode with a prompt
-kilocode --ci "Implement feature X"
+deepflow --ci "Implement feature X"
 
 # Run in CI mode with piped input
-echo "Fix the bug in app.ts" | kilocode --ci
+echo "Fix the bug in app.ts" | deepflow --ci
 
 # Run in CI mode with timeout (in seconds)
-kilocode --ci "Run tests" --timeout 300
+deepflow --ci "Run tests" --timeout 300
 ```
 
 #### CI Mode Behavior
@@ -71,7 +71,7 @@ When running in CI mode (`--ci` flag):
 
 #### Auto-Approval Configuration
 
-CI mode respects your auto-approval configuration. Edit your config file with `kilocode config` to customize:
+CI mode respects your auto-approval configuration. Edit your config file with `deepflow config` to customize:
 
 ```json
 {
@@ -154,9 +154,9 @@ This instructs the AI to proceed without user input.
 
 ```yaml
 # GitHub Actions example
-- name: Run Kilo Code
+- name: Run DeepFlow
   run: |
-      echo "Implement the new feature" | kilocode --ci --timeout 600
+      echo "Implement the new feature" | deepflow --ci --timeout 600
 ```
 
 ## Local Development

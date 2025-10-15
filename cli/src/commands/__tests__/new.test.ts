@@ -25,7 +25,7 @@ describe("/new command", () => {
 			exit: vi.fn(),
 			routerModels: null,
 			currentProvider: null,
-			kilocodeDefaultModel: "",
+			deepflowDefaultModel: "",
 			updateProviderModel: vi.fn(),
 			refreshRouterModels: vi.fn(),
 		}

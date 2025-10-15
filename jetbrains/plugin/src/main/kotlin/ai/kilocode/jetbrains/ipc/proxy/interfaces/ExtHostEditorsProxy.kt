@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-package ai.kilocode.jetbrains.ipc.proxy.interfaces
+package ai.deepflow.jetbrains.ipc.proxy.interfaces
 
-import ai.kilocode.jetbrains.editor.EditorPropertiesChangeData
-import ai.kilocode.jetbrains.editor.TextEditorDiffInformation
+import ai.deepflow.jetbrains.editor.EditorPropertiesChangeData
+import ai.deepflow.jetbrains.editor.TextEditorDiffInformation
 
 
 interface ExtHostEditorsProxy {

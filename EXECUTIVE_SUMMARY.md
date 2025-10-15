@@ -2,7 +2,7 @@
 
 ## 📋 项目概述
 
-**项目名称**: Kilo Code → DeepFlow 重构  
+**项目名称**: DeepFlow → DeepFlow 重构  
 **项目类型**: 重大重构（重命名 + 工作流改造）  
 **预计工期**: 16-25 个工作日  
 **风险等级**: 中等
@@ -12,7 +12,7 @@
 ## 🎯 核心目标
 
 ### 1. 项目重命名
-将整个项目从 "Kilo Code" 重命名为 "DeepFlow"，包括：
+将整个项目从 "DeepFlow" 重命名为 "DeepFlow"，包括：
 - ✅ 所有代码文件中的标识符
 - ✅ 配置文件和构建脚本
 - ✅ 文档和注释
@@ -42,7 +42,7 @@
 - **平台支持**: VS Code, JetBrains IDEs, CLI
 
 ### 现有模式系统
-Kilo Code 已有完善的模式系统：
+DeepFlow 已有完善的模式系统：
 - ✅ Architect Mode - 架构规划
 - ✅ Code Mode - 代码编写
 - ✅ Ask Mode - 问答
@@ -88,17 +88,17 @@ Kilo Code 已有完善的模式系统：
 - [ ] tsconfig.json, turbo.json 等
 
 #### 2.2 目录和文件重命名
-- [ ] .kilocode/ → .deepflow/
-- [ ] apps/kilocode-docs/ → apps/deepflow-docs/
+- [ ] .deepflow/ → .deepflow/
+- [ ] apps/deepflow-docs/ → apps/deepflow-docs/
 - [ ] kilo.gif → deepflow.gif
 
 #### 2.3 源代码批量替换
 **替换规则**:
 ```
-kilocode → deepflow
+deepflow → deepflow
 Kilocode → Deepflow
 KiloCode → DeepFlow
-Kilo Code → DeepFlow
+DeepFlow → DeepFlow
 KILOCODE → DEEPFLOW
 kilo-code → deep-flow
 ```
@@ -189,7 +189,7 @@ src/core/tools/autoTestTool.ts       # 新建
 
 #### 4.1 重命名验证
 - [ ] 运行自动化检查脚本
-- [ ] 搜索残留的 "kilocode" 引用
+- [ ] 搜索残留的 "deepflow" 引用
 - [ ] 验证所有 package.json 正确
 - [ ] 验证国际化文件完整性
 
@@ -280,7 +280,7 @@ src/core/tools/autoTestTool.ts       # 新建
 
 ### 重命名成功指标
 - ✅ 所有自动化测试通过
-- ✅ 零残留 "kilocode" 引用（除了注释和文档）
+- ✅ 零残留 "deepflow" 引用（除了注释和文档）
 - ✅ VS Code Marketplace 成功发布
 - ✅ 用户可以无缝升级
 
@@ -304,7 +304,7 @@ src/core/tools/autoTestTool.ts       # 新建
 
 2. **准备环境** (1 小时)
    ```bash
-   cd /home/rogers/source/tools/kilocode
+   cd /home/rogers/source/tools/deepflow
    git checkout -b refactor/deepflow-rename
    git tag backup-before-deepflow-rename
    ```

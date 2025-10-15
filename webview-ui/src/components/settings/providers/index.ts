@@ -17,7 +17,7 @@ export { Ollama } from "./Ollama"
 export { OpenAI } from "./OpenAI"
 export { OpenAICompatible } from "./OpenAICompatible"
 export { OpenRouter } from "./OpenRouter"
-export { OvhCloudAiEndpoints } from "./OvhCloud" // kilocode_change
+export { OvhCloudAiEndpoints } from "./OvhCloud" // deepflow_change
 export { QwenCode } from "./QwenCode"
 export { Requesty } from "./Requesty"
 export { SambaNova } from "./SambaNova"
@@ -25,14 +25,14 @@ export { Unbound } from "./Unbound"
 export { Vertex } from "./Vertex"
 export { VSCodeLM } from "./VSCodeLM"
 export { XAI } from "./XAI"
-// kilocode_change start
+// deepflow_change start
 export { GeminiCli } from "./GeminiCli"
 export { VirtualQuotaFallbackProvider } from "./VirtualQuotaFallbackProvider"
-// kilocode_change end
+// deepflow_change end
 export { ZAi } from "./ZAi"
 export { LiteLLM } from "./LiteLLM"
 export { Fireworks } from "./Fireworks"
-export { Synthetic } from "./Synthetic" // kilocode_change
+export { Synthetic } from "./Synthetic" // deepflow_change
 export { Featherless } from "./Featherless"
 export { VercelAiGateway } from "./VercelAiGateway"
 export { DeepInfra } from "./DeepInfra"

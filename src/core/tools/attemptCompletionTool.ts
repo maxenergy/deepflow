@@ -17,9 +17,9 @@ import {
 } from "../../shared/tools"
 import { formatResponse } from "../prompts/responses"
 import { Package } from "../../shared/package"
-import { getCommitRangeForNewCompletion } from "../checkpoints/kilocode/seeNewChanges"
+import { getCommitRangeForNewCompletion } from "../checkpoints/deepflow/seeNewChanges"
 
-// kilocode_change start
+// deepflow_change start
 async function getClineMessageOptions(task: Task) {
 	const commitRange = await getCommitRangeForNewCompletion(task)
 	return (
@@ -30,7 +30,7 @@ async function getClineMessageOptions(task: Task) {
 		}
 	)
 }
-// kilocode_change end
+// deepflow_change end
 
 export async function attemptCompletionTool(
 	cline: Task,
@@ -88,7 +88,7 @@ export async function attemptCompletionTool(
 						false,
 						undefined,
 						undefined,
-						await getClineMessageOptions(cline), // kilocode_change
+						await getClineMessageOptions(cline), // deepflow_change
 					)
 
 					TelemetryService.instance.captureTaskCompleted(cline.taskId)
@@ -120,7 +120,7 @@ export async function attemptCompletionTool(
 				false,
 				undefined,
 				undefined,
-				await getClineMessageOptions(cline), //kilocode_change
+				await getClineMessageOptions(cline), //deepflow_change
 			)
 			TelemetryService.instance.captureTaskCompleted(cline.taskId)
 			cline.emit(RooCodeEventName.TaskCompleted, cline.taskId, cline.getTokenUsage(), cline.toolUsage)

@@ -41,7 +41,7 @@ export interface CommandContext {
 	// Model-related context
 	routerModels: RouterModels | null
 	currentProvider: ProviderConfig | null
-	kilocodeDefaultModel: string
+	deepflowDefaultModel: string
 	updateProviderModel: (modelId: string) => Promise<void>
 	refreshRouterModels: () => Promise<void>
 }
@@ -99,7 +99,7 @@ export interface ArgumentProviderContext {
 	commandContext?: {
 		routerModels: RouterModels | null
 		currentProvider: ProviderConfig | null
-		kilocodeDefaultModel: string
+		deepflowDefaultModel: string
 		updateProviderModel: (modelId: string) => Promise<void>
 		refreshRouterModels: () => Promise<void>
 	}

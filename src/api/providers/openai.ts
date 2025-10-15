@@ -199,7 +199,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 					}
 				}
 
-				// kilocode_change start: reasoning
+				// deepflow_change start: reasoning
 				const reasoningText =
 					"reasoning_content" in delta && typeof delta.reasoning_content === "string"
 						? delta.reasoning_content
@@ -212,7 +212,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 						text: reasoningText,
 					}
 				}
-				// kilocode_change end
+				// deepflow_change end
 
 				if (chunk.usage) {
 					lastUsage = chunk.usage
@@ -255,7 +255,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 				throw handleOpenAIError(error, this.providerName)
 			}
 
-			// kilocode_change start: reasoning
+			// deepflow_change start: reasoning
 			const message = response.choices[0]?.message
 			if (message) {
 				if ("reasoning" in message && typeof message.reasoning === "string") {
@@ -271,7 +271,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 					}
 				}
 			}
-			// kilocode_change end
+			// deepflow_change end
 
 			yield this.processUsageMetrics(response.usage, modelInfo)
 		}

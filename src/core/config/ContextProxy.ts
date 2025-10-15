@@ -245,7 +245,7 @@ export class ContextProxy {
 		])
 	}
 
-	// kilocode_change start
+	// deepflow_change start
 	/**
 	 * WorkspaceState
 	 */
@@ -256,7 +256,7 @@ export class ContextProxy {
 	async getWorkspaceState(context: vscode.ExtensionContext, key: string) {
 		return await context.workspaceState.get(key)
 	}
-	// kilocode_change end
+	// deepflow_change end
 
 	/**
 	 * GlobalSettings

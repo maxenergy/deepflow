@@ -9,26 +9,26 @@ import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { cn } from "@src/lib/utils"
 
 import {
-	SetCachedStateField, // kilocode_change
+	SetCachedStateField, // deepflow_change
 	SetExperimentEnabled,
 } from "./types"
 import { SectionHeader } from "./SectionHeader"
 import { Section } from "./Section"
 import { ExperimentalFeature } from "./ExperimentalFeature"
-import { FastApplySettings } from "./FastApplySettings" // kilocode_change: Use Fast Apply version
+import { FastApplySettings } from "./FastApplySettings" // deepflow_change: Use Fast Apply version
 import { ImageGenerationSettings } from "./ImageGenerationSettings"
 
 type ExperimentalSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	experiments: Experiments
 	setExperimentEnabled: SetExperimentEnabled
-	// kilocode_change start
+	// deepflow_change start
 	morphApiKey?: string
 	fastApplyModel?: string
 	setCachedStateField: SetCachedStateField<"morphApiKey" | "fastApplyModel">
 	kiloCodeImageApiKey?: string
-	setKiloCodeImageApiKey?: (apiKey: string) => void
-	currentProfileKilocodeToken?: string
-	// kilocode_change end
+	setDeepFlowImageApiKey?: (apiKey: string) => void
+	currentProfileDeepflowToken?: string
+	// deepflow_change end
 	apiConfiguration?: any
 	setApiConfigurationField?: any
 	openRouterImageApiKey?: string
@@ -47,14 +47,14 @@ export const ExperimentalSettings = ({
 	setOpenRouterImageApiKey,
 	setImageGenerationSelectedModel,
 	className,
-	// kilocode_change start
+	// deepflow_change start
 	morphApiKey,
-	fastApplyModel, // kilocode_change: Fast Apply model selection
+	fastApplyModel, // deepflow_change: Fast Apply model selection
 	setCachedStateField,
-	setKiloCodeImageApiKey,
+	setDeepFlowImageApiKey,
 	kiloCodeImageApiKey,
-	currentProfileKilocodeToken,
-	// kilocode_change end
+	currentProfileDeepflowToken,
+	// deepflow_change end
 	...props
 }: ExperimentalSettingsProps) => {
 	const { t } = useAppTranslation()
@@ -71,7 +71,7 @@ export const ExperimentalSettings = ({
 			<Section>
 				{Object.entries(experimentConfigsMap)
 					.filter(([key]) => key in EXPERIMENT_IDS)
-					.filter((config) => config[0] !== "MARKETPLACE") // kilocode_change: we have our own market place, filter this out for now
+					.filter((config) => config[0] !== "MARKETPLACE") // deepflow_change: we have our own market place, filter this out for now
 					.map((config) => {
 						if (config[0] === "MULTI_FILE_APPLY_DIFF") {
 							return (
@@ -85,7 +85,7 @@ export const ExperimentalSettings = ({
 								/>
 							)
 						}
-						// kilocode_change start
+						// deepflow_change start
 						if (config[0] === "MORPH_FAST_APPLY") {
 							const enabled =
 								experiments[EXPERIMENT_IDS[config[0] as keyof typeof EXPERIMENT_IDS]] ?? false
@@ -112,11 +112,11 @@ export const ExperimentalSettings = ({
 								</React.Fragment>
 							)
 						}
-						// kilocode_change end
+						// deepflow_change end
 						if (
 							config[0] === "IMAGE_GENERATION" &&
 							setOpenRouterImageApiKey &&
-							setKiloCodeImageApiKey &&
+							setDeepFlowImageApiKey &&
 							setImageGenerationSelectedModel
 						) {
 							return (
@@ -130,9 +130,9 @@ export const ExperimentalSettings = ({
 									kiloCodeImageApiKey={kiloCodeImageApiKey}
 									openRouterImageGenerationSelectedModel={openRouterImageGenerationSelectedModel}
 									setOpenRouterImageApiKey={setOpenRouterImageApiKey}
-									setKiloCodeImageApiKey={setKiloCodeImageApiKey}
+									setDeepFlowImageApiKey={setDeepFlowImageApiKey}
 									setImageGenerationSelectedModel={setImageGenerationSelectedModel}
-									currentProfileKilocodeToken={currentProfileKilocodeToken}
+									currentProfileDeepflowToken={currentProfileDeepflowToken}
 								/>
 							)
 						}

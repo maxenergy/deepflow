@@ -64,7 +64,7 @@ export function useCommandContext(): UseCommandContextReturn {
 	const routerModels = useAtomValue(routerModelsAtom)
 	const currentProvider = useAtomValue(providerAtom)
 	const extensionState = useAtomValue(extensionStateAtom)
-	const kilocodeDefaultModel = extensionState?.kilocodeDefaultModel || ""
+	const deepflowDefaultModel = extensionState?.deepflowDefaultModel || ""
 
 	// Create the factory function
 	const createContext = useCallback<CommandContextFactory>(
@@ -97,7 +97,7 @@ export function useCommandContext(): UseCommandContextReturn {
 				// New model-related context
 				routerModels,
 				currentProvider: currentProvider || null,
-				kilocodeDefaultModel,
+				deepflowDefaultModel,
 				updateProviderModel: async (modelId: string) => {
 					if (!currentProvider) {
 						throw new Error("No provider configured")
@@ -121,7 +121,7 @@ export function useCommandContext(): UseCommandContextReturn {
 			clearTask,
 			routerModels,
 			currentProvider,
-			kilocodeDefaultModel,
+			deepflowDefaultModel,
 			updateProvider,
 			refreshRouterModels,
 		],

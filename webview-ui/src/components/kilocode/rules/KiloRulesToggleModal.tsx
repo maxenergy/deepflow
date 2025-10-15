@@ -107,11 +107,11 @@ const KiloRulesToggleModal: React.FC = () => {
 						<TooltipTrigger asChild>
 							<BottomButton
 								iconClass="codicon-law"
-								ariaLabel={t("kilocode:rules.ariaLabel")}
+								ariaLabel={t("deepflow:rules.ariaLabel")}
 								onClick={() => setIsVisible(!isVisible)}
 							/>
 						</TooltipTrigger>
-						<TooltipContent>{t("kilocode:rules.tooltip")}</TooltipContent>
+						<TooltipContent>{t("deepflow:rules.tooltip")}</TooltipContent>
 					</Tooltip>
 				</TooltipProvider>
 			</div>
@@ -147,12 +147,12 @@ const KiloRulesToggleModal: React.FC = () => {
 								borderBottom: "1px solid var(--vscode-panel-border)",
 							}}>
 							<StyledTabButton $isActive={currentView === "rule"} onClick={() => setCurrentView("rule")}>
-								{t("kilocode:rules.tabs.rules")}
+								{t("deepflow:rules.tabs.rules")}
 							</StyledTabButton>
 							<StyledTabButton
 								$isActive={currentView === "workflow"}
 								onClick={() => setCurrentView("workflow")}>
-								{t("kilocode:rules.tabs.workflows")}
+								{t("deepflow:rules.tabs.workflows")}
 							</StyledTabButton>
 						</div>
 					</div>
@@ -160,17 +160,17 @@ const KiloRulesToggleModal: React.FC = () => {
 					<div className="text-xs text-[var(--vscode-descriptionForeground)] mb-4">
 						{currentView === "rule" ? (
 							<DescriptionWithLink
-								href="https://kilocode.ai/docs/advanced-usage/custom-rules"
-								linkText={t("kilocode:docs")}>
-								{t("kilocode:rules.description.rules")}
+								href="https://deepflow.ai/docs/advanced-usage/custom-rules"
+								linkText={t("deepflow:docs")}>
+								{t("deepflow:rules.description.rules")}
 							</DescriptionWithLink>
 						) : (
 							<DescriptionWithLink
-								href="https://kilocode.ai/docs/features/slash-commands/workflows"
-								linkText={t("kilocode:docs")}>
-								{t("kilocode:rules.description.workflows")}{" "}
+								href="https://deepflow.ai/docs/features/slash-commands/workflows"
+								linkText={t("deepflow:docs")}>
+								{t("deepflow:rules.description.workflows")}{" "}
 								<span className="text-[var(--vscode-foreground)] font-bold">/workflow-name</span>{" "}
-								{t("kilocode:rules.description.workflowsInChat")}
+								{t("deepflow:rules.description.workflowsInChat")}
 							</DescriptionWithLink>
 						)}
 					</div>

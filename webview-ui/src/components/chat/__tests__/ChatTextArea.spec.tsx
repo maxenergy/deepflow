@@ -4,8 +4,8 @@ import { render, fireEvent, screen } from "@src/utils/test-utils"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { vscode } from "@src/utils/vscode"
 import * as pathMentions from "@src/utils/path-mentions"
-import { useQuery } from "@tanstack/react-query" // kilocode_change
-import { HistoryItem } from "@roo-code/types" // kilocode_change
+import { useQuery } from "@tanstack/react-query" // deepflow_change
+import { HistoryItem } from "@roo-code/types" // deepflow_change
 
 import { ChatTextArea } from "../ChatTextArea"
 
@@ -35,13 +35,13 @@ const mockConvertToMentionPath = pathMentions.convertToMentionPath as ReturnType
 // Mock ExtensionStateContext
 vi.mock("@src/context/ExtensionStateContext")
 
-// kilocode_change start
+// deepflow_change start
 vi.mock("@tanstack/react-query")
 
 function kiloCodeSetUpUseQueryMock(historyItems: Partial<HistoryItem>[]) {
 	;(useQuery as ReturnType<typeof vi.fn>).mockReturnValue({ data: { historyItems } })
 }
-// kilocode_change end
+// deepflow_change end
 
 vi.mock("@src/components/ui/hooks/useSelectedModel", () => ({
 	useSelectedModel: vi.fn(() => ({
@@ -928,7 +928,7 @@ describe("ChatTextArea", () => {
 		})
 	})
 
-	// kilocode_change: skip because we have our own slash commands
+	// deepflow_change: skip because we have our own slash commands
 	describe.skip("slash command highlighting", () => {
 		const mockCommands = [
 			{ name: "setup", source: "project", description: "Setup the project" },
@@ -1067,7 +1067,7 @@ describe("ChatTextArea", () => {
 		})
 	})
 
-	// kilocode_change: removed in kilocode
+	// deepflow_change: removed in deepflow
 	describe.skip("selectApiConfig", () => {
 		// Helper function to get the API config dropdown
 		const getApiConfigDropdown = () => {

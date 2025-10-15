@@ -150,11 +150,11 @@ describe("RooProtectedController", () => {
 			const patterns = RooProtectedController.getProtectedPatterns()
 
 			expect(patterns).toEqual([
-				".kilocodeignore",
-				".kilocodemodes",
-				".kilocoderules",
-				".kilocode/**",
-				".kilocodeprotected",
+				".deepflowignore",
+				".deepflowmodes",
+				".deepflowrules",
+				".deepflow/**",
+				".deepflowprotected",
 				".rooignore",
 				".roomodes",
 				".roorules*",
