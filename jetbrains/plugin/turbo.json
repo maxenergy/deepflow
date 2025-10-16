@@ -22,18 +22,18 @@
 		},
 		"copy:deepflow": {
 			"cache": false,
-			"dependsOn": ["clean:deepflow", "kilo-code#vsix:unpacked"]
+			"dependsOn": ["clean:deepflow", "deep-flow#vsix:unpacked"]
 		},
 		"copy:resource-deepflow": {
 			"cache": false,
-			"dependsOn": ["clean:resource-deepflow", "kilo-code#vsix:unpacked"]
+			"dependsOn": ["clean:resource-deepflow", "deep-flow#vsix:unpacked"]
 		},
 		"copy:resource-host": {
 			"cache": false,
 			"dependsOn": [
 				"clean:resource-host",
-				"@kilo-code/jetbrains-host#bundle",
-				"@kilo-code/jetbrains-host#prop:deps"
+				"@deep-flow/jetbrains-host#bundle",
+				"@deep-flow/jetbrains-host#prop:deps"
 			]
 		},
 		"copy:resource-logs": {

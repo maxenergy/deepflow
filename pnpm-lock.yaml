@@ -17686,6 +17686,11 @@ packages:
     cpu: [x64]
     os: [darwin]
 
+  turbo-darwin-arm64@2.5.6:
+    resolution: {integrity: sha512-LyiG+rD7JhMfYwLqB6k3LZQtYn8CQQUePbpA8mF/hMLPAekXdJo1g0bUPw8RZLwQXUIU/3BU7tXENvhSGz5DPA==}
+    cpu: [arm64]
+    os: [darwin]
+
   turbo-linux-64@2.5.6:
     resolution: {integrity: sha512-GOcUTT0xiT/pSnHL4YD6Yr3HreUhU8pUcGqcI2ksIF9b2/r/kRHwGFcsHgpG3+vtZF/kwsP0MV8FTlTObxsYIA==}
     cpu: [x64]
@@ -38405,6 +38410,9 @@ snapshots:
   turbo-darwin-64@2.5.6:
     optional: true
 
+  turbo-darwin-arm64@2.5.6:
+    optional: true
+
   turbo-linux-64@2.5.6:
     optional: true
 
@@ -38420,6 +38428,7 @@ snapshots:
   turbo@2.5.6:
     optionalDependencies:
       turbo-darwin-64: 2.5.6
+      turbo-darwin-arm64: 2.5.6
       turbo-linux-64: 2.5.6
       turbo-linux-arm64: 2.5.6
       turbo-windows-64: 2.5.6

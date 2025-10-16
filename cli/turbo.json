@@ -13,7 +13,7 @@
 		"copy:deepflow": {
 			"outputs": ["dist/deepflow/**"],
 			"inputs": ["../../bin-unpacked/extension/**"],
-			"dependsOn": ["clean:deepflow", "kilo-code#vsix:unpacked"]
+			"dependsOn": ["clean:deepflow", "deep-flow#vsix:unpacked"]
 		},
 		"build": {
 			"cache": false,
